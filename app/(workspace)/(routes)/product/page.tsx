@@ -60,7 +60,7 @@ export default function ProductPage() {
     setShowModal(true);
     setSelectedProject(null);
     setNewProject({
-      id: crypto.randomUUID(),
+      id: "",
       name: "",
       description: "",
       start_date: "",

@@ -40,7 +40,12 @@ export async function POST(request: Request) {
     }
 
     const newEpic = await prisma.epic.create({
-      data: { product_id, name, px },
+      data: { 
+        id: crypto.randomUUID(),
+        product_id, 
+        name, 
+        px 
+      },
     });
     return NextResponse.json(newEpic, { status: 201 });
   } catch (error) {

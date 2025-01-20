@@ -41,6 +41,7 @@ export async function POST(request: NextRequest) {
 
     const newSprint = await prisma.sprint.create({
       data: {
+        id: crypto.randomUUID(),
         product_id,
         name,
         goal,

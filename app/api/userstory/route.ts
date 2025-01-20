@@ -33,6 +33,7 @@ export async function POST(request: NextRequest) {
 
     const newUserStory = await prisma.userStory.create({
       data: {
+        id: crypto.randomUUID(),
         number: newNumber,
         name,
         importance,
