@@ -27,7 +27,7 @@ export default function ProductPage() {
   const [showModal, setShowModal] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Product | null>(null);
   const [newProject, setNewProject] = useState<Partial<Product>>({
-    id: crypto.randomUUID(),
+    id: "",
     name: "",
     description: "",
     start_date: "",
@@ -60,7 +60,7 @@ export default function ProductPage() {
     setShowModal(true);
     setSelectedProject(null);
     setNewProject({
-      id: crypto.randomUUID(),
+      id: "",
       name: "",
       description: "",
       start_date: "",

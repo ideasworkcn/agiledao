@@ -48,6 +48,7 @@ export async function POST(req: Request) {
     const taskHour = await prisma.taskHour.create({
       data: {
         ...dataWithoutTask,
+        id: crypto.randomUUID(),
         create_time: moment().format("YYYY-MM-DD HH:mm:ss"),
       },
     });

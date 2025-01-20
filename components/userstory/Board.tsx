@@ -47,7 +47,7 @@ export default function Board({ product }: { product: Product }) {
 
         // Create new epic
         const epic: Epic = {
-          id: crypto.randomUUID(),
+          id: "",
           product_id: product.id,
           name: `New Epic ${(epics?.length || 0) + 1}`,
           features: [],
@@ -90,7 +90,7 @@ export default function Board({ product }: { product: Product }) {
 
     // Default case when no epicId is provided
     const epic: Epic = {
-      id: crypto.randomUUID(),
+      id: "",
       product_id: product.id,
       name: `New Epic ${(epics?.length || 0) + 1}`,
       features: [],
@@ -252,7 +252,7 @@ export default function Board({ product }: { product: Product }) {
   const addStory = async (featureId: string) => {
     try {
       const story: UserStory = {
-        id: crypto.randomUUID(),
+        id: "",
         feature_id: featureId,
         name: "New Story",
         status: "To Do",

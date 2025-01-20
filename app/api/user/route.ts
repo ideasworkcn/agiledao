@@ -35,12 +35,12 @@ export async function POST(request: NextRequest) {
 
     const user = await prisma.user.create({
       data: {
-        id,
+        id: crypto.randomUUID(),
         email,
         name,
         position,
         role: userRole,
-        created_at,
+        created_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
         status: userStatus,
       },
     });

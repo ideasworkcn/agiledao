@@ -19,6 +19,7 @@ export async function POST(request: NextRequest) {
     const { name, description, start_date, due_date, manager, status } = await request.json();
     const newProduct = await prisma.product.create({
       data: {
+        id:crypto.randomUUID(),
         name,
         description,
         start_date,
