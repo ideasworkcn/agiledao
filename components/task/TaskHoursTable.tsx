@@ -112,7 +112,7 @@ export default function TaskHoursTable({
     if (!sprint || !selectedTask) return;
     
     const newTaskHour: TaskHour = {
-      id: crypto.randomUUID(), // Generate unique ID using UUID
+      id: "", // Generate unique ID using UUID
       note: "",
       product_id: sprint.product_id,
       sprint_id: sprint.id,

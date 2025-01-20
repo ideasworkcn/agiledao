@@ -105,6 +105,7 @@ export async function POST(request: NextRequest) {
     const task = await prisma.task.create({
       data: {
         ...taskData,
+        id: crypto.randomUUID(),
         create_time: moment().format('YYYY-MM-DD HH:mm:ss'),
       },
       include: {

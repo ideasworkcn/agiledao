@@ -19,6 +19,7 @@ export async function POST(request: NextRequest) {
     const { name, px, epic_id } = await request.json();
     const newFeature = await prisma.feature.create({
       data: {
+        id: crypto.randomUUID(),
         name,
         px,
         epic_id,

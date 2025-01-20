@@ -70,6 +70,7 @@ export async function POST(request: NextRequest) {
     // Create new relationship
     const sprintUserStory = await prisma.sprintUserStory.create({
       data: {
+        id: crypto.randomUUID(),
         sprint_id,
         user_story_id,
       },
