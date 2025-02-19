@@ -1,5 +1,13 @@
 # 安装指南
 
+预计总耗时：15-20分钟
+
+## 安装步骤概览
+- [ ] 1. 环境准备 (3-5分钟)
+- [ ] 2. 下载项目 (2-3分钟)
+- [ ] 3. 安装依赖 (5-7分钟)
+- [ ] 4. 环境配置 (2-3分钟)
+- [ ] 5. 启动服务 (2分钟)
 ## 下载和安装
 
 ### 1. 环境要求
@@ -8,6 +16,16 @@
 - **npm** 或 **yarn**: 用于管理依赖
 - **Git**: 用于克隆项目仓库
 
+
+#### MacOS 环境安装
+   ```bash
+   brew install node
+
+   ```
+#### Windows 环境安装
+从 Node.js 官网 下载并安装
+
+#### Linux 环境安装
 
    ```bash
    sudo apt update
@@ -22,17 +40,13 @@
    ```
 3. 进入项目目录：
    ```bash
-   cd project-name
+   cd agiledao
    ```
 
 ### 3. 安装依赖
-1. 使用 npm 或 yarn 安装项目依赖：
+1. 使用 npm  安装项目依赖：
    ```bash
    npm install
-   ```
-   或
-   ```bash
-   yarn install
    ```
 
 ### 4. 配置环境变量
@@ -47,7 +61,7 @@
    ```
    请根据您的数据库配置和需求修改这些值。
 
-### 5. 数据库迁移
+### 5. 数据库初始化
 1. 运行 Prisma 迁移以创建数据库表：
    ```bash
    npm run migrate
@@ -62,10 +76,6 @@
    ```bash
    npm run dev
    ```
-   或
-   ```bash
-   yarn dev
-   ```
 2. 打开浏览器并访问 `http://localhost:3000`，您应该会看到项目的首页。
 
 ### 7. 生产环境部署
@@ -73,24 +83,16 @@
    ```bash
    npm run build
    ```
-   或
-   ```bash
-   yarn build
-   ```
 2. 启动生产服务器：
    ```bash
    npm start
-   ```
-   或
-   ```bash
-   yarn start
    ```
 
 ### 8. 常见问题
 - **问题 1**: 数据库连接失败。
   - **解决方案**: 检查 `.env` 文件中的 `DATABASE_URL` 配置是否正确。
 - **问题 2**: 依赖安装失败。
-  - **解决方案**: 确保您的 Node.js 和 npm/yarn 版本符合要求，并尝试清除缓存后重新安装：
+  - **解决方案**: 确保您的 Node.js 和 npm 版本符合要求，并尝试清除缓存后重新安装：
     ```bash
     npm cache clean --force
     npm install
