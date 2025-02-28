@@ -5,7 +5,7 @@ import { Card, CardContent, CardTitle } from "@/components/ui/card"
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { ChevronDownIcon } from "@radix-ui/react-icons"
 import Link from "next/link"
-import { Map, ListTodo, TrendingUpIcon, CheckSquare, Users, BarChart2 , Briefcase,Gauge } from "lucide-react"
+import { Map, ListTodo, TrendingUpIcon, CheckSquare, Users, BarChart2 , Briefcase,Gauge, FileIcon, FileBox } from "lucide-react"
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from "@/components/ui/skeleton";
@@ -92,6 +92,22 @@ export default function Workspace() {
 
   const getMenuItems = (role: string) => {
     const allMenuItems = [
+      { 
+        href: "/product", 
+        title: "产品管理", 
+        content: "管理和配置产品",
+        icon: Briefcase,
+        color: "text-teal-500",
+        roles: ['Scrum Master']
+      },
+      {
+        href: "/notion",
+        title: "文档管理",
+        content: "项目管理相关文档",
+        icon: FileBox,
+        color: "text-orange-500",
+        roles: ['Product Owner', 'Scrum Master']
+      },
       {
         href: "/userstory",
         title: "用户故事",
@@ -124,14 +140,7 @@ export default function Workspace() {
         color: "text-purple-500",
         roles: ['Team Member', 'Scrum Master', 'Product Owner']
       },
-      { 
-        href: "/product", 
-        title: "产品管理", 
-        content: "管理和配置产品",
-        icon: Briefcase,
-        color: "text-teal-500",
-        roles: ['Scrum Master']
-      },
+
       { 
         href: "/team", 
         title: "团队管理", 
