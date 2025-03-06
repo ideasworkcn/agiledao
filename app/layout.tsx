@@ -3,7 +3,11 @@ import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/toaster"
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import "@/app/globals.css";
+// import "@/app/globals.css";
+// import "@/app/prosemirror.css";
+
+import "./globals.css";
+import "./prosemirror.css";
 
 
 export const metadata: Metadata = {

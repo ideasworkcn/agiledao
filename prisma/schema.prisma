@@ -155,3 +155,34 @@ model TaskHour {
   @@index([member_id])
 }
 
+
+
+model ProductCopy {
+  id                  String    @id
+  cjsj                DateTime?
+  content             String?
+  intro               String?
+  pxh                 Int?
+  status              String?
+  title               String?
+  topic_id            String?
+  topic_name          String?
+  md_content          String?
+  product_id          String
+
+  topic              ProductTopic?  @relation(fields: [topic_id], references: [id]) 
+
+  @@index([topic_id, product_id])
+}
+
+
+model ProductTopic {
+  id                String    @id
+  name              String?
+  pxh               Int?
+  user_id           String?
+  copies            ProductCopy[]
+  product_id        String
+
+  @@index([product_id])
+}

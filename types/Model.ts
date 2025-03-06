@@ -148,3 +148,36 @@ export interface UserStory {
     create_time: string;
     user_id: string;
   }
+
+  export interface ProductCopy{
+    id: string;
+    title: string;
+    pxh: number;
+    product_id:string;
+  }
+
+  export interface ProductCopy {
+    id: string;
+    title: string;
+    pxh: number;
+    product_id: string;
+    cjsj?: string | null;
+    content?: string | null;
+    intro?: string | null;
+    status?: string | null;
+    topic_id?: string | null;
+    topic_name?: string | null;
+    user_id?: string | null;
+    md_content?: string | null;
+    topic?: ProductTopic | null;
+  }
+
+
+  export interface ProductTopic {
+    id: string;
+    name?: string | null;
+    pxh?: number | null;
+    user_id?: string | null;
+    product_id: string;
+    copies?: ProductCopy[];
+  }
