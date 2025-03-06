@@ -79,7 +79,7 @@ export default function Page() {
     // 添加topic加载状态
     const [loading, setLoading] = useState(true);
 
-    const fetchCopy = async (id: String, topicId?: string) => {
+    const fetchCopy = async (id: string, topicId?: string) => {
       setCopyLoading(true)
       try {
         const token = localStorage.getItem('token')

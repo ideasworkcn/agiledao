@@ -1,6 +1,7 @@
 import { writeFile } from 'fs/promises'
 import { NextRequest, NextResponse } from 'next/server'
 import path from 'path'
+import fs from 'fs'
 
 export async function POST(request: NextRequest) {
     console.log("开始处理文件上传请求")
@@ -26,7 +27,7 @@ export async function POST(request: NextRequest) {
 
         // 确保上传目录存在，没有则创建
         const uploadDir = path.join(process.cwd(), 'public', 'uploads',product_id+'')
-        const fs = require('fs')
+
         if (!fs.existsSync(uploadDir)) {
             fs.mkdirSync(uploadDir, { recursive: true })
             console.log(`创建上传目录: ${uploadDir}`)

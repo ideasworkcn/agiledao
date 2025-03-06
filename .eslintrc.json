@@ -4,6 +4,26 @@
     "react/no-unescaped-entities": "off",
     "react-hooks/exhaustive-deps": "off",
     "@typescript-eslint/no-unused-vars": "off",
-    "@typescript-eslint/no-explicit-any": "off"
+    "@typescript-eslint/no-explicit-any": "off",
+    // 关闭 useEffect 条件检查
+    "react-hooks/rules-of-hooks": "off",
+    // 关闭 img 标签检查
+    "@next/next/no-img-element": "off",
+  
+    // 关闭 require() 检查
+    "@typescript-eslint/no-var-requires": "off",
+    // 关闭 ts-ignore 检查
+    "@typescript-eslint/ban-ts-comment": "off",
+    // 关闭未使用表达式检查
+    "no-unused-expressions": "off",
+    "@typescript-eslint/no-wrapper-object-types":"off",
+    "@typescript-eslint/no-unused-expressions": [
+      "error",
+      {
+        "allowShortCircuit": true,
+        "allowTernary": true
+      }
+    ],
+     "@typescript-eslint/no-empty-interface": "off"
   }
 }

@@ -31,9 +31,8 @@ import { slashCommand, suggestionItems } from "./slash-command";
 import { ProductCopy } from "@/types/Model";
 import { useRouter } from 'next/navigation'
 import { AudioSelector } from "./selectors/audio-selector";
+import hljs from "highlight.js"
 
-
-const hljs = require('highlight.js');
 const markdownExtension = MarkdownExtension.configure({
   // 配置选项
   html: true, // 是否允许 HTML

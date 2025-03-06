@@ -222,6 +222,7 @@ export default function CopyEditPage() {
             },
             img: ({ node, ...props }) => (
               <img 
+               alt=''
                 {...props} 
                 className="rounded-lg border shadow-sm my-4 mx-auto"
                 loading="lazy"
