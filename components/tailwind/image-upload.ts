@@ -6,11 +6,15 @@ const onUpload = (file: File) => {
   const product = localStorage.getItem('currentProduct');
   const productId = product ? JSON.parse(product).id : '';
   console.log(`product_id`+productId)
+  // const promise = fetch("/api/upload"  原先接口为 oss
+  const safeFilename = file.name.replace(/[^\x00-\x7F]/g, '').replace(/\s+/g, '_'); // 只保留 ASCII 字符并将空格替换为下划线
+  console.log(safeFilename); // 输出：2025-03-12_12.43.00.png
+
   const promise = fetch("/api/upload/local-img", {
     method: "POST",
     headers: {
       "content-type": file?.type || "application/octet-stream",
-      "x-vercel-filename": file?.name || "image.png",
+      "x-vercel-filename": safeFilename || "image.png",
       "x-product-id": productId
     },
     body: file,

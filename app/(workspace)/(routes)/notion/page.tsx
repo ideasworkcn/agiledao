@@ -94,9 +94,8 @@ export default function Page() {
         }
         
         const data = await response.json()
-        if(data.content){
-          localStorage.setItem("novel-content", JSON.stringify(data.content))
-        }
+         // 在设置新内容前再次清除旧内容
+         localStorage.removeItem("novel-content");
         setCopy(data)
         // 设置选中状态和展开状态
         const tid = topicId || data.topic_id;
@@ -362,7 +361,7 @@ export default function Page() {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    name: '新话题',
+                    name: '新目录',
                     product_id: product.id,
                     pxh: topics.length + 1
                 })
@@ -395,7 +394,7 @@ export default function Page() {
             {
               type: "heading",
               attrs: { level: 1 },
-              content: [{ type: "text", text: "新文案" }]
+              content: [{ type: "text", text: "新文档" }]
             },
             {
               type: "paragraph",
