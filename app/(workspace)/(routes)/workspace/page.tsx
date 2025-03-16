@@ -92,14 +92,14 @@ export default function Workspace() {
 
   const getMenuItems = (role: string) => {
     const allMenuItems = [
-      { 
-        href: "/product", 
-        title: "产品管理", 
-        content: "管理和配置产品",
-        icon: Briefcase,
-        color: "text-teal-500",
-        roles: ['Scrum Master']
-      },
+      // { 
+      //   href: "/product", 
+      //   title: "产品管理", 
+      //   content: "管理和配置产品",
+      //   icon: Briefcase,
+      //   color: "text-teal-500",
+      //   roles: ['Scrum Master']
+      // },
       {
         href: "/notion",
         title: "文档管理",
