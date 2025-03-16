@@ -1,7 +1,7 @@
 "use client"
 
 import StatisticsView from '@/components/worklog/StatisticsView'
-import { User, TaskHourTableItem } from '@/types/Model'
+import { User, TaskHourTableItem, Product } from '@/types/Model'
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {SearchInterface} from '@/components/worklog/SearchInterface'
@@ -10,6 +10,7 @@ import moment from 'moment';
 
 export default function AdminPage() {
   const [users, setUsers] = useState<User[]>([]);
+  const [products,setProducts]=useState<Product[]>([]);
   const [workItems, setWorkItems] = useState<TaskHourTableItem[]>([]);
   const [filteredItems, setFilteredItems] = useState<TaskHourTableItem[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -18,24 +19,36 @@ export default function AdminPage() {
     // Get user role once when component mounts
     const role = localStorage.getItem('user_role');
     setIsAdmin(role === 'Scrum Master');
-  }, []);
-
-  useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const response = await fetch('/api/user');
-        if (!response.ok) {
-          throw new Error('Failed to fetch users');
-        }
-        const data = await response.json();
-        setUsers(data);
-      } catch (error) {
-        console.error('Error fetching users:', error);
-      }
-    };
-
     fetchUsers();
+    fetchProducts();
   }, []);
+
+  const fetchUsers = async () => {
+    try {
+      const response = await fetch('/api/user');
+      if (!response.ok) {
+        throw new Error('Failed to fetch users');
+      }
+      const data = await response.json();
+      setUsers(data);
+    } catch (error) {
+      console.error('Error fetching users:', error);
+    }
+  };
+
+  const fetchProducts = async()=>{
+    try {
+      const response = await fetch('/api/product');
+      if (!response.ok) {
+        throw new Error('Failed to fetch users');
+      }
+      const data = await response.json();
+      setProducts(data);
+    } catch (error) {
+      console.error('Error fetching users:', error);
+    }
+  }
+
   
   useEffect(() => {
     if (isAdmin === null) return; // Wait until role is determined
@@ -60,17 +73,20 @@ export default function AdminPage() {
     fetchTaskHours();
   }, [isAdmin]);
 
+
   const handleSearch = (params: URLSearchParams) => {
     const user_id = params.get('user_id');
     const start_date = params.get('start_date');
     const end_date = params.get('end_date');
+    const product_id = params.get('product_id');
 
     const filtered = workItems.filter(item => {
       const itemDate = moment(item.create_time);
       
       return (!user_id || item.user_id === user_id) &&
              (!start_date || itemDate.isSameOrAfter(moment(start_date))) &&
-             (!end_date || itemDate.isSameOrBefore(moment(end_date)));
+             (!end_date || itemDate.isSameOrBefore(moment(end_date)))&&
+             (!product_id || item.product_id === product_id);
     });
     
     setFilteredItems(filtered);
@@ -105,11 +121,12 @@ export default function AdminPage() {
 
   return (
     <div className="container mx-auto py-10">
-      <h1 className="text-2xl font-bold mb-4">团队工时统计</h1>
+      <h1 className="text-2xl font-bold mb-4">团队工作统计</h1>
       <div className="space-y-6">
         <SearchInterface 
           isAdmin={isAdmin} 
           users={users} 
+          products={products}
           onSearch={handleSearch} 
           onExport={handleExport}
         />

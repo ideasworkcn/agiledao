@@ -5,18 +5,20 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { DateRangePicker } from "@/components/worklog/DateRangePicker"
 import moment from 'moment'
-import { User} from '@/types/Model'
+import { Product, User} from '@/types/Model'
 
 interface SearchInterfaceProps {
   isAdmin: boolean
-  users?: User[]
+  users?: User[],
+  products?:Product[],
   onSearch: (params: any) => void
   onExport: () => void
 }
 
-export function SearchInterface({ isAdmin, users, onSearch, onExport }: SearchInterfaceProps) {
+export function SearchInterface({ isAdmin, users,products, onSearch, onExport }: SearchInterfaceProps) {
   const [userId, setUserId] = useState('all')
-  const [period, setPeriod] = useState('today')
+  const [period, setPeriod] = useState('all')
+  const [productId,setProductId] = useState('all')
   const [dateRange, setDateRange] = useState<{ from: Date | null; to: Date | null }>({ from: null, to: null })
 
   const handlePeriodChange = (value: string) => {
@@ -26,6 +28,8 @@ export function SearchInterface({ isAdmin, users, onSearch, onExport }: SearchIn
     let endDate: Date | null = null
 
     switch (value) {
+      case 'all':
+        break
       case 'today':
         startDate = moment().startOf('day').toDate()
         endDate = moment().endOf('day').toDate()
@@ -55,9 +59,14 @@ export function SearchInterface({ isAdmin, users, onSearch, onExport }: SearchIn
     setDateRange({ from: startDate, to: endDate })
   }
 
+  const handleProductChange =(value:string) =>{
+    setProductId(value)
+  }
+
   const handleSearch = () => {
     const params = new URLSearchParams({
       user_id: userId === 'all' ? '' : userId,
+      product_id:productId === 'all'?'':productId,
       period,
       start_date: dateRange.from?.toISOString() || '',
       end_date: dateRange.to?.toISOString() || ''
@@ -80,11 +89,25 @@ export function SearchInterface({ isAdmin, users, onSearch, onExport }: SearchIn
           </SelectContent>
         </Select>
       )}
+
+      <Select value={productId} onValueChange={handleProductChange}>
+        <SelectTrigger className="w-[200px]">
+          <SelectValue placeholder="选择产品" />
+        </SelectTrigger>
+        <SelectContent>
+        <SelectItem value="all">全部产品</SelectItem>
+        {products && products.map(product => (
+            <SelectItem key={product.id} value={product.id}>{product.name}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
       <Select value={period} onValueChange={handlePeriodChange}>
         <SelectTrigger className="w-[200px]">
           <SelectValue placeholder="选择时间周期" />
         </SelectTrigger>
         <SelectContent>
+          <SelectItem value="all">全部时间</SelectItem>
           <SelectItem value="today">今天</SelectItem>
           <SelectItem value="yesterday">昨天</SelectItem>
           <SelectItem value="thisWeek">本周</SelectItem>
@@ -93,6 +116,7 @@ export function SearchInterface({ isAdmin, users, onSearch, onExport }: SearchIn
           <SelectItem value="lastMonth">上月</SelectItem>
         </SelectContent>
       </Select>
+      
       <DateRangePicker setDateRange={setDateRange} />
       <Button onClick={handleSearch}>搜索</Button>
       <Button onClick={onExport} variant="outline">导出</Button>

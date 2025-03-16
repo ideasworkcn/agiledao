@@ -34,7 +34,7 @@ export function DateRangePicker({ setDateRange }: DateRangePickerProps) {
   }
 
   return (
-    <div className={cn("grid gap-2 relative")}>
+    <div className={cn("grid gap-2 relative hidden")}>
       <Popover>
         <PopoverTrigger asChild>
           <Button

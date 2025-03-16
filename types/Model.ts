@@ -140,13 +140,17 @@ export interface UserStory {
   }
 
   export interface TaskHourTableItem {
+    product_id:string;
     product: string;
+    sprint_id: string;
+    feature_id:string;
     user_story: string;
     task: string;
     hours: number;
     note: string;
     create_time: string;
     user_id: string;
+    user_name:string;
   }
 
   export interface ProductCopy{
