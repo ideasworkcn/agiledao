@@ -12,22 +12,25 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useRouter } from 'next/navigation';
-import {
-    Map
-} from "lucide-react";
+import { Map } from "lucide-react";
+import LangSelect from "./LangSelect";
 import { Button } from "@/components/ui/button";
+// import { useTranslation } from 'react-i18next';
+
 
 const navMenu = [
-  { href: "/", label: "Home" },
-  { href: "/workspace", label: "Workspace" },
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/documentation", label: "Documentation" },
-];
+    { href: "/", labelKey: "home" },
+    { href: "/workspace", labelKey: "workspace" },
+    { href: "/dashboard", labelKey: "dashboard" },
+    { href: "/documentation", labelKey: "documentation" },
+  ];
 
+  
 const Navbar = () => {
     const pathname = usePathname();
     const [user, setUser] = useState<{ name?: string; role?: string } | null>(null);
     const router = useRouter();
+    // const { t } = useTranslation();
 
     const handleLogout = async () => {
         try {
@@ -78,6 +81,17 @@ const Navbar = () => {
 
     return (
         <header className="sticky top-0 w-full flex h-16 items-center gap-4 border-b bg-white px-4 md:px-6 shadow-sm">
+             <Link
+                    href="#"
+                    className="flex md:hidden items-center gap-2 text-lg font-semibold md:text-base ml-2 md:ml-4"
+                    prefetch={false}
+                >
+                    <Map className="h-6 w-6 md:h-8 md:w-8 text-black-500" />
+                    <span className=" lg:inline w-32 text-gray-800 truncate" >
+                        敏捷之道
+                    </span>
+                </Link>
+
             <nav className="hidden md:flex flex-col md:flex-row items-center gap-2 lg:gap-4 text-lg font-medium md:text-sm">
                 <Link
                     href="#"
@@ -85,7 +99,7 @@ const Navbar = () => {
                     prefetch={false}
                 >
                     <Map className="h-6 w-6 md:h-8 md:w-8 text-black-500" />
-                    <span className="hidden lg:inline w-32 text-gray-800 truncate">
+                    <span className="hidden lg:inline w-32 text-gray-800 truncate" >
                         敏捷之道
                     </span>
                 </Link>
@@ -100,11 +114,13 @@ const Navbar = () => {
                             }`}
                         prefetch={false}
                     >
-                        {item.label}
+                        {item.labelKey}
                     </Link>
                 ))}
             </nav>
+          
             <div className="ml-auto flex items-center gap-4">
+                {/* <LangSelect /> */}
                 {user ? (
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>

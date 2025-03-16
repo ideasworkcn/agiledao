@@ -120,7 +120,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="container mx-auto py-10">
+    <div className="container px-6  mx-auto py-10">
       <h1 className="text-2xl font-bold mb-4">团队工作统计</h1>
       <div className="space-y-6">
         <SearchInterface 

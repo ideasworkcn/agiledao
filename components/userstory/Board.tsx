@@ -641,7 +641,7 @@ export default function Board({ product }: { product: Product }) {
                 className="h-40 w-60 bg-white hover:bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center space-y-2 transition-colors duration-200"
               >
                 <Plus className="w-8 h-8 text-gray-400" />
-                <span className="text-gray-600 font-medium">Add Epic</span>
+                <span className="text-gray-600 font-medium">ADD EPIC</span>
               </button>
             </div>
           </div>

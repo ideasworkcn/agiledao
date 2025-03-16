@@ -62,7 +62,7 @@ export default function EpicItem({
                     onClick={() => epicAdd(epic.id)} 
                     className="w-full text-left text-sm text-blue-600 hover:text-blue-700"
                   >
-                    Add Epic
+                    + EPIC
                   </button>
                 </DropdownMenuItem>
                 <DropdownMenuItem className="px-3 py-2">
@@ -70,7 +70,7 @@ export default function EpicItem({
                     onClick={() => featureAdd(epic.id)} 
                     className="w-full text-left text-sm text-blue-600 hover:text-blue-700"
                   >
-                    Add Feature
+                    + FEATURE
                   </button>
                 </DropdownMenuItem>
                 <DropdownMenuItem className="px-3 py-2">
@@ -82,7 +82,7 @@ export default function EpicItem({
                     }} 
                     className="w-full text-left text-sm text-red-600 hover:text-red-700"
                   >
-                    Delete Epic
+                    - DELETE EPIC
                   </button>
                 </DropdownMenuItem>
               </DropdownMenuContent>
