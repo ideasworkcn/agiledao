@@ -12,7 +12,7 @@ interface PieChartProps {
 const PieChart = memo<PieChartProps>(({ workloadData }) => {
     console.log(workloadData);
     return (
-      <div className="w-full h-[300px]  h-40 md:h-48">
+      <div className="w-full h-[400px]  h-48 md:h-48">
         {workloadData.length === 0 ? (
           <div className="flex items-center justify-center h-full">
             <p className="text-gray-500">暂无数据</p>

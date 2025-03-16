@@ -10,7 +10,7 @@ import "@/app/globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
 import TaskBoard from "@/components/task/TaskBoard";
-import TaskHoursTable from "@/components/task/TaskHoursTable";
+// import TaskHoursTable from "@/components/task/TaskHoursTable";
 
 import { Button } from "@/components/ui/button";
 import {  useToast } from "@/hooks/use-toast";
@@ -240,14 +240,14 @@ export default function Task() {
             )}
           </Accordion>
         </main>
-        <TaskHoursTable
+        {/* <TaskHoursTable
           backlogList={backlogList}
           setBacklogList={setBacklogList}
           sprint={sprint}
           selectedTask={selectedTask}
           showModal={showModal}
           setShowModal={setShowModal}
-        />
+        /> */}
       </div>
       <Toaster />
     </div>

@@ -193,7 +193,7 @@ export default function Dashboard() {
       <div className="flex flex-col w-full h-full px-8 bg-white dark:bg-gray-900">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center pt-6 pb-4 space-y-4 lg:space-y-0">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">
-            <span className="text-blue-600 dark:text-blue-400 break-all">{product?.name}</span> 产品报表
+            <span className="text-blue-600 dark:text-blue-400 break-all">{product?.name}</span>  Report
           </h1>
           <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 w-full lg:w-auto">
             <DropdownMenu>
@@ -203,7 +203,7 @@ export default function Dashboard() {
                   size="sm"
                   className="bg-blue-500 text-white hover:bg-blue-600 active:bg-blue-700 focus:outline-none focus:ring focus:ring-blue-300 transition-colors duration-150 rounded-full px-4 py-2 text-sm font-medium w-full sm:w-auto"
                 >
-                  切换 Sprint
+                  Choose Sprint
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
@@ -224,34 +224,45 @@ export default function Dashboard() {
               className="bg-gray-200 text-gray-700 hover:bg-gray-300 active:bg-gray-400 focus:outline-none focus:ring focus:ring-gray-300 transition-colors duration-150 rounded-full px-4 py-2 text-sm font-medium w-full sm:w-auto"
               onClick={toggleFullscreen}
             >
-              {isFullscreen ? "退出全屏" : "全屏显示"}
+              {isFullscreen ? "ESC" : "Full Screen"}
             </Button>
           </div>
         </div>
 
-        <main className="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-10 gap-6 w-full py-4">
-          <SprintCard
-            sprint={sprint}
-            backlogList={backlogList}
-            taskList={taskList}
-          />
+        <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 w-full py-4 h-full">
+          {/* Sprint Card - Left Column */}
+          <div className="col-span-1 lg:col-span-4">
+            <SprintCard
+              sprint={sprint}
+              backlogList={backlogList}
+              taskList={taskList}
+            />
+          </div>
 
-          <Card className="col-span-1 md:col-span-2 lg:col-span-6">
-            <CardHeader>
-              <CardTitle className="text-xl md:text-2xl">燃尽图</CardTitle>
-              <CardDescription className="text-sm md:text-base">
-                查看 Sprint 和产品燃尽图
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <LineChart
-                idealBurndownData={idealBurndownData}
-                burndownChartData={burndownChartData}
-              />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 md:pt-10">
-                <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="text-base md:text-lg font-bold">迭代速度</div>
+          {/* Right Column */}
+          <div className="col-span-1 lg:col-span-8 flex flex-col gap-6">
+            {/* Burndown Chart - Full Width */}
+            <Card className="w-full">
+              <CardHeader>
+                <CardTitle className="text-xl md:text-2xl">BurndownChart</CardTitle>
+                <CardDescription className="text-sm md:text-base">
+                  {/* 查看 Sprint 和产品燃尽图 */}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <LineChart
+                  idealBurndownData={idealBurndownData}
+                  burndownChartData={burndownChartData}
+                />
+              </CardContent>
+            </Card>
+
+            {/* Bottom Row - Speed and Workload */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-xl md:text-2xl">Speed</CardTitle>
+                  <CardDescription className="text-sm md:text-base">
                     <div className="text-sm md:text-base text-gray-500 dark:text-gray-400">
                       <GaugeIcon className="w-4 h-4 md:w-5 md:h-5 inline-block mr-1" />
                       {Math.round(
@@ -262,15 +273,19 @@ export default function Dashboard() {
                           velocityData.filter((item) => item.count !== 0).length
                       )} h
                     </div>
-                  </div>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
                   <BarChart
-                    
                     velocityData={velocityData}
                   />
-                </div>
-                <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="text-base md:text-lg font-bold">工作负载</div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-xl md:text-2xl">Work Load</CardTitle>
+                  <CardDescription className="text-sm md:text-base">
                     <div className="text-sm md:text-base text-gray-500 dark:text-gray-400">
                       <ActivityIcon className="w-4 h-4 md:w-5 md:h-5 inline-block mr-1" />
                       {Math.round(
@@ -281,15 +296,18 @@ export default function Dashboard() {
                           workloadData.filter((item) => item.value !== 0).length
                       )} h
                     </div>
-                  </div>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
                   <PieChart
                     workloadData={workloadData}
                   />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </main>
+
       </div>
     </>
   );

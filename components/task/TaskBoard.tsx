@@ -402,12 +402,12 @@ export default function TaskBoard({
   };
 
   // 更新任务工时
-  const handleUpdateTaskHours = (event: React.MouseEvent, task: Task) => {
-    event.stopPropagation();
-    console.log(task);
-    setShowModal(true);
-    setSelectedTask(task);
-  };
+  // const handleUpdateTaskHours = (event: React.MouseEvent, task: Task) => {
+  //   event.stopPropagation();
+  //   console.log(task);
+  //   setShowModal(true);
+  //   setSelectedTask(task);
+  // };
 
   const handleDeleteTask = (task: Task) => {
     if (window.confirm("Are you sure you want to delete this task?")) {
@@ -571,6 +571,25 @@ export default function TaskBoard({
                                     h
                                   </div>
                                 </div>
+                                <div className="items-center hidden xl:flex">
+                                  <div className="ml-2">
+                                    实际工时：
+                                    <input
+                                      type="number"
+                                      name="hours"
+                                      value={editingTask.hours}
+                                      onChange={handleEditChange}
+                                      onKeyDown={(event) => {
+                                        if (event.key === 'Enter') {
+                                          handleEditSave();
+                                        }
+                                      }}
+                                      onClick={(event) => event.stopPropagation()}
+                                      className="mb-1 w-10 border-b"
+                                    />{" "}
+                                    h
+                                  </div>
+                                </div>
                               </>
                             ) : (
                               <>
@@ -588,15 +607,22 @@ export default function TaskBoard({
                                   <span className="font-medium text-gray-600 dark:text-gray-300">预估:</span>
                                   <span className="text-gray-800 dark:text-gray-200">{task.estimated_hours} h</span>
                                 </div>
-                                <div className="hidden xl:flex">工时：{task.hours} h</div>
-                                <div className="flex items-center">
+                                <div
+                                  onClick={(event) => handleEditStart(event, task)}
+                                  className="hidden xl:flex items-center space-x-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded py-1 px-2 transition-colors duration-200 cursor-pointer"
+                                >
+                                  <span className="font-medium text-gray-600 dark:text-gray-300">实际工时:</span>
+                                  <span className="text-gray-800 dark:text-gray-200">{task.hours} h</span>
+                                </div>
+                                {/* <div className="hidden xl:flex">实际工时：{task.hours} h</div> */}
+                                {/* <div className="flex items-center">
                                   <button
                                     className="ml-2 px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
                                     onClick={(event) => handleUpdateTaskHours(event, task)}
                                   >
                                     工时
                                   </button>
-                                </div>
+                                </div> */}
                               </>
                             )}
                           </div>

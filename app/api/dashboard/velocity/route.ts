@@ -25,13 +25,14 @@ export async function GET(request: Request) {
         product_id,
       }
     });
+    // console.log(tasks)
 
     // Calculate completed story points for each sprint
     const velocityData: VelocityItem[] = sprints.map(sprint => {
         const sprintTasks = tasks.filter(task => task.sprint_id === sprint.id);
         const completedStoryPoints = sprintTasks.reduce((sum, task) => {
-          const px = task.px ?? 0;
-          return sum + px;
+          const hours = task.hours ?? 0;
+          return sum + hours;
         }, 0);
   
         return {

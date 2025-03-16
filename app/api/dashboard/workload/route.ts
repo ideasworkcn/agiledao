@@ -43,7 +43,7 @@ export async function GET(request: Request) {
           workload_hours: 0
         };
       }
-      acc[assignerId].workload_hours += task.px || 0;
+      acc[assignerId].workload_hours += task.hours || 0;
       return acc;
     }, {});
 

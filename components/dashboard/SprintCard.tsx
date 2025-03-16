@@ -16,7 +16,7 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
       ? Math.round((taskList.filter((task: Task) => task?.status === "Done").length / taskList.length) * 10000) / 100
       : 0;
     return (
-      <Card className="col-span-full lg:col-span-4 bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300">
+      <Card className="col-span-full lg:col-span-4 bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300 h-full">
         <CardHeader className="border-b border-gray-200 dark:border-gray-700 bg-white gdark:bg-gray-700">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-2 sm:space-y-0">
             <CardTitle className="text-xl font-bold  text-gray-800 dark:text-gray-100">{sprint.name}：{sprint.goal}</CardTitle>
