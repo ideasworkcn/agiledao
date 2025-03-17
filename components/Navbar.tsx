@@ -13,9 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useRouter } from 'next/navigation';
 import { Map } from "lucide-react";
-import LangSelect from "./LangSelect";
 import { Button } from "@/components/ui/button";
-// import { useTranslation } from 'react-i18next';
 
 
 const navMenu = [
@@ -30,7 +28,6 @@ const Navbar = () => {
     const pathname = usePathname();
     const [user, setUser] = useState<{ name?: string; role?: string } | null>(null);
     const router = useRouter();
-    // const { t } = useTranslation();
 
     const handleLogout = async () => {
         try {
@@ -120,7 +117,6 @@ const Navbar = () => {
             </nav>
           
             <div className="ml-auto flex items-center gap-4">
-                {/* <LangSelect /> */}
                 {user ? (
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>

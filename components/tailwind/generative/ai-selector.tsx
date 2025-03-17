@@ -78,8 +78,15 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
                 if (!editor) return;  // Add null check
                 addAIHighlight(editor);
               }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  document.getElementById('ai-submit-button')?.click();
+                }
+              }}
             />
             <Button
+              id="ai-submit-button"
               size="icon"
               className="absolute right-2 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-purple-500 hover:bg-purple-900"
               onClick={() => {
