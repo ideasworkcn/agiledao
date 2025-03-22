@@ -63,9 +63,14 @@ export default function Task() {
         const sprints = await response.json();
         console.log(sprints)
         setSprintList(sprints);
-        if (sprints.length > 0) {
-          setSprint(sprints[0]);
-          const response = await fetch(`/api/sprint/userstory-task?sprint_id=${sprints[0].id}`);
+        const storedSprint = localStorage.getItem("currentSprint");
+        const initialSprint = storedSprint 
+          ? JSON.parse(storedSprint)
+          : sprints[0];
+          
+        if (initialSprint) {
+          setSprint(initialSprint);
+          const response = await fetch(`/api/sprint/userstory-task?sprint_id=${initialSprint.id}`);
           const backlogsAndTasks = await response.json();
           setBacklogList(backlogsAndTasks);
         }
@@ -105,6 +110,7 @@ export default function Task() {
 
   const handleSprintChange = async (newSprint: Sprint) => {
     setSprint(newSprint);
+    localStorage.setItem("currentSprint", JSON.stringify(newSprint));
     try {
       const response = await fetch(`/api/sprint/userstory-task?sprint_id=${newSprint.id}`);
       const backlogsAndTasks = await response.json();

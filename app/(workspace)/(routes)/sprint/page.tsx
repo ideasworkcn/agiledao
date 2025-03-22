@@ -58,8 +58,13 @@ export default function SprintManagement() {
         const sprints = await sprintsResponse.json();
         setSprintList(sprints);
         
-        if (sprints.length > 0) {
-          await getSprintById(sprints[0].id);
+        const storedSprint = localStorage.getItem("currentSprint");
+        const initialSprint = storedSprint 
+          ? sprints.find((s: Sprint) => s.id === JSON.parse(storedSprint).id)
+          : sprints[0];
+          
+        if (initialSprint) {
+          await getSprintById(initialSprint.id);
         }
 
         // Fetch product backlog
@@ -129,6 +134,7 @@ export default function SprintManagement() {
       }
       const sprintData = await response.json();
       setSprint(sprintData);
+      localStorage.setItem("currentSprint", JSON.stringify(sprintData));
       
       
       toast({ title: "成功加载 Sprint 详情", variant: "default" });

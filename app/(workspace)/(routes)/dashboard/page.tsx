@@ -41,6 +41,7 @@ export default function Dashboard() {
     if (currentProduct) {
       setProduct(JSON.parse(currentProduct));
     }
+
   }, []);
 
   useEffect(() => {
@@ -65,9 +66,14 @@ export default function Dashboard() {
         .then(response => response.json())
         .then((sprintList: Sprint[]) => {
           setSprintList(sprintList);
-          if (sprintList.length > 0) {
-            setSprint(sprintList[0]);
-            setCurrentSprint(sprintList[0]);
+          const storedSprint = localStorage.getItem("currentSprint");
+          const initialSprint = storedSprint 
+            ? JSON.parse(storedSprint)
+            : sprintList[0];
+            
+          if (initialSprint) {
+            setSprint(initialSprint);
+            setCurrentSprint(initialSprint);
           }
         })
         .catch(error => {
@@ -170,6 +176,7 @@ export default function Dashboard() {
 
   const handleSprintChange = (selectedSprint:Sprint) => {
     setCurrentSprint(selectedSprint);
+    localStorage.setItem("currentSprint", JSON.stringify(selectedSprint));
   };
 
   const toggleFullscreen = () => {
