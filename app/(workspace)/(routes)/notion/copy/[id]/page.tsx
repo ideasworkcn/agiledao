@@ -162,6 +162,26 @@ export default function CopyEditPage() {
     }
   }
 
+  const handlePrint = () => {
+    // 确保使用 UTF-8 编码
+    const originalTitle = document.title;
+    document.title = "打印预览";
+    
+    // 添加 meta 标签确保编码
+    const meta = document.createElement('meta');
+    meta.setAttribute('charset', 'UTF-8');
+    document.head.appendChild(meta);
+  
+    // 打印
+    window.print();
+  
+    // 清理
+    setTimeout(() => {
+      document.title = originalTitle;
+      meta.remove();
+    }, 1000);
+  };
+
   useEffect(() => {
     if (id) fetchCopy()
   }, [id])
@@ -187,7 +207,7 @@ export default function CopyEditPage() {
       <div className="flex justify-end mb-8 print:hidden">
         <button
           className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
-          onClick={() => window.print()}
+          onClick={handlePrint}
         >
           <PrinterIcon className='w-4 h-4'></PrinterIcon>
           打印
@@ -236,6 +256,9 @@ export default function CopyEditPage() {
       </article>
 
       <style jsx global>{`
+
+     
+        
         @media print {
           @page {
             margin: 2cm;
@@ -243,7 +266,8 @@ export default function CopyEditPage() {
 
           body * {
             visibility: hidden;
-          }
+            font-family: 'AlibabaPuHuiTi';
+           }
 
           article,
           article * {

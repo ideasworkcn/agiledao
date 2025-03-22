@@ -12,6 +12,7 @@ const publicPaths = new Set([
   '/unauthorized',
   '/worklog/user',
   '/api/(.*)', 
+  '/fonts/(.*)',
   '/uploads/(.*)'
 ])
 
@@ -63,5 +64,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/|static/|uploads/|.*\.css$).*)']
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/|static/|uploads/|fonts/|.*\.css$).*)']
 }
