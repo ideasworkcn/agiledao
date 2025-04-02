@@ -38,7 +38,7 @@ export async function GET(request: Request) {
     });
 
     // 计算初始总工作量，处理可能的null值
-    const initialTotalHours = backlogItems.reduce((sum, item) => {
+    const initialTotalHours = backlogItems.reduce((sum: number, item:any) => {
       const estimate = item.user_story?.estimate ?? 0;
       return sum + (estimate * 8);
     }, 0);
@@ -89,7 +89,7 @@ export async function GET(request: Request) {
   });
 
   // console.log('Initial total hours:', initialTotalHours);
-  console.log('Daily data:', dailyData);
+  // console.log('Daily data:', dailyData);
   // console.log('Tasks:', tasks);
 
   // 5. 生成燃尽图数据

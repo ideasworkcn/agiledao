@@ -113,7 +113,10 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
   };
 
   const renderEditableField = (col: Column, rowIndex: number, row: UserStory) => {
-    const value = inputValues[`${rowIndex}-${col.key.toString()}`] ?? row[col.key];
+    const rawValue = inputValues[`${rowIndex}-${col.key.toString()}`] ?? row[col.key];
+    const value = typeof rawValue === 'string' || typeof rawValue === 'number' 
+      ? rawValue 
+      : '';
     
     if (col.type === 'textarea') {
       return (

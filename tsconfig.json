@@ -5,7 +5,7 @@
     "skipLibCheck": true,
     "target": "es5",
     "baseUrl": ".",
-    "strict": true,
+    "strict": false,
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",

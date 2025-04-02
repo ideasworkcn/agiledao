@@ -25,12 +25,12 @@ export async function POST(request: Request) {
         );
       }
 
-      const { id, task_id, hours } = taskHourData;
+      const { id, task_id, hours, task, ...dataWithoutTask } = taskHourData;
       const createData = {
-        ...taskHourData,
+        ...dataWithoutTask,
+        id: crypto.randomUUID(),
         create_time: moment().format("YYYY-MM-DD HH:mm:ss"),
-        task: { connect: { id: task_id } },
-        task_id: undefined
+        task: { connect: { id: task_id } }
       };
 
       // Check if record exists
