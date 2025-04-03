@@ -1,8 +1,13 @@
 import { OpenAI } from "openai";
+import fs from 'fs';
+import path from 'path';
+
+const configPath = path.join(process.cwd(), 'config.json');
+const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
 
 const openai = new OpenAI({
-  baseURL: 'https://api.deepseek.com',
-  apiKey: process.env.OPENAI_API_KEY,
+  baseURL: config.openai.baseURL || 'https://api.deepseek.com',
+  apiKey: config.openai.apiKey,
 });
 
 export async function POST(req: Request) {

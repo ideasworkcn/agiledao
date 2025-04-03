@@ -1,6 +1,8 @@
 import OpenAI from "openai";
 import type { ChatCompletionMessageParam } from "openai/resources/index.mjs";
 import { match } from "ts-pattern";
+import fs from 'fs';
+import path from 'path';
 import { NextResponse } from 'next/server';
 // Create an OpenAI API client (that's edge friendly!)
 
@@ -8,14 +10,18 @@ import { NextResponse } from 'next/server';
 // export const runtime = "edge";
 
 export async function POST(req: Request): Promise<Response> {
+
+  const configPath = path.join(process.cwd(), 'config.json');
+  const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
   
   const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-    baseURL: process.env.OPENAI_BASE_URL,
+    baseURL: config.openai.baseURL || 'https://api.deepseek.com',
+    apiKey: config.openai.apiKey,
   });
-  // Check if the OPENAI_API_KEY is set, if not return 400
-  if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY === "") {
-    return new Response("Missing OPENAI_API_KEY - make sure to add it to your .env file.", {
+  
+  // Check if the API key is set, if not return 400
+  if (!config.openai.apiKey || config.openai.apiKey === "") {
+    return new Response("Missing OpenAI API key - make sure to add it to config.json file.", {
       status: 400,
     });
   }

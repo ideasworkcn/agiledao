@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CalendarIcon } from "@radix-ui/react-icons"
+import { CalendarIcon } from 'lucide-react'
 import {  format } from "date-fns"
 import { DateRange } from "react-day-picker"
 import { X } from 'lucide-react'
@@ -34,7 +34,7 @@ export function DateRangePicker({ setDateRange }: DateRangePickerProps) {
   }
 
   return (
-    <div className={cn("grid gap-2 relative hidden")}>
+    <div className={cn("grid gap-2 relative")}>
       <Popover>
         <PopoverTrigger asChild>
           <Button

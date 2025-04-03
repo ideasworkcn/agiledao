@@ -17,10 +17,10 @@ import { Button } from "@/components/ui/button";
 
 
 const navMenu = [
-    { href: "/", labelKey: "home" },
-    { href: "/workspace", labelKey: "workspace" },
-    { href: "/dashboard", labelKey: "dashboard" },
-    { href: "/documentation", labelKey: "documentation" },
+    { href: "/", labelKey: "Home" },
+    { href: "/workspace", labelKey: "Workspace" },
+    { href: "/dashboard", labelKey: "Dashboard" },
+    { href: "/documentation", labelKey: "Documentation" },
   ];
 
   
@@ -83,7 +83,8 @@ const Navbar = () => {
                     className="flex md:hidden items-center gap-2 text-lg font-semibold md:text-base ml-2 md:ml-4"
                     prefetch={false}
                 >
-                    <Map className="h-6 w-6 md:h-8 md:w-8 text-black-500" />
+                    {/* <Map className="h-6 w-6 md:h-8 md:w-8 text-black-500" /> */}
+                    <img src="/android-chrome-192x192.png" alt="敏捷之道" className="h-6 w-6 md:h-8 md:w-8 rounded-full shadow-lg" />
                     <span className=" lg:inline w-32 text-gray-800 truncate" >
                         敏捷之道
                     </span>
@@ -95,7 +96,8 @@ const Navbar = () => {
                     className="flex items-center gap-2 text-lg font-semibold md:text-base ml-2 md:ml-4"
                     prefetch={false}
                 >
-                    <Map className="h-6 w-6 md:h-8 md:w-8 text-black-500" />
+                    {/* <Map className="h-6 w-6 md:h-8 md:w-8 text-black-500" /> */}
+                    <img src="/android-chrome-192x192.png" alt="敏捷之道" className="h-8 w-8 md:h-10 md:w-10 rounded-full shadow-lg" />
                     <span className="hidden lg:inline w-32 text-gray-800 truncate" >
                         敏捷之道
                     </span>

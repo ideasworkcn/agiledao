@@ -85,7 +85,7 @@ export default function FeatureItem({
                 {...provided.droppableProps} 
                 ref={provided.innerRef} 
                 className={`space-y-2 mt-2 p-2 rounded transition-colors duration-200 ${
-                  snapshot.isDraggingOver ? 'bg-yellow-100' : 'bg-blue-100'
+                  snapshot.isDraggingOver ? 'bg-yellow-100' : 'bg-blue-50'
                 }`}
               >
                 {feature.userstories?.map((userstory, index) => (

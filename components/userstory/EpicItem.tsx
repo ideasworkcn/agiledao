@@ -94,7 +94,7 @@ export default function EpicItem({
                 {...provided.droppableProps} 
                 ref={provided.innerRef} 
                 className={`min-h-[200px]  flex flex-row space-x-4 p-3 rounded-md transition-colors duration-200 ${
-                  snapshot.isDraggingOver ? 'bg-blue-50' : 'bg-gray-50'
+                  snapshot.isDraggingOver ? 'bg-blue-200' : 'bg-blue-50'
                 }`}
               >
                 {epic.features?.map((feature, index) => (

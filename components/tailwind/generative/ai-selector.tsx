@@ -32,9 +32,29 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
     api: "/api/generate",
 
     onResponse: (response) => {
-      if (response.status === 429) {
-        toast.error("You have reached your request limit for the day.");
-        return;
+      // 处理不同的错误状态码
+      switch (response.status) {
+        case 400:
+          toast.error("请求格式错误，请检查请求体格式");
+          return;
+        case 401:
+          toast.error("认证失败，请检查API密钥是否正确");
+          return;
+        case 402:
+          toast.error("账户余额不足，请及时充值");
+          return;
+        case 422:
+          toast.error("请求参数错误，请检查参数");
+          return;
+        case 429:
+          toast.error("已达到请求速率限制，请稍后重试");
+          return;
+        case 500:
+          toast.error("服务器内部错误，请稍后重试");
+          return;
+        case 503:
+          toast.error("服务器繁忙，请稍后重试");
+          return;
       }
     },
     onError: (e) => {

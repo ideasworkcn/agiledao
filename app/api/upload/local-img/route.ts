@@ -45,7 +45,21 @@ export async function POST(request: NextRequest) {
         await writeFile(filePath, buffer)
         console.log("文件写入成功")
 
-        const fileUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/uploads/${product_id}/${uniqueFilename}`
+        // 读取配置文件
+        const configPath = path.join(process.cwd(), 'config.json')
+        let config = { serviceUrl: 'http://localhost:3000' } // 默认值
+        
+        try {
+          const fileContent = fs.readFileSync(configPath, 'utf-8')
+          config = JSON.parse(fileContent)
+        } catch (error) {
+          if (error.code !== 'ENOENT') {
+            throw error
+          }
+          console.warn('使用默认配置，因为config.json文件不存在')
+        }
+        
+        const fileUrl = `${config.serviceUrl}/uploads/${product_id}/${uniqueFilename}`
         console.log(`文件访问URL: ${fileUrl}`)
         
         return NextResponse.json({

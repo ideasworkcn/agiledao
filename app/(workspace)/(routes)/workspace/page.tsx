@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardTitle } from "@/components/ui/card"
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
-import { ChevronDownIcon } from "@radix-ui/react-icons"
+import { ChevronDownIcon, SettingsIcon } from "lucide-react"
 import Link from "next/link"
 import { Map, ListTodo, TrendingUpIcon, CheckSquare, Users, BarChart2 , Briefcase,Gauge, FileIcon, FileBox } from "lucide-react"
 import React, { useState, useEffect } from 'react';
@@ -165,6 +165,14 @@ export default function Workspace() {
         color: "text-orange-500",
         roles: ['Team Member', 'Scrum Master', 'Product Owner']
       },
+      {
+        href: "/system",
+        title: "系统设置",
+        content: "系统设置",
+        icon: SettingsIcon,
+        color: "text-blue-500",
+        roles: ['Scrum Master']
+      },
       // {
       //   href: "/worklog/scrum-master",
       //   title: "工作统计",
@@ -184,94 +192,118 @@ export default function Workspace() {
   }
 
   return (
-    <div className="flex flex-col bg-white">
-      <div className="container mx-auto px-4 py-16">
-        <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 text-center">
-          敏捷之道 Agiledao
-        </h1>
-        <p className="text-center text-gray-600 dark:text-gray-400 mb-12 text-xl">
-          极简敏捷开发管理工具
-        </p>
-        <div className="bg-gray-50 dark:bg-gray-900 rounded-3xl p-4 sm:p-6 md:p-8 mb-8 sm:mb-10 md:mb-12">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6">
-            <h2 className="text-xl sm:text-2xl text-gray-800 dark:text-gray-200 mb-4 sm:mb-0">
-              当前产品:{" "}
-              <span className="text-2xl sm:text-3xl font-semibold text-blue-600 dark:text-blue-400 block sm:inline mt-1 sm:mt-0">
-                {currentProduct?.name ?? "未选择产品"}
-              </span>
-            </h2>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className="w-full sm:w-auto bg-white text-gray-800 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-full transition-colors duration-200 flex items-center justify-center space-x-2 px-4 sm:px-6 py-2 sm:py-3 text-base sm:text-lg"
-                  >
-                    <span>切换产品</span>
-                    <ChevronDownIcon className="h-4 w-4 sm:h-5 sm:w-5" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  {products.map((product: any) => (
-                    <DropdownMenuItem
-                      key={product.id}
-                      onClick={() => handleProductChange(product)}
-                      className="hover:bg-gray-100 dark:hover:bg-gray-700 px-3 sm:px-4 py-1 sm:py-2 text-base sm:text-lg"
-                    >
-                      {product.name}
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-              {userRole === 'Scrum Master' && (
-                <Button
-                  variant="outline"
-                  onClick={handleManageProducts}
-                  className="w-full sm:w-auto hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full px-4 sm:px-6 py-2 sm:py-3 text-base sm:text-lg"
-                >
-                  管理产品
-                </Button>
-              )}
-            </div>
-          </div>
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-white to-gray-50 dark:from-gray-950 dark:to-gray-900">
+  <div className="container mx-auto px-4 md:px-6 py-12 md:py-16">
+    {/* Header Section with Larger Typography */}
+    <div className="mb-12 md:mb-16 text-center">
+      <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
+        敏捷之道 <span className="text-blue-600 dark:text-blue-400">Agiledao</span>
+      </h1>
+      <p className="text-gray-600 dark:text-gray-300 text-xl md:text-2xl">
+        极简敏捷开发管理工具
+      </p>
+    </div>
+
+    {/* Product Selection Card with Improved Text Clarity */}
+    <div className="backdrop-blur-sm bg-white/90 dark:bg-gray-800/90 shadow-md rounded-2xl p-6 md:p-8 mb-12">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div className="space-y-2">
+          <p className="text-base md:text-lg font-medium text-gray-500 dark:text-gray-400">当前产品</p>
+          <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 dark:text-gray-100">
+            {currentProduct?.name ?? "未选择产品"}
+          </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {loading ? (
-            Array.from({ length: 8 }).map((_, index) => (
-              <Card key={index} className="dark:bg-gray-900 rounded-3xl overflow-hidden">
-                <CardContent className="p-8">
-                  <div className="flex items-center mb-4">
-                    <Skeleton className="w-10 h-10 rounded-full" />
-                    <CardTitle className="ml-4">
-                      <Skeleton className="h-8 w-32" />
-                    </CardTitle>
-                  </div>
-                  <Skeleton className="h-6 w-full" />
-                  <Skeleton className="h-6 w-3/4 mt-2" />
-                </CardContent>
-              </Card>
-            ))
-          ) : (
-            menuItems?.map((item) => (
-              <Link href={item.href} key={item.href} className="block">
-                <Card className="dark:bg-gray-900 rounded-3xl overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                  <CardContent className="p-8">
-                    <div className="flex items-center mb-4">
-                      {item.icon && <item.icon className={`w-10 h-10 ${item.color}`} />}
-                      <CardTitle className="text-2xl font-semibold text-gray-800 dark:text-gray-200 ml-4">
-                        {item.title}
-                      </CardTitle>
-                    </div>
-                    <p className="text-gray-600 dark:text-gray-400 text-lg">
-                      {item.content}
-                    </p>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))
+        
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                className="w-full sm:w-auto bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg font-medium text-base md:text-lg px-6 py-3"
+              >
+                <span>切换产品</span>
+                <ChevronDownIcon className="h-5 w-5 ml-2 opacity-70" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-64 bg-white dark:bg-gray-800 shadow-lg rounded-lg border-0">
+              {products.map((product: any) => (
+                <DropdownMenuItem
+                  key={product.id}
+                  onClick={() => handleProductChange(product)}
+                  className="cursor-pointer focus:bg-gray-100 dark:focus:bg-gray-700 text-base md:text-lg py-3"
+                >
+                  {product.name}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          
+          {userRole === 'Scrum Master' && (
+            <Button
+              variant="outline"
+              onClick={handleManageProducts}
+              className="w-full sm:w-auto text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 text-base md:text-lg px-6 py-3"
+            >
+              管理产品
+            </Button>
           )}
         </div>
       </div>
     </div>
+
+    {/* Menu Grid with Larger Text Cards */}
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {loading ? (
+        Array.from({ length: 9 }).map((_, index) => (
+          <Card key={index} className="rounded-xl border-0 shadow-md overflow-hidden ">
+            <CardContent className="p-8  r">
+              <div className="flex items-center mb-6">
+                <Skeleton className="w-10 h-10 rounded-full" />
+                <div className="ml-4 flex-1">
+                  <Skeleton className="h-8 w-32" />
+                </div>
+              </div>
+              <Skeleton className="h-6 w-full mt-3" />
+              <Skeleton className="h-6 w-3/4 mt-3" />
+            </CardContent>
+          </Card>
+        ))
+      ) : (
+        menuItems?.map((item) => (
+          <Link href={item.href} key={item.href} className="block group">
+            <Card className="rounded-xl border-0 shadow-md dark:bg-gray-800 h-full hover:shadow-lg transition-all duration-200 overflow-hidden ">
+              <CardContent className="p-8 ">
+                <div className="flex items-center mb-4">
+                  <div className={`p-3 rounded-lg bg-opacity-15 ${getIconBackgroundColor(item.color)}`}>
+                    {item.icon && <item.icon className={`w-8 h-8 ${item.color}`} />}
+                  </div>
+                  <CardTitle className="text-xl md:text-2xl font-semibold text-gray-800 dark:text-gray-200 ml-4">
+                    {item.title}
+                  </CardTitle>
+                </div>
+                <p className="text-gray-600 dark:text-gray-400 text-base md:text-lg leading-relaxed mt-2">
+                  {item.content}
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
+        ))
+      )}
+    </div>
+  </div>
+</div>
   )
 }
+
+
+{/* Helper function to get appropriate background color */}
+function getIconBackgroundColor(color: string) {
+  if (color.includes('blue')) return 'bg-blue-100 dark:bg-blue-900/30';
+  if (color.includes('green')) return 'bg-green-100 dark:bg-green-900/30';
+  if (color.includes('red')) return 'bg-red-100 dark:bg-red-900/30';
+  if (color.includes('yellow')) return 'bg-yellow-100 dark:bg-yellow-900/30';
+  if (color.includes('purple')) return 'bg-purple-100 dark:bg-purple-900/30';
+  if (color.includes('pink')) return 'bg-pink-100 dark:bg-pink-900/30';
+  if (color.includes('indigo')) return 'bg-indigo-100 dark:bg-indigo-900/30';
+  return 'bg-gray-100 dark:bg-gray-800';
+} 
