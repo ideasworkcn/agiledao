@@ -97,7 +97,7 @@ const Navbar = () => {
                     prefetch={false}
                 >
                     {/* <Map className="h-6 w-6 md:h-8 md:w-8 text-black-500" /> */}
-                    <img src="/android-chrome-192x192.png" alt="敏捷之道" className="h-8 w-8 md:h-10 md:w-10 rounded-full shadow-lg" />
+                    <img src="/android-chrome-192x192.png" alt="敏捷之道" className="h-6 w-6 md:h-8 md:w-8 rounded-full shadow-lg" />
                     <span className="hidden lg:inline w-32 text-gray-800 truncate" >
                         敏捷之道
                     </span>

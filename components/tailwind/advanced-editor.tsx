@@ -81,17 +81,32 @@ const TailwindAdvancedEditor = ({ copy, saveCopy }: TailwindAdvancedEditorProps)
 
 
   const debouncedUpdates = useDebouncedCallback(async (editor: EditorInstance) => {
-    const json = editor.getJSON();
-    const textContent = editor.getText(); // 获取纯文本内容
-    const chineseCharCount = (textContent.match(/[\u4e00-\u9fa5]/g) || []).length; // 统计中文字符
-    const wordCount = textContent.split(/\s+/).filter(Boolean).length; // 统计英文单词
-    const totalCount = chineseCharCount + wordCount; // 综合统计
-    
-    setCharsCount(totalCount);
-    localStorage.setItem("html-content", highlightCodeblocks(editor.getHTML()));
-    localStorage.setItem("novel-content", JSON.stringify(json));
-    localStorage.setItem("markdown", editor.storage.markdown.getMarkdown());
-    setSaveStatus("unSaved");
+    try {
+      const json = editor.getJSON();
+      const textContent = editor.getText();
+      const chineseCharCount = (textContent.match(/[\u4e00-\u9fa5]/g) || []).length;
+      const wordCount = textContent.split(/\s+/).filter(Boolean).length;
+      const totalCount = chineseCharCount + wordCount;
+      
+      setCharsCount(totalCount);
+      
+      // 使用requestIdleCallback优化性能
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => {
+          localStorage.setItem("html-content", highlightCodeblocks(editor.getHTML()));
+          localStorage.setItem("novel-content", JSON.stringify(json));
+          localStorage.setItem("markdown", editor.storage.markdown.getMarkdown());
+        });
+      } else {
+        localStorage.setItem("html-content", highlightCodeblocks(editor.getHTML()));
+        localStorage.setItem("novel-content", JSON.stringify(json));
+        localStorage.setItem("markdown", editor.storage.markdown.getMarkdown());
+      }
+      
+      setSaveStatus("未保存");
+    } catch (error) {
+      console.error('编辑器更新错误:', error);
+    }
   }, 500);
 
   useEffect(() => {
@@ -119,40 +134,60 @@ const TailwindAdvancedEditor = ({ copy, saveCopy }: TailwindAdvancedEditorProps)
 
   const saveNovelCopy = async (editor?: EditorInstance) => {
     try {
-      if (!copy || !saveCopy) return;
+      if (!copy || !saveCopy) {
+        setSaveStatus('保存失败: 缺少必要参数');
+        return;
+      }
       
       setSaveStatus('保存中...');
-      // 直接从编辑器获取最新内容
-      const content = editor ? editor.getJSON() : JSON.parse(localStorage.getItem('novel-content') || 'null');
-      console.log( editor?editor.getJSON():'')
-      const markdownContent = editor ? editor.storage.markdown.getMarkdown() : localStorage.getItem('markdown') || '';
-
-      // Extract title and intro from content if it exists
-      if (content) {
+      
+      // 添加性能监控
+      const startTime = performance.now();
+      
+      let content, markdownContent;
       try {
+        content = editor ? editor.getJSON() : JSON.parse(localStorage.getItem('novel-content') || 'null');
+        markdownContent = editor ? editor.storage.markdown.getMarkdown() : localStorage.getItem('markdown') || '';
+
+        // 提取标题
         if (content?.content?.length > 0) {
           const heading = content.content.find((item: any) => item.type === 'heading');
-          const paragraph = content.content.find((item: any) => item.type === 'paragraph');
-          
           if (heading?.content?.[0]?.text) {
             copy.title = heading.content[0].text;
           }
         }
-      } catch (error) {
-        console.error('Error parsing content:', error);
+      } catch (parseError) {
+        console.error('内容解析错误:', parseError);
+        setSaveStatus('保存失败: 内容解析错误');
+        return;
       }
-    }
-      const updatedCopy:ProductCopy = {
+      
+      const updatedCopy: ProductCopy = {
         ...copy,
-        content: JSON.stringify(content) || '', // Ensure content is always a string
+        content: JSON.stringify(content) || '',
         md_content: markdownContent || '',
       };
 
       await saveCopy(updatedCopy);
+      
+      // 记录保存耗时
+      const endTime = performance.now();
+      console.log(`保存耗时: ${(endTime - startTime).toFixed(2)}ms`);
+      
       setSaveStatus('已保存');
+      
+      // 3秒后自动清除保存状态
+      setTimeout(() => {
+        setSaveStatus(prev => prev === '已保存' ? '' : prev);
+      }, 3000);
     } catch (error) {
       console.error('保存失败:', error);
-      setSaveStatus('保存失败');
+      setSaveStatus('保存失败: ' + (error instanceof Error ? error.message : String(error)));
+      
+      // 5秒后自动清除错误状态
+      setTimeout(() => {
+        setSaveStatus('');
+      }, 5000);
     }
   };
 
@@ -234,7 +269,7 @@ const TailwindAdvancedEditor = ({ copy, saveCopy }: TailwindAdvancedEditorProps)
         <EditorContent
           initialContent={initialContent}
           extensions={extensions}
-          className="relative  p-24 min-h-[500px] w-full max-w-screen-xl border-muted bg-background sm:mb-[calc(20vh)] sm:rounded-lg sm:border sm:shadow-lg"
+          className="relative p-24 min-h-[700px] w-full max-w-screen-xl border-muted bg-background sm:mb-[calc(20vh)] sm:rounded-lg sm:border sm:shadow-lg"
           editorProps={{
             handleDOMEvents: {
               keydown: (_view, event) => handleCommandNavigation(event),
