@@ -21,7 +21,7 @@ import { ColorSelector } from "./selectors/color-selector";
 import { LinkSelector } from "./selectors/link-selector";
 import { NodeSelector } from "./selectors/node-selector";
 import { MathSelector } from "./selectors/math-selector";
-import { Separator } from "./ui/separator";
+import { Separator } from "@/components/ui/separator";
 
 import { handleImageDrop, handleImagePaste } from "novel/plugins";
 import GenerativeMenuSwitch from "./generative/generative-menu-switch";
@@ -30,7 +30,6 @@ import { TextButtons } from "./selectors/text-buttons";
 import { slashCommand, suggestionItems } from "./slash-command";
 import { ProductCopy } from "@/types/Model";
 import { useRouter } from 'next/navigation'
-import { AudioSelector } from "./selectors/audio-selector";
 import hljs from "highlight.js"
 
 const markdownExtension = MarkdownExtension.configure({
@@ -288,8 +287,6 @@ const TailwindAdvancedEditor = ({ copy, saveCopy }: TailwindAdvancedEditorProps)
             <TextButtons />
             <Separator orientation="vertical" />
             <ColorSelector open={openColor} onOpenChange={setOpenColor} />
-            <Separator orientation="vertical" />
-            <AudioSelector open={openAudio} onOpenChange={setOpenAudio} />
           </GenerativeMenuSwitch>
         </EditorContent>
       </EditorRoot>

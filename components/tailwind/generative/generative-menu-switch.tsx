@@ -2,8 +2,8 @@ import { EditorBubble, useEditor } from "novel";
 import { removeAIHighlight } from "novel/extensions";
 import {} from "novel/plugins";
 import { Fragment, type ReactNode, useEffect } from "react";
-import { Button } from "../ui/button";
-import Magic from "../ui/icons/magic";
+import { Button } from "@/components/ui/button";
+import { Wand2 } from "lucide-react";
 import { AISelector } from "./ai-selector";
 
 interface GenerativeMenuSwitchProps {
@@ -39,7 +39,7 @@ const GenerativeMenuSwitch = ({ children, open, onOpenChange }: GenerativeMenuSw
             onClick={() => onOpenChange(true)}
             size="sm"
           >
-            <Magic className="h-5 w-5" />
+            <Wand2 className="h-5 w-5" />
             Ask AI
           </Button>
           {children}

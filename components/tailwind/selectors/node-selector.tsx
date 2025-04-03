@@ -13,9 +13,12 @@ import {
 } from "lucide-react";
 import { EditorBubbleItem, useEditor } from "novel";
 
-import { Button } from "@/components/tailwind/ui/button";
-import { PopoverContent, PopoverTrigger } from "@/components/tailwind/ui/popover";
-import { Popover } from "@radix-ui/react-popover";
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 export type SelectorItem = {
   name: string;
@@ -83,6 +86,7 @@ const items: SelectorItem[] = [
     isActive: (editor) => editor?.isActive("codeBlock") ?? false,
   },
 ];
+
 interface NodeSelectorProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -96,14 +100,14 @@ export const NodeSelector = ({ open, onOpenChange }: NodeSelectorProps) => {
   };
 
   return (
-    <Popover modal={true} open={open} onOpenChange={onOpenChange}>
-      <PopoverTrigger asChild className="gap-2 rounded-none border-none hover:bg-accent focus:ring-0">
-        <Button size="sm" variant="ghost" className="gap-2">
-          <span className="whitespace-nowrap text-sm">{activeItem.name}</span>
+    <Popover open={open} onOpenChange={onOpenChange}>
+      <PopoverTrigger asChild>
+        <Button variant="ghost" size="sm" className="gap-2 h-8">
+          <span className="text-sm">{activeItem.name}</span>
           <ChevronDown className="h-4 w-4" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent sideOffset={5} align="start" className="w-48 p-1">
+      <PopoverContent className="w-48 p-1" align="start">
         {items.map((item) => (
           <EditorBubbleItem
             key={item.name}
@@ -111,9 +115,9 @@ export const NodeSelector = ({ open, onOpenChange }: NodeSelectorProps) => {
               item.command(editor);
               onOpenChange(false);
             }}
-            className="flex cursor-pointer items-center justify-between rounded-sm px-2 py-1 text-sm hover:bg-accent"
+            className="flex items-center justify-between rounded-sm px-2 py-1 text-sm hover:bg-accent cursor-pointer"
           >
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center gap-2">
               <div className="rounded-sm border p-1">
                 <item.icon className="h-3 w-3" />
               </div>

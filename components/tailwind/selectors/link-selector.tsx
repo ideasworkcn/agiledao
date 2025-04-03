@@ -1,7 +1,10 @@
-import { Button } from "@/components/tailwind/ui/button";
-import { PopoverContent } from "@/components/tailwind/ui/popover";
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { Popover, PopoverTrigger } from "@radix-ui/react-popover";
 import { Check, Trash } from "lucide-react";
 import { useEditor } from "novel";
 import { useEffect, useRef } from "react";
@@ -14,6 +17,7 @@ export function isValidUrl(url: string) {
     return false;
   }
 }
+
 export function getUrlFromString(str: string) {
   if (isValidUrl(str)) return str;
   try {
@@ -24,6 +28,7 @@ export function getUrlFromString(str: string) {
     return null;
   }
 }
+
 interface LinkSelectorProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -37,10 +42,11 @@ export const LinkSelector = ({ open, onOpenChange }: LinkSelectorProps) => {
   useEffect(() => {
     inputRef.current?.focus();
   });
+
   if (!editor) return null;
 
   return (
-    <Popover modal={true} open={open} onOpenChange={onOpenChange}>
+    <Popover open={open} onOpenChange={onOpenChange} modal={true}>
       <PopoverTrigger asChild>
         <Button size="sm" variant="ghost" className="gap-2 rounded-none border-none">
           <p className="text-base">↗</p>
@@ -65,7 +71,7 @@ export const LinkSelector = ({ open, onOpenChange }: LinkSelectorProps) => {
               onOpenChange(false);
             }
           }}
-          className="flex  p-1 "
+          className="flex p-1"
         >
           <input
             ref={inputRef}
@@ -82,7 +88,7 @@ export const LinkSelector = ({ open, onOpenChange }: LinkSelectorProps) => {
               className="flex h-8 items-center rounded-sm p-1 text-red-600 transition-all hover:bg-red-100 dark:hover:bg-red-800"
               onClick={() => {
                 editor.chain().focus().unsetLink().run();
-                if (!inputRef.current) return; 
+                if (!inputRef.current) return;
                 inputRef.current.value = "";
                 onOpenChange(false);
               }}

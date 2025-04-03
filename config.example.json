@@ -1,0 +1,7 @@
+{
+  "openai": {
+    "baseURL": "https://api.deepseek.com",
+    "apiKey": "sk-"
+  },
+  "serviceUrl": "http://localhost:80"
+}

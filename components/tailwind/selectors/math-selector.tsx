@@ -1,4 +1,4 @@
-import { Button } from "@/components/tailwind/ui/button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SigmaIcon } from "lucide-react";
 import { useEditor } from "novel";
@@ -12,8 +12,8 @@ export const MathSelector = () => {
     <Button
       variant="ghost"
       size="sm"
-      className="rounded-none w-12"
-      onClick={(evt) => {
+      className={cn("rounded-none w-12")}
+      onClick={() => {
         if (editor.isActive("math")) {
           editor.chain().focus().unsetLatex().run();
         } else {
@@ -27,7 +27,9 @@ export const MathSelector = () => {
       }}
     >
       <SigmaIcon
-        className={cn("size-4", { "text-blue-500": editor.isActive("math") })}
+        className={cn("h-4 w-4", {
+          "text-primary": editor.isActive("math")
+        })}
         strokeWidth={2.3}
       />
     </Button>

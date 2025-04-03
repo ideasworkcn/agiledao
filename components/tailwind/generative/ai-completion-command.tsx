@@ -1,25 +1,28 @@
-import { CommandGroup, CommandItem, CommandSeparator } from "../ui/command";
-import { useEditor } from "novel";
-import { Check, TextQuote, TrashIcon } from "lucide-react";
+import {
+  CommandGroup,
+  CommandItem,
+  CommandSeparator,
+} from "@/components/ui/command"
+import { useEditor } from "novel"
+import { Check, TextQuote, Trash } from "lucide-react"
 
 const AICompletionCommands = ({
   completion,
   onDiscard,
 }: {
-  completion: string;
-  onDiscard: () => void;
+  completion: string
+  onDiscard: () => void
 }) => {
-  const { editor } = useEditor();
+  const { editor } = useEditor()
 
   return (
     <>
       <CommandGroup>
         <CommandItem
-          className="gap-2 px-4"
           value="replace"
           onSelect={() => {
-            if (!editor) return;
-            const selection = editor.view.state.selection;
+            if (!editor) return
+            const selection = editor.view.state.selection
 
             editor
               .chain()
@@ -29,41 +32,39 @@ const AICompletionCommands = ({
                   from: selection.from,
                   to: selection.to,
                 },
-                completion,
+                completion
               )
-              .run();
+              .run()
           }}
         >
-          <Check className="h-4 w-4 text-muted-foreground" />
+          <Check className="mr-2 h-4 w-4" />
           Replace selection
         </CommandItem>
         <CommandItem
-          className="gap-2 px-4"
           value="insert"
           onSelect={() => {
-            if (!editor) return;
-            const selection = editor.view.state.selection;
+            if (!editor) return
+            const selection = editor.view.state.selection
             editor
               .chain()
               .focus()
               .insertContentAt(selection.to + 1, completion)
-              .run();
+              .run()
           }}
         >
-          <TextQuote className="h-4 w-4 text-muted-foreground" />
+          <TextQuote className="mr-2 h-4 w-4" />
           Insert below
         </CommandItem>
       </CommandGroup>
       <CommandSeparator />
-
       <CommandGroup>
-        <CommandItem onSelect={onDiscard} value="thrash" className="gap-2 px-4">
-          <TrashIcon className="h-4 w-4 text-muted-foreground" />
+        <CommandItem onSelect={onDiscard} value="trash">
+          <Trash className="mr-2 h-4 w-4" />
           Discard
         </CommandItem>
       </CommandGroup>
     </>
-  );
-};
+  )
+}
 
-export default AICompletionCommands;
+export default AICompletionCommands

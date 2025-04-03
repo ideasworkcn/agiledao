@@ -1,8 +1,9 @@
-import { Button } from "@/components/tailwind/ui/button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { BoldIcon, CodeIcon, ItalicIcon, StrikethroughIcon, UnderlineIcon } from "lucide-react";
 import { EditorBubbleItem, useEditor } from "novel";
 import type { SelectorItem } from "./node-selector";
+import { Toggle } from "@/components/ui/toggle";
 
 export const TextButtons = () => {
   const { editor } = useEditor();
@@ -15,7 +16,7 @@ export const TextButtons = () => {
       icon: BoldIcon,
     },
     {
-      name: "italic",
+      name: "italic", 
       isActive: (editor) => editor?.isActive("italic") ?? false,
       command: (editor) => editor?.chain().focus().toggleItalic().run(),
       icon: ItalicIcon,
@@ -39,8 +40,9 @@ export const TextButtons = () => {
       icon: CodeIcon,
     },
   ];
+
   return (
-    <div className="flex">
+    <div className="flex flex-row gap-1">
       {items.map((item) => (
         <EditorBubbleItem
           key={item.name}
@@ -48,13 +50,15 @@ export const TextButtons = () => {
             item.command(editor);
           }}
         >
-          <Button size="sm" className="rounded-none" variant="ghost">
-            <item.icon
-              className={cn("h-4 w-4", {
-                "text-blue-500": item.isActive(editor),
-              })}
-            />
-          </Button>
+          <Toggle
+            size="sm"
+            pressed={item.isActive(editor)}
+            className={cn("px-2 py-1 h-8", {
+              "bg-muted": item.isActive(editor),
+            })}
+          >
+            <item.icon className="h-4 w-4" />
+          </Toggle>
         </EditorBubbleItem>
       ))}
     </div>

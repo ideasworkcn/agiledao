@@ -1,22 +1,17 @@
 "use client";
 
-import { Command, CommandInput } from "@/components/tailwind/ui/command";
-
-// import { useCompletion } from "ai/react";
+import { Command, CommandInput } from "@/components/ui/command";
 import { useCompletion } from "@/hooks/useCompletion";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Wand2, Loader2 } from "lucide-react";
 import { useEditor } from "novel";
 import { addAIHighlight } from "novel/extensions";
 import { useState } from "react";
 import Markdown from "react-markdown";
 import { toast } from "sonner";
-import { Button } from "../ui/button";
-import CrazySpinner from "../ui/icons/crazy-spinner";
-import Magic from "../ui/icons/magic";
-import { ScrollArea } from "../ui/scroll-area";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import AICompletionCommands from "./ai-completion-command";
 import AISelectorCommands from "./ai-selector-commands";
-//TODO: I think it makes more sense to create a custom Tiptap extension for this functionality https://tiptap.dev/docs/editor/ai/introduction
 
 interface AISelectorProps {
   open: boolean;
@@ -28,11 +23,8 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
   const [inputValue, setInputValue] = useState("");
 
   const { completion, complete, isLoading } = useCompletion({
-    // id: "novel",
     api: "/api/generate",
-
     onResponse: (response) => {
-      // 处理不同的错误状态码
       switch (response.status) {
         case 400:
           toast.error("请求格式错误，请检查请求体格式");
@@ -63,7 +55,6 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
   });
 
   const hasCompletion = completion.length > 0;
-  // console.log(completion)
 
   return (
     <Command className="w-[350px]">
@@ -79,10 +70,10 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
 
       {isLoading && (
         <div className="flex h-12 w-full items-center px-4 text-sm font-medium text-muted-foreground text-purple-500">
-          <Magic className="mr-2 h-4 w-4 shrink-0  " />
+          <Wand2 className="mr-2 h-4 w-4 shrink-0" />
           AI is thinking
           <div className="ml-2 mt-1">
-            <CrazySpinner />
+            <Loader2 className="animate-spin" />
           </div>
         </div>
       )}
@@ -95,7 +86,7 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
               autoFocus
               placeholder={hasCompletion ? "Tell AI what to do next" : "Ask AI to edit or generate..."}
               onFocus={() => {
-                if (!editor) return;  // Add null check
+                if (!editor) return;
                 addAIHighlight(editor);
               }}
               onKeyDown={(e) => {
@@ -115,7 +106,7 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
                     body: { option: "zap", command: inputValue },
                   }).then(() => setInputValue(""));
 
-                  if (!editor) return;
+                if (!editor) return;
                 const slice = editor.state.selection.content();
                 const text = editor.storage.markdown.serializer.serialize(slice.content);
 

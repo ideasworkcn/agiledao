@@ -1,7 +1,15 @@
 import { ArrowDownWideNarrow, CheckCheck, RefreshCcwDot, StepForward, WrapText } from "lucide-react";
 import { useEditor } from "novel";
 import { getPrevText } from "novel/utils";
-import { CommandGroup, CommandItem, CommandSeparator } from "../ui/command";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+} from "@/components/ui/command"
 
 const options = [
   {
@@ -9,15 +17,14 @@ const options = [
     label: "文稿润色",
     icon: RefreshCcwDot,
   },
-
   {
-    value: "fix",
+    value: "fix", 
     label: "语法检查",
     icon: CheckCheck,
   },
   {
     value: "shorter",
-    label: "文稿缩写",
+    label: "文稿缩写", 
     icon: ArrowDownWideNarrow,
   },
   {
@@ -35,44 +42,49 @@ const AISelectorCommands = ({ onSelect }: AISelectorCommandsProps) => {
   const { editor } = useEditor();
 
   return (
-    <>
-      <CommandGroup heading="Edit or review selection">
-        {options.map((option) => (
+    <Command>
+      <CommandList>
+        <CommandGroup heading="Edit or review selection">
+          {options.map((option) => (
+            <CommandItem
+              key={option.value}
+              onSelect={(value) => {
+                if (!editor) return;
+                const slice = editor.state.selection.content();
+                const text = editor.storage.markdown.serializer.serialize(slice.content);
+                onSelect(text, value);
+              }}
+              value={option.value}
+            >
+              <option.icon className="mr-2 h-4 w-4 text-purple-500" />
+              {option.label}
+            </CommandItem>
+          ))}
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup heading="Use AI to do more">
           <CommandItem
-            onSelect={(value) => {
-              if (!editor) return;
-              const slice = editor.state.selection.content();
-              const text = editor.storage.markdown.serializer.serialize(slice.content);
-              onSelect(text, value);
+            onSelect={() => {
+              console.log('Generate button clicked');
+              if (!editor) {
+                console.error('Editor instance is null');
+                return;
+              }
+              const pos = editor.state.selection.from;
+              console.log('Cursor position:', pos);
+              
+              const text = getPrevText(editor, pos);
+              console.log('Text to generate:', text);
+              onSelect(text, "generate");
             }}
-            className="flex gap-2 px-4"
-            key={option.value}
-            value={option.value}
+            value="generate"
           >
-            <option.icon className="h-4 w-4 text-purple-500" />
-            {option.label}
+            <StepForward className="mr-2 h-4 w-4 text-purple-500" />
+            生成文案(todo)
           </CommandItem>
-        ))}
-        
-      </CommandGroup>
-      <CommandSeparator />
-      {/* <CommandGroup heading="Use AI to do more">
-        <CommandItem
-          onSelect={() => {
-            if (!editor) return;
-            const pos = editor.state.selection.from;
-
-            const text = getPrevText(editor, pos);
-            onSelect(text, "generate");
-          }}
-          value="generate"
-          className="gap-2 px-4"
-        >
-          <StepForward className="h-4 w-4 text-purple-500" />
-           生成文案(todo)
-        </CommandItem>
-      </CommandGroup> */}
-    </>
+        </CommandGroup>
+      </CommandList>
+    </Command>
   );
 };
 
