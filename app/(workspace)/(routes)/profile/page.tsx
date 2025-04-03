@@ -190,8 +190,8 @@ export default function UserCenter() {
   }
 
   return (
-    <div className="container mx-auto py-10">
-      <h1 className="text-3xl font-bold mb-8">个人中心</h1>
+    <div className="container px-8 py-8 mx-auto ">
+      <h1 className="text-3xl font-bold mb-8 ">个人中心</h1>
       
       <Card>
         <CardHeader>
