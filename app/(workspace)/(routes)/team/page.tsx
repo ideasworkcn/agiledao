@@ -47,6 +47,7 @@ export default function ScrumTeamManagement() {
   const [editingMember, setEditingMember] = useState<User | null>(null)
   const [searchTerm, setSearchTerm] = useState('')
   const [showModal, setShowModal] = useState(false);
+  const [showResetModal, setShowResetModal] = useState(false);
 
 
   const updateMember = async () => {
@@ -251,6 +252,59 @@ export default function ScrumTeamManagement() {
                               </div>
                             </div>
                             <Button onClick={updateMember}>Save Changes</Button>
+                          </DialogContent>
+                        </Dialog>
+                        <Dialog open={showResetModal} onOpenChange={setShowResetModal}>
+                          <DialogTrigger asChild>
+                            <Button variant="outline">Reset Password</Button>
+                          </DialogTrigger>
+                          <DialogContent>
+                            <DialogHeader>
+                              <DialogTitle>Reset Password</DialogTitle>
+                            </DialogHeader>
+                            <div className="py-4">
+                              <p>确定要重置该用户的密码吗？重置后的默认密码为123456。</p>
+                            </div>
+                            <div className="flex justify-end space-x-2">
+                              <Button variant="outline" onClick={() => setShowResetModal(false)}>
+                                取消
+                              </Button>
+                              <Button onClick={async () => {
+                                try {
+                                  const response = await fetch('/api/user/resetpass', {
+                                    method: 'POST',
+                                    headers: {
+                                      'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({ email: member.email }),
+                                  });
+
+                                  if (!response.ok) {
+                                    toast({
+                                      variant: "destructive",
+                                      title: "错误",
+                                      description: (await response.json()).message,
+                                    });
+                                    return;
+                                  }
+
+                                  toast({
+                                    title: "成功",
+                                    description: "密码重置成功",
+                                  });
+                                  setShowResetModal(false);
+                                } catch (error) {
+                                  console.error('Error resetting password:', error);
+                                  toast({
+                                    variant: "destructive",
+                                    title: "错误", 
+                                    description: "重置密码时出错",
+                                  });
+                                }
+                              }}>
+                                确认重置
+                              </Button>
+                            </div>
                           </DialogContent>
                         </Dialog>
                       </div>
