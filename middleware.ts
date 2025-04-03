@@ -11,6 +11,7 @@ const publicPaths = new Set([
   '/notion',
   '/unauthorized',
   '/worklog/user',
+  '/profile',
   '/api/(.*)', 
   '/fonts/(.*)',
   '/uploads/(.*)'
