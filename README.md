@@ -7,12 +7,12 @@
 
 ## 软件含义
 
-"敏捷之道"（AgileDao）是一款基于敏捷开发的项目管理软件，名称含义：
+"敏捷之道"（AgileDao）是一款基于敏捷开发的产品项目管理软件，名称含义：
 
 1. **敏捷**：采用Scrum框架，快速响应需求变化
 2. **道**：实践敏捷开发的路径
 
-软件功能：
+## 软件功能：
 - 产品管理：创建和管理项目
 - 文档管理：创建和管理项目文档
 - 用户故事地图：可视化用户旅程和产品功能
@@ -30,9 +30,11 @@
 - 实现数据驱动决策
 
 
+关于 scrum 知识请查看 [scrum 是什么](./scrum.md)
+
 ## 软件界面
 ![软件主页](md/img/home.png)
-![dashboard](md/img/dashboard.png)
+<!-- ![dashboard](md/img/dashboard.png) -->
 ![userstory](md/img/userstory.png)
 ![backlog](md/img/backlog.png)
 ![sprint](md/img/sprint.png)
@@ -47,12 +49,10 @@ http://scrum.ideaswork.cn/documentation
 测试地址：[http://scrum.ideaswork.cn/](http://scrum.ideaswork.cn/)
 登录 Scrum Master 账号密码：
 
-- 599252594@qq.com
+- 123@qq.com
 - 密码：123456
 
-
 项目地址：[https://gitee.com/ideaswork/agiledao](https://gitee.com/ideaswork/agiledao)
-
 
 ### 如何本地部署
 1. 确保 Node.js 18 或更高版本
@@ -63,17 +63,10 @@ http://scrum.ideaswork.cn/documentation
 
 如需指定端口请修改 package.json
 
-#### 部署
-
-1. 克隆项目到本地：`git clone https://gitee.com/ideaswork/agiledao.git`
-2. 安装依赖：`pnpm install`
-3. 构建项目：`pnpm run build`
-4. 启动项目：`pnpm run start`
-5. 在浏览器中访问：http://服务器公网ip（确保端口已经放开）
-
-
 
 ### 本项目使用技术：
+
+注意部分依赖需科学上网下载
 
 - Next.js 全栈框架
 - React Server Components
@@ -85,39 +78,30 @@ http://scrum.ideaswork.cn/documentation
 - Sqlite 本地文件数据库
 
 
+
 ## 版权声明
+本项目旨在为独立开发者和初创团队提供轻量级的产品开发敏捷管理工具。为保证开发者权益，本项目采用双重许可证模式：
 
-本项目采用双重许可证模式：
+- 社区版：开源免费，适用于学校教育机构，学术研究项目，非营利组织，个人学习等非商业用途。
+- 商业版：商业用途软件授权 298元/年 。适合独立开发者和小型团队使用。
 
-- 社区版：开源免费，适用于个人学习和非商业用途
-- 商业版：需获取商业授权，包含完整源码、技术支持和定制开发服务
+商业版请添加微信获取培训和技术支持：wqg599252594
+如需直接购买部署版本（微型服务器）可联系微信：wqg599252594
 
-商业授权详情请联系：
-- 邮箱：599252594@qq.com
-- 微信：wqg599252594
-
-未经授权，禁止将本项目用于商业目的。违者将承担相应法律责任。
-
-打赏二维码：
-<div style="display: flex; gap: 20px;">
-  <img src="wechatpay.png" width="200" alt="微信支付">
-  <img src="alipay.png" width="200" alt="支付宝">
-</div>
-
-
-关于 scrum 知识请查看 [scrum 是什么](./scrum.md)
 
 
 ## 社交媒体
 
 欢迎在以下社交媒体平台上关注我们：
 
-- GitHub: [https://github.com/ideasworkcn/agiledao](https://github.com/ideasworkcn/agiledao)
 - Gitee: [https://gitee.com/ideaswork/agiledao](https://gitee.com/ideaswork/agiledao)
 - Bilibili: [https://space.bilibili.com/28249524](https://space.bilibili.com/28249524)
-- Zhihu: [https://www.zhihu.com/people/wang-qing-gang-41](https://www.zhihu.com/people/wang-qing-gang-41)
 - Twitter: [@wqg599252594](https://twitter.com/wqg599252594)
-- YouTube: [https://www.youtube.com/channel/UChxgfdsYVrQw-jy1IxWbSNA](https://www.youtube.com/channel/UChxgfdsYVrQw-jy1IxWbSNA)
 
 我们会在这些平台上分享项目更新、Scrum 最佳实践和开发技巧。欢迎与我们互动！
 
+打赏二维码：
+<div style="display: flex; gap: 20px;">
+  <img src="wechatpay.png" width="200" alt="微信支付">
+  <img src="alipay.png" width="200" alt="支付宝">
+</div>

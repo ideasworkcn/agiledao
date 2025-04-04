@@ -1,4 +1,10 @@
 "use client";
+/**
+ * @license 敏捷之道软件
+ * 商业用途必须获得书面授权
+ * 侵权举报: ideaswork@qq.com
+ * 法律依据:《计算机软件保护条例》第二十四条
+ */
 import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog"

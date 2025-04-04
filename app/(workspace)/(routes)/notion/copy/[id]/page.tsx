@@ -1,5 +1,10 @@
 'use client'
-
+/**
+ * @license 敏捷之道软件
+ * 商业用途必须获得书面授权
+ * 侵权举报: ideaswork@qq.com
+ * 法律依据:《计算机软件保护条例》第二十四条
+ */
 import { useEffect, useState } from 'react'
 import { ProductCopy } from '@/types/Model'
 import { useParams, useRouter } from 'next/navigation'

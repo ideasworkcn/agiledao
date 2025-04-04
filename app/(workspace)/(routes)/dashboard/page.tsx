@@ -1,5 +1,10 @@
 "use client"
-
+/**
+ * @license 敏捷之道软件
+ * 商业用途必须获得书面授权
+ * 侵权举报: ideaswork@qq.com
+ * 法律依据:《计算机软件保护条例》第二十四条
+ */
 import { Card,CardHeader,CardDescription, CardContent, CardTitle } from "@/components/ui/card"
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { GaugeIcon, ActivityIcon } from "lucide-react";
