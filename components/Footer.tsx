@@ -13,7 +13,7 @@ const Footer = () => {
   return (
     <footer className="bg-white flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
       <p className="text-xs text-gray-500 dark:text-gray-400">
-        &copy; 2024 ideaswork. All rights reserved.
+        &copy; 2024 ideaswork. 敏捷之道软件，All rights reserved.
       </p>
       <nav className="sm:ml-auto flex gap-4 sm:gap-6">
         <Link
@@ -34,7 +34,7 @@ const Footer = () => {
           <SiBilibili size={20} />
           <span className="sr-only">Bilibili</span>
         </Link>
-        <Link
+        {/* <Link
           href="https://www.zhihu.com/people/wang-qing-gang-41"
           target="_blank"
           rel="noopener noreferrer"
@@ -42,7 +42,7 @@ const Footer = () => {
         >
           <SiZhihu size={20} />
           <span className="sr-only">Zhihu</span>
-        </Link>
+        </Link> */}
         <Link
           href="https://twitter.com/wqg599252594"
           target="_blank"
@@ -52,7 +52,7 @@ const Footer = () => {
           <FaTwitter size={20} />
           <span className="sr-only">Twitter</span>
         </Link>
-        <Link
+        {/* <Link
           href="https://www.youtube.com/channel/UChxgfdsYVrQw-jy1IxWbSNA"
           target="_blank"
           rel="noopener noreferrer"
@@ -60,7 +60,7 @@ const Footer = () => {
         >
           <SiYoutube size={20} />
           <span className="sr-only">Youtube</span>
-        </Link>
+        </Link> */}
       </nav>
     </footer>
   );

@@ -5,23 +5,21 @@ import path from 'path'
 export async function GET() {
   try {
     const configPath = path.join(process.cwd(), 'config.json')
-    // 默认配置
     let config = { 
       openai: { baseURL: '', apiKey: '' },
       serviceUrl: '',
+      licenseKey: ''
     }
     
     try {
       const fileContent = await fs.readFile(configPath, 'utf-8')
       config = JSON.parse(fileContent)
     } catch (error) {
-      // 如果文件不存在则使用默认配置
       if (error.code !== 'ENOENT') {
         throw error
       }
     }
     
-    // 返回所有配置信息
     return NextResponse.json(config, { status: 200 })
   } catch (error) {
     console.error('获取配置出错:', error)
@@ -34,7 +32,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const { apiKey, apiEndpoint, serviceUrl } = await request.json()
+    const { apiKey, apiEndpoint, serviceUrl,licenseKey } = await request.json()
 
     if (!apiKey || !apiEndpoint) {
       return NextResponse.json(
@@ -43,11 +41,11 @@ export async function POST(request: Request) {
       )
     }
 
-    // 读取现有配置
     const configPath = path.join(process.cwd(), 'config.json')
     let config = { 
       openai: { baseURL: '', apiKey: '' },
-      serviceUrl: ''
+      serviceUrl: '',
+      licenseKey: ''
     }
     
     try {
@@ -59,19 +57,19 @@ export async function POST(request: Request) {
       }
     }
     
-    // 合并新配置
     config.openai = {
       ...config.openai,
       baseURL: apiEndpoint,
       apiKey: apiKey
     }
     
-    // 更新serviceUrl
     if (serviceUrl) {
       config.serviceUrl = serviceUrl
     }
+    if (licenseKey) {
+      config.licenseKey = licenseKey
+    }
     
-    // 写入文件
     await fs.writeFile(configPath, JSON.stringify(config, null, 2))
 
     return NextResponse.json(

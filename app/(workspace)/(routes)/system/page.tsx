@@ -16,6 +16,7 @@ export default function SystemConfigPage() {
   const [apiKey, setApiKey] = useState('')
   const [apiEndpoint, setApiEndpoint] = useState('')
   const [serviceUrl, setServiceUrl] = useState('')
+  const [licenseKey, setLicenseKey] = useState('')
   const { toast } = useToast()
   const [isBackingUp, setIsBackingUp] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -34,6 +35,7 @@ export default function SystemConfigPage() {
         setApiKey(data.openai.apiKey || '')
         setApiEndpoint(data.openai.baseURL || '')
         setServiceUrl(data.serviceUrl || '')
+        setLicenseKey(data.licenseKey || '')
       } catch (error) {
         toast({
           variant: "destructive",
@@ -55,7 +57,7 @@ export default function SystemConfigPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ apiKey, apiEndpoint, serviceUrl }),
+        body: JSON.stringify({ apiKey, apiEndpoint, serviceUrl, licenseKey }),
       })
 
       if (!response.ok) {
@@ -127,6 +129,24 @@ const handleBackupDatabase = async () => {
   return (
     <div className="container mx-auto py-10">
       <h1 className="text-3xl font-bold mb-8">系统配置</h1>
+      {/* <Card className="mb-6">
+        <CardHeader>
+          <CardTitle>商业版授权</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="apiKey">API Key</Label>
+            <Input
+              id="licenseKey"
+              type="password"
+              placeholder="输入 licenseKey"
+              value={licenseKey}
+              onChange={(e) => setLicenseKey(e.target.value)}
+            />
+          </div>
+          <Button onClick={handleSaveConfig}>保存配置</Button>
+        </CardContent>
+      </Card> */}
       <Card className="mb-6">
         <CardHeader>
           <CardTitle>DeepSeek API 配置</CardTitle>
