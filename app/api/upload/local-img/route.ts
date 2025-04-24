@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
         console.log(`buffer大小: ${buffer.length} bytes`)
 
         // 确保上传目录存在，没有则创建
-        const uploadDir = path.join(process.cwd(), 'public', 'uploads',product_id+'')
+        const uploadDir = path.join(process.cwd(), 'uploads',product_id+'')
 
         if (!fs.existsSync(uploadDir)) {
             fs.mkdirSync(uploadDir, { recursive: true })
@@ -59,7 +59,8 @@ export async function POST(request: NextRequest) {
           console.warn('使用默认配置，因为config.json文件不存在')
         }
         
-        const fileUrl = `${config.serviceUrl}/uploads/${product_id}/${uniqueFilename}`
+        const fileUrl = `${config.serviceUrl}/api/uploads/${product_id}/${uniqueFilename}`
+
         console.log(`文件访问URL: ${fileUrl}`)
         
         return NextResponse.json({
