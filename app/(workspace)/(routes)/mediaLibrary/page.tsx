@@ -194,6 +194,19 @@ export default function MediaLibraryPage() {
                         </p>
                       </div>
                       <div className="flex space-x-2 ml-4">
+                      <Button 
+                          variant="outline" 
+                          size="sm" 
+                          onClick={() => {
+                            navigator.clipboard.writeText(`${file.name}  ${(file.size / 1024 / 1024).toFixed(2)} MB `+`  ${window.location.protocol}//${window.location.host}/api/mediaLibrary/${file.id}`)
+                              .then(() => alert('链接已复制'))
+                              .catch(() => alert('复制失败'));
+                          }}
+                          className="text-green-600 hover:bg-green-50 border-green-300"
+                        >
+                          分享
+                        </Button>
+                        
                         <Button 
                           variant="outline" 
                           size="sm" 
@@ -202,6 +215,7 @@ export default function MediaLibraryPage() {
                         >
                           下载
                         </Button>
+
                         <Button 
                           variant="outline" 
                           size="sm" 
