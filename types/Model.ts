@@ -24,6 +24,7 @@ export interface Product {
     id: string;
     name: string;
     description: string;
+    tags: string;
     manager: string;
     start_date: string;
     due_date: string;
@@ -185,3 +186,13 @@ export interface UserStory {
     product_id: string;
     copies?: ProductCopy[];
   }
+
+  export interface MediaFile  {
+    id: string;
+    name: string;
+    type: string;
+    size: number;
+    url: string;
+    created_at: string;
+    product_id: string;
+  };

@@ -12,6 +12,7 @@ const publicPaths = new Set([
   '/unauthorized',
   '/worklog/user',
   '/profile',
+  '/mediaLibrary',
   '/api/(.*)', 
   '/fonts/(.*)',
   '/uploads/(.*)'
@@ -24,7 +25,7 @@ type RoleAccess = Record<Role, string[]>
 const roleAccess: RoleAccess = {
   'Team Member': ['/', '/workspace', '/dashboard', '/task', '/worklog/user', '/documentation'],
   'Scrum Master': ['/', '/workspace', '/dashboard', '/task', '/worklog/user', '/documentation','/product', '/sprint', '/team', '/userstory', '/backlog', '/worklog/admin','/system'],
-  'Product Owner': ['/', '/workspace', '/dashboard', '/task', '/worklog/user', '/documentation','/userstory', '/backlog']
+  'Product Owner': ['/', '/workspace', '/dashboard', '/task', '/worklog/user', '/documentation','/userstory', '/backlog','/mediaLibrary']
 }
 
 export async function middleware(request: NextRequest) {

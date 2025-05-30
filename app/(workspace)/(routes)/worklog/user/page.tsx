@@ -11,14 +11,25 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {SearchInterface} from '@/components/worklog/SearchInterface'
 import moment from 'moment';
+import { Suspense } from 'react';
+
 
 
 export default function AdminPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AdminPageContent />
+    </Suspense>
+  );
+}
+
+function AdminPageContent() {
   const [users, setUsers] = useState<User[]>([]);
   const [products,setProducts]=useState<Product[]>([]);
   const [workItems, setWorkItems] = useState<TaskHourTableItem[]>([]);
   const [filteredItems, setFilteredItems] = useState<TaskHourTableItem[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
+  const searchParams = useSearchParams();
 
   useEffect(() => {
     // Get user role once when component mounts
@@ -48,7 +59,16 @@ export default function AdminPage() {
         throw new Error('Failed to fetch users');
       }
       const data = await response.json();
-      setProducts(data);
+      const searchParams = new URLSearchParams(window.location.search);
+      const urlProductId = searchParams.get('product_id');
+      
+      // 如果URL中存在product_id参数，则只保留该产品
+      if (urlProductId) {
+        const filteredProduct = data.filter((product: Product) => product.id === urlProductId);
+        setProducts(filteredProduct);
+      } else {
+        setProducts(data);
+      }
     } catch (error) {
       console.error('Error fetching users:', error);
     }
@@ -68,8 +88,23 @@ export default function AdminPage() {
           throw new Error('Failed to fetch task hours');
         }
         const data = await response.json();
-        setWorkItems(data);
-        setFilteredItems(data);
+        console.log(data);
+        // 获取URL中的product_id参数
+
+        const urlProductId = searchParams.get('product_id');
+        // console.log(urlProductId);
+        if (urlProductId) {
+           // 过滤数据只保留指定product_id的记录
+        const filteredData = data.filter((item: TaskHourTableItem) => item.product_id === urlProductId);
+        // console.log(filteredData); // 打印过滤后的数据，用于调试
+          setWorkItems(filteredData);
+          setFilteredItems(filteredData);
+        }else{
+          setWorkItems(data);
+          setFilteredItems(data);
+        }
+      
+        
       } catch (error) {
         console.error('Error fetching task hours:', error);
       }
@@ -126,7 +161,14 @@ export default function AdminPage() {
 
   return (
     <div className="container px-6  mx-auto py-10">
-      <h1 className="text-2xl font-bold mb-4">团队工作统计</h1>
+      <div className="flex items-center mb-4">
+        <h1 className="text-2xl font-bold">团队工作统计</h1>
+        {products.length > 0 && products[0].id && searchParams.get('product_id') && (
+          <span className="ml-4 text-gray-600">
+            - {products[0].name}
+          </span>
+        )}
+      </div>
       <div className="space-y-6">
         <SearchInterface 
           isAdmin={isAdmin} 

@@ -18,14 +18,23 @@ import  PieChart  from "@/components/dashboard/PieChart";
 import BarChart from '@/components/dashboard/BarChart'
 
 import { VelocityItem, WorkLoadItem } from "@/types/Model";
-
+import { useSearchParams } from 'next/navigation';
 
 import { useState, useEffect } from "react";
+import { Suspense } from "react";
 
 // import { getSprintBacklogsAndTasks } from "@/api/task.api";
 import { Product, Sprint, UserStory, Task,BurndownItem } from "@/types/Model";
 
 export default function Dashboard() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <DashboardContent />
+    </Suspense>
+  );
+}
+
+function DashboardContent() {
 
   const [product, setProduct] = useState<Product>();
   const [sprint, setSprint] = useState<Sprint>({} as Sprint);
@@ -39,12 +48,26 @@ export default function Dashboard() {
   const [velocityData, setVelocityData] = useState([{ name: "1", count: 0 }]);
   const [workloadData, setWorkloadData] = useState([{ id: "1", value: 0 }]);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const searchParams = useSearchParams();
 
   useEffect(() => {
 
     const currentProduct = localStorage.getItem("currentProduct");
     if (currentProduct) {
       setProduct(JSON.parse(currentProduct));
+    }
+    // 从 url 中获取 product_id
+    const productId =searchParams.get('product_id');
+    if (productId) {
+      fetch(`/api/product/${productId}`)
+       .then(response => response.json())
+       .then(data => {
+            console.log(data);
+            setProduct(data);
+        })
+       .catch(error => {
+          console.error('Error fetching product:', error);
+        });
     }
 
   }, []);

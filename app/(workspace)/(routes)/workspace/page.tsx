@@ -8,7 +8,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardTitle } from "@/components/ui/card"
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
-import { ChevronDownIcon, SettingsIcon } from "lucide-react"
+import { ChevronDownIcon, FileBoxIcon, FolderArchive, SettingsIcon } from "lucide-react"
 import Link from "next/link"
 import { Map, ListTodo, TrendingUpIcon, CheckSquare, Users, BarChart2 , Briefcase,Gauge, FileIcon, FileBox } from "lucide-react"
 import React, { useState, useEffect } from 'react';
@@ -169,6 +169,14 @@ export default function Workspace() {
         icon: BarChart2,
         color: "text-orange-500",
         roles: ['Team Member', 'Scrum Master', 'Product Owner']
+      },
+      {
+        href: "/mediaLibrary",
+        title: "媒体库",
+        content: "媒体库",
+        icon: FolderArchive,
+        color: "text-blue-500",
+        roles: ['Scrum Master']
       },
       {
         href: "/system",

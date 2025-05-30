@@ -20,6 +20,7 @@ export function SearchInterface({ isAdmin, users,products, onSearch, onExport }:
   const [period, setPeriod] = useState('all')
   const [productId,setProductId] = useState('all')
   const [dateRange, setDateRange] = useState<{ from: Date | null; to: Date | null }>({ from: null, to: null })
+  const searchParams = new URLSearchParams(window.location.search);
 
   const handlePeriodChange = (value: string) => {
     setPeriod(value)
@@ -89,18 +90,20 @@ export function SearchInterface({ isAdmin, users,products, onSearch, onExport }:
           </SelectContent>
         </Select>
       )}
-
-      <Select value={productId} onValueChange={handleProductChange}>
-        <SelectTrigger className="w-[200px]">
-          <SelectValue placeholder="选择产品" />
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="all">全部产品</SelectItem>
-        {products && products.map(product => (
-            <SelectItem key={product.id} value={product.id}>{product.name}</SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      
+      {!searchParams.get('product_id') && (
+        <Select value={productId} onValueChange={handleProductChange}>
+          <SelectTrigger className="w-[200px]">
+            <SelectValue placeholder="选择产品" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">全部产品</SelectItem>
+            {products && products.map(product => (
+              <SelectItem key={product.id} value={product.id}>{product.name}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
 
       <Select value={period} onValueChange={handlePeriodChange}>
         <SelectTrigger className="w-[200px]">

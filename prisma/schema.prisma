@@ -34,7 +34,9 @@ model Product {
   start_date  String?
   due_date    String?
   status      String?
+  tags        String?
   userstories UserStory[]
+  mediaFiles  MediaFile[] @relation("ProductMediaFiles")
 }
 
 model Epic {
@@ -192,3 +194,17 @@ model ProductTopic {
 
   @@index([product_id])
 }
+
+model MediaFile {
+  id          String   @id
+  name        String?
+  type        String?
+  size        Int?
+  url         String?
+  created_at  String?
+  product_id  String
+  product     Product? @relation(fields: [product_id], references: [id], name: "ProductMediaFiles")
+
+  @@index([product_id])
+}
+

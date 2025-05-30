@@ -40,6 +40,7 @@ export default function ProductPage() {
     due_date: "",
     manager: "",
     status: "",
+    tags: "",
   });
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -154,8 +155,9 @@ export default function ProductPage() {
     return (
       (filterStatus === "所有" || project.status === filterStatus) &&
       (project.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.manager.toLowerCase().includes(searchTerm.toLowerCase()))
-    );
+      project.manager.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (project.tags && project.tags.toLowerCase().includes(searchTerm.toLowerCase()))
+    ))
   });
 
   const statusOptions = ["所有", "进行中", "已完成", "未开始"];
@@ -170,10 +172,10 @@ export default function ProductPage() {
       <h1 className="text-3xl font-bold text-gray-800 mb-4 md:mb-0">产品管理</h1>
       <div className="flex items-center space-x-4 ">
         <Input
-          placeholder="搜索产品名或产品经理"
+          placeholder="搜索产品项目集或项目经理"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-64 bg-white border border-gray-300 text-gray-800 py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out"
+          className="w-96 bg-white border border-gray-300 text-gray-800 py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out"
         />
         <Select onValueChange={(value) => setFilterStatus(value)} defaultValue="进行中">
           <SelectTrigger className="bg-white border border-gray-300 text-gray-800 py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out">
@@ -226,6 +228,12 @@ export default function ProductPage() {
             </CardHeader>
             <CardContent className="p-6">
               <div className="flex flex-col space-y-3">
+              <div className="flex items-center text-gray-700">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
+                  </svg>
+                  <span className="font-medium">项目集:</span> <span className="ml-2">{project.tags}</span>
+                </div>
                 <div className="flex items-center text-gray-700">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
@@ -293,6 +301,22 @@ export default function ProductPage() {
                 className="text-blue-600 hover:bg-blue-50 border-blue-300"
               >
                 修改
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => window.location.href = `/dashboard?product_id=${project.id}`}
+                className="text-green-600 hover:bg-green-50 border-green-300"
+              >
+                报表
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => window.location.href = `/worklog/user?product_id=${project.id}`}
+                className="text-green-600 hover:bg-green-50 border-green-300"
+              >
+                工作统计
               </Button>
             </CardFooter>
           </Card>
@@ -374,6 +398,17 @@ export default function ProductPage() {
             value={newProject.manager}
             onChange={(e) =>
               setNewProject({ ...newProject, manager: e.target.value })
+            }
+          />
+        </div>
+        <div>
+          <Label htmlFor="tags">项目集标签</Label>
+          <Input
+            id="tags"
+            placeholder="输入标签，多个标签用逗号分隔"
+            value={newProject.tags}
+            onChange={(e) =>
+              setNewProject({ ...newProject, tags: e.target.value })
             }
           />
         </div>

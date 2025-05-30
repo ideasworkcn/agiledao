@@ -16,7 +16,7 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    const { name, description, start_date, due_date, manager, status } = await request.json();
+    const { name, description, start_date, due_date, manager, status,tags } = await request.json();
     const newProduct = await prisma.product.create({
       data: {
         id:crypto.randomUUID(),
@@ -26,6 +26,7 @@ export async function POST(request: NextRequest) {
         due_date,
         manager,
         status,
+        tags,
       },
     });
     return NextResponse.json(newProduct, { status: 201 });
@@ -40,7 +41,7 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
-    const { id, name, description, start_date, due_date, manager, status } = await request.json();
+    const { id, name, description, start_date, due_date, manager, status,tags } = await request.json();
     const updatedProduct = await prisma.product.update({
       where: { id },
       data: {
@@ -50,6 +51,7 @@ export async function PUT(request: NextRequest) {
         due_date,
         manager,
         status,
+        tags,
       },
     });
     return NextResponse.json(updatedProduct);

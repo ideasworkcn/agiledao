@@ -11,9 +11,13 @@ interface SprintCardProps {
 }
 
 export default function SprintCard({ sprint, backlogList, taskList }: SprintCardProps) {
+    // 检查 sprint 对象是否存在且有效
+    if (!sprint || Object.keys(sprint).length === 0) {
+      return null;
+    }
     const daysLeft = Math.round((new Date(sprint.end_date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
-    const completionPercentage = taskList && taskList.length > 0 
-      ? Math.round((taskList.filter((task: Task) => task?.status === "Done").length / taskList.length) * 10000) / 100
+    const completionPercentage = Array.isArray(taskList) && taskList.length > 0 
+      ? Math.round((taskList.filter((task: Task) => task && task.status === "Done").length / taskList.length) * 10000) / 100
       : 0;
     return (
       <Card className="col-span-full lg:col-span-4 bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300 h-full">
@@ -61,9 +65,9 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
           <div className="bg-gray-50 dark:bg-gray-700 p-4 sm:p-6 rounded-lg shadow-inner">
             <div className="text-lg sm:text-xl font-bold text-gray-800 dark:text-gray-200 mb-2 sm:mb-3">Sprint Backlog（Estimated Days）</div>
             <ul className="list-disc pl-4 sm:pl-6 text-gray-600 dark:text-gray-300 space-y-1 sm:space-y-2">
-              {backlogList.map((backlog: Backlog) => (
+              {Array.isArray(backlogList) && backlogList.map((backlog: Backlog) => (
                 <li key={backlog.id} className="text-base sm:text-lg">
-                  {backlog.name} <span className="font-medium">({backlog.estimate})</span>
+                  {backlog.name} <span className="font-medium">({backlog.estimate || 0})</span>
                 </li>
               ))}
             </ul>
