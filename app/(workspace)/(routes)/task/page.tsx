@@ -146,7 +146,7 @@ export default function Task() {
                 {/* <CheckSquare className="mr-2 h-5 w-5 text-gray-500" /> */}
                 <span className="text-blue-600 font-semibold break-all">{product?.name || '未命名产品'}</span>
                 <span className="mx-2 text-gray-400 hidden sm:inline">·</span>
-                <span className="text-gray-800 break-all">{sprint?.name || '未选择Sprint'}</span>
+                <span className="text-gray-800 break-all font-bold text-2xl">{sprint?.name || '未选择Sprint'}</span>
                 <span className="ml-2 text-gray-600">任务看板</span>
               </h1>
               <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full lg:w-auto">
@@ -172,8 +172,8 @@ export default function Task() {
                   </DropdownMenuContent>
                 </DropdownMenu>
                 <div className="text-sm text-gray-600 flex flex-col sm:flex-row sm:items-center sm:space-x-4">
-                  <span className="break-words">目标：{sprint?.goal || '未设置目标'}</span>
-                  <span>截止日期：{sprint?.end_date ? new Date(sprint.end_date).toLocaleDateString() : '未设置'}</span>
+                  <div className="break-words ">目标： <span className="font-bold text-2xl">{sprint?.goal || '未设置目标'}</span></div>
+                  <div>截止日期：<span className="font-bold text-2xl">{sprint?.end_date ? new Date(sprint.end_date).toLocaleDateString() : '未设置'}</span></div>
                 </div>
               </div>
             </div>
@@ -192,10 +192,11 @@ export default function Task() {
                     <div className="flex flex-col lg:flex-row w-full text-left items-start justify-between">
                       <div className="flex flex-col sm:flex-row lg:flex-row space-y-2 sm:space-y-0 lg:space-y-0 sm:space-x-4 lg:space-x-6 flex-grow">
                         <div className="flex items-center justify-start w-full sm:w-auto">
-                          <div className="font-medium text-gray-700 text-sm sm:text-base">
-                            {backlog.number}
+                          <div className="font-medium text-gray-700 text-sm sm:text-base w-32 flex justify-between items-center">
+                            <div className="text-xs w-16">BACKLOG #</div> 
+                            <div className="w-16 text-right pr-4">{backlog.number}</div> 
                           </div>
-                          <span className={`text-xs sm:text-sm font-medium px-2 py-1 rounded-full ml-2 ${
+                          <span className={`text-xs sm:text-sm font-medium px-2 py-1 rounded-full ml-2 w-28 text-center ${
                             backlog.status === 'In Progress' 
                               ? 'bg-orange-100 text-orange-700'
                               : backlog.status === 'Done'
@@ -208,8 +209,8 @@ export default function Task() {
                         <div className="text-sm sm:text-base font-semibold text-gray-900 break-words flex-grow text-left">
                           {backlog.name}
                         </div>
-                        <div className="flex items-center gap-2 justify-start">
-                          <div className={`mr-8 text-xs sm:text-sm font-medium text-white px-3 py-1 rounded-full ${getProgressColor( calculateCompletionPercentage(backlog.tasks))} shadow-md`}>
+                        <div className="flex items-center gap-2 justify-start ">
+                          <div className={`mr-8 text-xs sm:text-sm font-medium text-white px-3 py-1 rounded-full text-center w-20 ${getProgressColor( calculateCompletionPercentage(backlog.tasks))} shadow-md`}>
                             {calculateCompletionPercentage(backlog.tasks)}%
                           </div>
                         </div>
@@ -222,7 +223,7 @@ export default function Task() {
                             e.stopPropagation();
                             finishBacklog(backlog);
                           }}
-                          className="bg-blue-500 text-white hover:bg-blue-600 transition-colors duration-200 text-xs w-full sm:w-auto inline-block text-center py-2 px-4 rounded"
+                          className="bg-blue-500 text-white hover:bg-blue-600 transition-colors duration-200 text-xs w-full sm:w-auto inline-block text-center py-2 px-4 rounded mx-4"
                         >
                           完成 Backlog
                         </a>

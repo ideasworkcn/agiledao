@@ -27,7 +27,7 @@ const columns: Column[] = [
   { 
     key: "number", 
     name: "编号", 
-    width: "100px",
+    width: "80px",
     type: 'number'
   },
   {
@@ -38,6 +38,7 @@ const columns: Column[] = [
     resizable: true,
     type: 'string'
   },
+
   {
     key: "importance",
     name: "优先级",
@@ -60,6 +61,20 @@ const columns: Column[] = [
     editable: true,
     width: "250px",
     resizable: true,
+    type: 'string'
+  },
+  {
+    key: "fzr",
+    name: "负责人",
+    editable: true,
+    width: "80px",
+    resizable: true,
+    type: 'string'
+  },
+  { 
+    key: "status", 
+    name: "状态", 
+    width: "50px",
     type: 'string'
   },
 ];
@@ -192,7 +207,7 @@ export default function Backlog() {
                 <SelectValue placeholder="Feature" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">全部</SelectItem>
+                <SelectItem value="all">全部功能</SelectItem>
                 {featureList.map((feature) => (
                   <SelectItem key={feature.id} value={feature.id}>
                     {feature.name}
@@ -208,7 +223,7 @@ export default function Backlog() {
                 <SelectValue placeholder="状态" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">全部</SelectItem>
+                <SelectItem value="all">全部状态</SelectItem>
                 {statusList.map((status) => (
                   <SelectItem key={status} value={status}>
                     {status}

@@ -20,7 +20,7 @@ const navMenu = [
     { href: "/", labelKey: "Home" },
     { href: "/workspace", labelKey: "Workspace" },
     { href: "/product", labelKey: "Products" },
-    { href: "/mediaLibrary", labelKey: "MediaLibrary" },
+    // { href: "/mediaLibrary", labelKey: "MediaLibrary" },
     { href: "/dashboard", labelKey: "Dashboard" },
     { href: "/documentation", labelKey: "Documentation" },
   ];

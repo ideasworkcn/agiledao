@@ -170,14 +170,14 @@ export default function Workspace() {
         color: "text-orange-500",
         roles: ['Team Member', 'Scrum Master', 'Product Owner']
       },
-      {
-        href: "/mediaLibrary",
-        title: "媒体库",
-        content: "媒体库",
-        icon: FolderArchive,
-        color: "text-blue-500",
-        roles: ['Scrum Master']
-      },
+      // {
+      //   href: "/mediaLibrary",
+      //   title: "媒体库",
+      //   content: "媒体库",
+      //   icon: FolderArchive,
+      //   color: "text-blue-500",
+      //   roles: ['Scrum Master']
+      // },
       {
         href: "/system",
         title: "系统设置",
@@ -208,17 +208,17 @@ export default function Workspace() {
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-white to-gray-50 dark:from-gray-950 dark:to-gray-900">
   <div className="container mx-auto px-4 md:px-6 py-12 md:py-16">
     {/* Header Section with Larger Typography */}
-    <div className="mb-12 md:mb-16 text-center">
+    {/* <div className="mb-8  text-center">
       <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
         敏捷之道 <span className="text-blue-600 dark:text-blue-400">Agiledao</span>
       </h1>
       <p className="text-gray-600 dark:text-gray-300 text-xl md:text-2xl">
         极简敏捷开发管理工具
       </p>
-    </div>
+    </div> */}
 
     {/* Product Selection Card with Improved Text Clarity */}
-    <div className="backdrop-blur-sm bg-white/90 dark:bg-gray-800/90 shadow-md rounded-2xl p-6 md:p-8 mb-12">
+    <div className="backdrop-blur-sm bg-white/90 dark:bg-gray-800/90 shadow-md rounded-2xl p-6 md:p-8 mb-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div className="space-y-2">
           <p className="text-base md:text-lg font-medium text-gray-500 dark:text-gray-400">当前产品</p>
