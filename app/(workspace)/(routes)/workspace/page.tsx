@@ -115,49 +115,49 @@ export default function Workspace() {
       },
       {
         href: "/userstory",
-        title: "用户故事",
-        content: "管理用户故事地图",
+        title: "用户需求",
+        content: "收集用户需求和拆分产品待办事项",
         icon: Map,
         color: "text-blue-500",
         roles: ['Product Owner', 'Scrum Master']
       },
       {
         href: "/backlog",
-        title: "产品待办",
-        content: "查看和管理产品待办",
+        title: "待办事项",
+        content: "查看和规划产品待办事项",
         icon: ListTodo,
         color: "text-green-500",
         roles: ['Product Owner', 'Scrum Master']
       },
       { 
         href: "/sprint", 
-        title: "Sprint 冲刺", 
-        content: "创建和管理冲刺",
+        title: "项目阶段", 
+        content: "创建和管理项目阶段冲刺",
         icon: TrendingUpIcon,
         color: "text-yellow-500",
         roles: ['Scrum Master']
       },
       { 
         href: "/task", 
-        title: "任务", 
+        title: "任务面板", 
         content: "分配和跟踪任务",
         icon: CheckSquare,
         color: "text-purple-500",
         roles: ['Team Member', 'Scrum Master', 'Product Owner']
       },
 
-      { 
-        href: "/team", 
-        title: "团队管理", 
-        content: "管理用户和权限",
-        icon: Users,
-        color: "text-red-500",
-        roles: ['Scrum Master']
-      },
+      // { 
+      //   href: "/team", 
+      //   title: "项目人员", 
+      //   content: "管理用户和权限",
+      //   icon: Users,
+      //   color: "text-red-500",
+      //   roles: ['Scrum Master']
+      // },
       {
         href: "/dashboard",
-        title: "产品报表",
-        content: "查看冲刺和产品燃尽图",
+        title: "项目报表",
+        content: "查看项目阶段冲刺和燃尽图",
         icon: Gauge,
         color: "text-indigo-500",
         roles: ['Team Member', 'Scrum Master', 'Product Owner']
@@ -165,7 +165,7 @@ export default function Workspace() {
       {
         href: "/worklog/user",
         title: "工作统计",
-        content: "查看工作统计",
+        content: "查看项目人员工作统计",
         icon: BarChart2,
         color: "text-orange-500",
         roles: ['Team Member', 'Scrum Master', 'Product Owner']
@@ -178,14 +178,14 @@ export default function Workspace() {
       //   color: "text-blue-500",
       //   roles: ['Scrum Master']
       // },
-      {
-        href: "/system",
-        title: "系统设置",
-        content: "系统设置",
-        icon: SettingsIcon,
-        color: "text-blue-500",
-        roles: ['Scrum Master']
-      },
+      // {
+      //   href: "/system",
+      //   title: "系统设置",
+      //   content: "系统设置",
+      //   icon: SettingsIcon,
+      //   color: "text-blue-500",
+      //   roles: ['Scrum Master']
+      // },
       // {
       //   href: "/worklog/scrum-master",
       //   title: "工作统计",
@@ -221,7 +221,7 @@ export default function Workspace() {
     <div className="backdrop-blur-sm bg-white/90 dark:bg-gray-800/90 shadow-md rounded-2xl p-6 md:p-8 mb-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div className="space-y-2">
-          <p className="text-base md:text-lg font-medium text-gray-500 dark:text-gray-400">当前产品</p>
+          <p className="text-base md:text-lg font-medium text-gray-500 dark:text-gray-400">当前产品项目</p>
           <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 dark:text-gray-100">
             {currentProduct?.name ?? "未选择产品"}
           </h2>
@@ -234,7 +234,7 @@ export default function Workspace() {
                 variant="outline"
                 className="w-full sm:w-auto bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg font-medium text-base md:text-lg px-6 py-3"
               >
-                <span>切换产品</span>
+                <span>切换产品项目</span>
                 <ChevronDownIcon className="h-5 w-5 ml-2 opacity-70" />
               </Button>
             </DropdownMenuTrigger>
@@ -257,7 +257,7 @@ export default function Workspace() {
               onClick={handleManageProducts}
               className="w-full sm:w-auto text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 text-base md:text-lg px-6 py-3"
             >
-              管理产品
+              管理产品项目
             </Button>
           )}
         </div>

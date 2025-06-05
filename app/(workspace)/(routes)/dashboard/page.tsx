@@ -7,7 +7,7 @@
  */
 import { Card,CardHeader,CardDescription, CardContent, CardTitle } from "@/components/ui/card"
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
-import { GaugeIcon, ActivityIcon } from "lucide-react";
+import { GaugeIcon, ActivityIcon, FullscreenIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import "@/app/globals.css";
 
@@ -16,6 +16,7 @@ import SprintCard from "@/components/dashboard/SprintCard";
 import  LineChart  from "@/components/dashboard/LineChart";
 import  PieChart  from "@/components/dashboard/PieChart";
 import BarChart from '@/components/dashboard/BarChart'
+import ProductCard from "@/components/dashboard/ProductCard";
 
 import { VelocityItem, WorkLoadItem } from "@/types/Model";
 import { useSearchParams } from 'next/navigation';
@@ -52,10 +53,7 @@ function DashboardContent() {
 
   useEffect(() => {
 
-    const currentProduct = localStorage.getItem("currentProduct");
-    if (currentProduct) {
-      setProduct(JSON.parse(currentProduct));
-    }
+    
     // 从 url 中获取 product_id
     const productId =searchParams.get('product_id');
     if (productId) {
@@ -68,6 +66,11 @@ function DashboardContent() {
        .catch(error => {
           console.error('Error fetching product:', error);
         });
+    }else{
+      const currentProduct = localStorage.getItem("currentProduct");
+      if (currentProduct) {
+        setProduct(JSON.parse(currentProduct));
+      }
     }
 
   }, []);
@@ -228,7 +231,7 @@ function DashboardContent() {
       <div className="flex flex-col w-full h-full px-8 bg-white dark:bg-gray-900">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center pt-6 pb-4 space-y-4 lg:space-y-0">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">
-            <span className="text-blue-600 dark:text-blue-400 break-all">{product?.name}</span>  Report
+            <span className="text-blue-600 dark:text-blue-400 break-all">{product?.name}</span>  项目仪表板
           </h1>
           <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 w-full lg:w-auto">
             <DropdownMenu>
@@ -238,7 +241,7 @@ function DashboardContent() {
                   size="sm"
                   className="bg-blue-500 text-white hover:bg-blue-600 active:bg-blue-700 focus:outline-none focus:ring focus:ring-blue-300 transition-colors duration-150 rounded-full px-4 py-2 text-sm font-medium w-full sm:w-auto"
                 >
-                  Choose Sprint
+                  选择项目阶段
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
@@ -259,12 +262,23 @@ function DashboardContent() {
               className="bg-gray-200 text-gray-700 hover:bg-gray-300 active:bg-gray-400 focus:outline-none focus:ring focus:ring-gray-300 transition-colors duration-150 rounded-full px-4 py-2 text-sm font-medium w-full sm:w-auto"
               onClick={toggleFullscreen}
             >
-              {isFullscreen ? "ESC" : "Full Screen"}
+              {isFullscreen ? "ESC" : <FullscreenIcon />}
             </Button>
           </div>
         </div>
 
         <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 w-full py-4 h-full">
+          {/* Left Column */}
+          {/* product card */}
+          <div className="col-span-1 lg:col-span-2">
+            <div className="flex flex-col">
+             <ProductCard product={product} />
+             <div>123</div>
+             <div>123</div>
+            </div>
+            
+          </div>
+          
           {/* Sprint Card - Left Column */}
           <div className="col-span-1 lg:col-span-4">
             <SprintCard
@@ -275,7 +289,7 @@ function DashboardContent() {
           </div>
 
           {/* Right Column */}
-          <div className="col-span-1 lg:col-span-8 flex flex-col gap-6">
+          <div className="col-span-1 lg:col-span-6 flex flex-col gap-6">
             {/* Burndown Chart - Full Width */}
             <Card className="w-full">
               <CardHeader>
@@ -347,3 +361,5 @@ function DashboardContent() {
     </>
   );
 }
+
+

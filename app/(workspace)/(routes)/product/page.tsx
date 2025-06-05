@@ -21,9 +21,11 @@ import {
 } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import AuthGuard from '@/components/AuthGuard';
+import { Calendar, Tag, User,FileText,ListChecks,ClipboardList,BarChart2,Clock } from "lucide-react";
 
 import { useState, useEffect } from "react";
 import { Product } from "@/types/Model";
+import { FaTasks } from "react-icons/fa";
 
 export default function ProductPage() {
   const { toast } = useToast()
@@ -44,7 +46,7 @@ export default function ProductPage() {
   });
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [filterStatus, setFilterStatus] = useState("进行中");
+  const [filterStatus, setFilterStatus] = useState("所有");
 
   // Fetch all projects on component mount
   useEffect(() => {
@@ -160,7 +162,7 @@ export default function ProductPage() {
     ))
   });
 
-  const statusOptions = ["所有", "进行中", "已完成", "未开始"];
+const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂停", "已终止", "延期"];
 
   return (
     <AuthGuard>
@@ -168,17 +170,27 @@ export default function ProductPage() {
 
 <div className="px-8 py-8 flex-grow flex flex-col items-center overflow-auto">
   <div className="w-full max-w-6xl">
-    <div className="flex flex-col md:flex-row justify-between items-center mb-6">
-      <h1 className="text-3xl font-bold text-gray-800 mb-4 md:mb-0">产品管理</h1>
-      <div className="flex items-center space-x-4 ">
-        <Input
-          placeholder="搜索产品项目集或项目经理"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-96 bg-white border border-gray-300 text-gray-800 py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out"
-        />
-        <Select onValueChange={(value) => setFilterStatus(value)} defaultValue="进行中">
-          <SelectTrigger className="bg-white border border-gray-300 text-gray-800 py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out">
+    <div className="flex flex-col md:flex-row justify-between items-start gap-6 mb-8">
+      <div className="w-full md:w-auto">
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">产品&项目管理</h1>
+        <p className="text-gray-600 text-sm">管理您的所有产品和项目</p>
+      </div>
+      
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full md:w-auto">
+        <div className="flex-1 min-w-[200px]">
+          <Input
+            placeholder="搜索产品名称、经理或标签"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full bg-white border border-gray-300 text-gray-800 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          />
+        </div>
+
+        <Select 
+          onValueChange={(value) => setFilterStatus(value)} 
+          defaultValue="所有"
+        >
+          <SelectTrigger className="w-24 bg-white border border-gray-300 text-gray-800 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
             <SelectValue placeholder="选择状态" />
           </SelectTrigger>
           <SelectContent>
@@ -189,7 +201,13 @@ export default function ProductPage() {
             ))}
           </SelectContent>
         </Select>
-        <Button onClick={openCreateModal} className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105">创建产品</Button>
+
+        <Button 
+          onClick={openCreateModal} 
+          className="whitespace-nowrap bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm transition-all duration-200 hover:shadow-md"
+        >
+          创建产品或项目
+        </Button>
       </div>
     </div>
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -205,121 +223,133 @@ export default function ProductPage() {
         ))
       ) : filteredProjects.length > 0 ? (
         filteredProjects.map((project: any) => (
-          <Card
-            key={project.id}
-            className="bg-white shadow-lg hover:shadow-xl transition-all duration-300 rounded-xl overflow-hidden border border-gray-200"
+<Card
+  key={project.id}
+  className="bg-white shadow-sm hover:shadow-lg transition-all duration-200 rounded-xl border border-gray-200 overflow-hidden"
+>
+  <CardHeader className="bg-gradient-to-r bg-blue-600  text-white p-4">
+    <div className="flex justify-between items-start gap-3">
+      <div className="flex-1">
+        <CardTitle className="text-xl font-bold hover:text-blue-100 transition-colors cursor-pointer">
+          {project.name}
+        </CardTitle>
+        <CardDescription className="text-blue-50 text-sm line-clamp-2 mt-2">
+          {project.description}
+        </CardDescription>
+      </div>
+      <div
+        className={`px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap ${
+          project.status === "进行中"
+            ? "bg-yellow-100 text-yellow-800"
+            : project.status === "已完成"
+            ? "bg-green-100 text-green-800"
+            : project.status === "未开始"
+            ? "bg-gray-100 text-gray-800"
+            : project.status === "已暂停"
+            ? "bg-orange-100 text-orange-800"
+            : project.status === "已终止"
+            ? "bg-red-100 text-red-800"
+            : "bg-purple-100 text-purple-800"
+        }`}
+      >
+        {project.status}
+      </div>
+    </div>
+  </CardHeader>
+  
+  <CardContent className="p-4">
+    <div className="grid grid-cols-2 gap-3">
+      <div className="flex items-center text-gray-700">
+        <Tag className="h-5 w-5 mr-2 text-blue-500" />
+        <span className="truncate font-medium" title={project.tags}>{project.tags || "未设置标签"}</span>
+      </div>
+      <div className="flex items-center text-gray-700">
+        <User className="h-5 w-5 mr-2 text-blue-500" />
+        <span className="truncate font-medium">{project.manager}</span>
+      </div>
+      <div className="flex items-center text-gray-700">
+        <Calendar className="h-5 w-5 mr-2 text-blue-500" />
+        <span className="truncate">{project.start_date || "未设置"}</span>
+      </div>
+      <div className="flex items-center text-gray-700">
+        <Calendar className="h-5 w-5 mr-2 text-blue-500" />
+        <span className="truncate">{project.due_date || "未设置"}</span>
+      </div>
+    </div>
+
+    <div className="mt-4 flex justify-between gap-2">
+      <div className="grid grid-cols-4 gap-2 flex-1">
+            {[
+              { icon: FileText, label: '文档', path: 'notion', color: 'text-purple-500' },
+              { icon: ListChecks, label: '需求', path: 'userstory', color: 'text-blue-500' },
+              { icon: ClipboardList, label: '待办', path: 'backlog', color: 'text-green-500' },
+              { icon: Calendar, label: '阶段', path: 'sprint', color: 'text-orange-500' },
+              { icon: FaTasks, label: '任务', path: 'task', color: 'text-red-500' },
+              { icon: BarChart2, label: '报表', path: 'dashboard', color: 'text-indigo-500' },
+              { icon: Clock, label: '工时', path: 'worklog/user', color: 'text-teal-500' }
+            ].map(({ icon: Icon, label, path, color }) => (
+              <Button
+                key={path}
+                variant="outline"
+                size="sm"
+                onClick={() => window.location.href = `/${path}?product_id=${project.id}`}
+                className="flex items-center gap-2 text-gray-900 hover:bg-gray-50 border-gray-200"
+              >
+                <Icon className={`w-4 h-4 ${color}`} />
+                {label}
+              </Button>
+          ))}
+      </div>
+    </div>
+  </CardContent>
+
+  <CardFooter className="p-2  flex justify-between items-center">
+    <div className="">
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button
+            variant="link"
+            size="sm"
+            className="text-red-600"
           >
-            <CardHeader className="bg-blue-500 text-white p-4 rounded-t-lg">
-              <CardTitle className="text-2xl font-bold mb-2 flex justify-between items-center">
-                {project.name}
-                <div
-                  className={`px-3 py-1 rounded-full text-sm font-medium text-center ${
-                    project.status === "进行中"
-                      ? "bg-yellow-200 text-yellow-900"
-                      : project.status === "已完成"
-                      ? "bg-green-200 text-green-900"
-                      : "bg-red-200 text-red-900"
-                  }`}
-                >
-                  {project.status}
-                </div>
-              </CardTitle>
-              <CardDescription className="text-gray-100 text-sm h-16 overflow-hidden">{project.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="p-6">
-              <div className="flex flex-col space-y-3">
-              <div className="flex items-center text-gray-700">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
-                  </svg>
-                  <span className="font-medium">项目集:</span> <span className="ml-2">{project.tags}</span>
-                </div>
-                <div className="flex items-center text-gray-700">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-                  </svg>
-                  <span className="font-medium">项目经理:</span> <span className="ml-2">{project.manager}</span>
-                </div>
-                <div className="flex items-center text-gray-700">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
-                  </svg>
-                  <span className="font-medium">开始日期:</span> <span className="ml-2">{project.start_date}</span>
-                </div>
-                <div className="flex items-center text-gray-700">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
-                  </svg>
-                  <span className="font-medium">截止日期:</span> <span className="ml-2">{project.due_date}</span>
-                </div>
-               
-              </div>
-            </CardContent>
-            <CardFooter className=" px-6 py-4 flex justify-between gap-2">
-              <Dialog>
-                <DialogTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="text-red-600 hover:bg-red-50 border-red-300"
-                  >
-                    删除
-                  </Button>
-                </DialogTrigger>
-                <DialogContent>
-                  <DialogHeader>
-                    <DialogTitle>确认删除</DialogTitle>
-                    <DialogDescription>
-                      您确定要删除这个产品吗？此操作无法撤销。
-                    </DialogDescription>
-                  </DialogHeader>
-                  <div className="flex justify-end gap-4">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleDeleteProject(project.id)}
-                      className="text-red-600 hover:bg-red-50 border-red-300"
-                    >
-                      确认
-                    </Button>
-                    <DialogClose asChild>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="text-gray-600 hover:bg-gray-50 border-gray-300"
-                      >
-                        取消
-                      </Button>
-                    </DialogClose>
-                  </div>
-                </DialogContent>
-              </Dialog>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => openEditModal(project)}
-                className="text-blue-600 hover:bg-blue-50 border-blue-300"
-              >
-                修改
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => window.location.href = `/dashboard?product_id=${project.id}`}
-                className="text-green-600 hover:bg-green-50 border-green-300"
-              >
-                报表
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => window.location.href = `/worklog/user?product_id=${project.id}`}
-                className="text-green-600 hover:bg-green-50 border-green-300"
-              >
-                工作统计
-              </Button>
-            </CardFooter>
-          </Card>
+            删除
+          </Button>
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>确认删除</DialogTitle>
+            <DialogDescription>您确定要删除这个产品吗？此操作无法撤销。</DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-end gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => handleDeleteProject(project.id)}
+              className="text-red-600 hover:bg-red-50 border-red-200"
+            >
+              确认删除
+            </Button>
+            <DialogClose asChild>
+              <Button variant="outline" size="sm">取消</Button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+    <div>
+    <Button
+        variant="ghost"
+        size="sm"
+        onClick={() => openEditModal(project)}
+        className="text-blue-600 hover:bg-blue-50 border-blue-200"
+      >
+        编辑
+      </Button>
+    </div>
+
+    
+  </CardFooter>
+</Card>
         ))
       ) : (
         <div className="w-full text-left py-8 text-gray-500">
@@ -337,17 +367,17 @@ export default function ProductPage() {
     <DialogContent>
       <DialogHeader>
         <DialogTitle>
-          {selectedProject ? "修改产品" : "创建产品"}
+          {selectedProject ? "修改产品｜项目" : "创建产品｜项目"}
         </DialogTitle>
         <DialogDescription>
           {selectedProject
-            ? "编辑产品信息并保存更改"
-            : "填写信息创建新产品"}
+            ? "编辑产品或项目信息并保存更改"
+            : "填写信息创建新产品或项目"}
         </DialogDescription>
       </DialogHeader>
       <div className="space-y-4">
         <div>
-          <Label htmlFor="name">产品名</Label>
+          <Label htmlFor="name">产品或项目名</Label>
           <Input
             id="name"
             value={newProject.name}
@@ -423,6 +453,10 @@ export default function ProductPage() {
             }
           >
             <div className="flex items-center space-x-2">
+              <RadioGroupItem value="未开始" id="未开始" />
+              <Label htmlFor="未开始">未开始</Label>
+            </div>
+            <div className="flex items-center space-x-2">
               <RadioGroupItem value="进行中" id="进行中" />
               <Label htmlFor="进行中">进行中</Label>
             </div>
@@ -431,8 +465,16 @@ export default function ProductPage() {
               <Label htmlFor="已完成">已完成</Label>
             </div>
             <div className="flex items-center space-x-2">
-              <RadioGroupItem value="未开始" id="未开始" />
-              <Label htmlFor="未开始">未开始</Label>
+              <RadioGroupItem value="已暂停" id="已暂停" />
+              <Label htmlFor="已暂停">已暂停</Label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="已终止" id="已终止" />
+              <Label htmlFor="已终止">已终止</Label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="延期" id="延期" />
+              <Label htmlFor="延期">延期</Label>
             </div>
           </RadioGroup>
         </div>

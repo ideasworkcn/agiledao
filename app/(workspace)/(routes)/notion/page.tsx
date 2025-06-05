@@ -29,6 +29,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 
+import { useSearchParams } from 'next/navigation';
+import { Product } from '@/types/Model';
+
 interface Copy {
   id: string;
   title: string;
@@ -60,9 +63,29 @@ export default function Page() {
     copyId?: string;
   } | null>(null);
 
-  const [topics, setTopics] = useState<Topic[]>([
-    
-  ]);
+  const [topics, setTopics] = useState<Topic[]>([]);
+  const [product, setProduct] = useState<ProductCopy | undefined>(undefined)
+
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const productId =searchParams.get('product_id');
+    if (productId) {
+      fetch(`/api/product/${productId}`)
+       .then(response => response.json())
+       .then(data => {
+            console.log(data);
+            setProduct(data);
+        })
+       .catch(error => {
+          console.error('Error fetching product:', error);
+        });
+    }else{
+      const currentProduct = localStorage.getItem("currentProduct");
+      if (currentProduct) {
+        setProduct(JSON.parse(currentProduct));
+      }
+    }
+  }, []);
 
 
   // 添加搜索处理函数
@@ -191,15 +214,7 @@ export default function Page() {
     const fetchTopics = async () => {
       try {
         const token = localStorage.getItem('token');
-        const product = JSON.parse(localStorage.getItem("currentProduct") || "{}");
-        if (!product?.id) {
-          toast({ title: "请先选择产品空间", variant: "destructive" });
-          router.push('/workspace');
-          return;
-        }
-        const product_id=product.id
-
-        const response = await fetch('/api/notion?product_id='+product_id, {
+        const response = await fetch('/api/notion?product_id='+product?.id, {
           headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${token}`
@@ -259,7 +274,7 @@ export default function Page() {
     // 组件加载时获取数据
     useEffect(() => {
       fetchTopics();
-    }, []);
+    }, [product?.id]);
 
   const toggleTopic = (topicId: string) => {
     setExpandedTopics(prev => ({
@@ -358,7 +373,6 @@ export default function Page() {
       case 'addTopic':
           try {
             const token = localStorage.getItem('token');
-            const product = JSON.parse(localStorage.getItem('currentProduct') || '{}');
             const response = await fetch('/api/topic', {
                 method: 'POST',
                 headers: {
@@ -367,7 +381,7 @@ export default function Page() {
                 },
                 body: JSON.stringify({
                     name: '新目录',
-                    product_id: product.id,
+                    product_id: product?.id,
                     pxh: topics.length + 1
                 })
             });
@@ -409,7 +423,6 @@ export default function Page() {
             { type: "paragraph" }
           ]
         };
-        const product = JSON.parse(localStorage.getItem("currentProduct") || "{}");
     
         // Check if product exists and has id
         if (!product?.id) {
@@ -418,11 +431,10 @@ export default function Page() {
           return;
         }
         
-        const product_id = product.id;
         const copy ={
           "id":"",
           "title":"新文案",
-          'product_id':product_id,
+          'product_id':product?.id,
           "intro":"",
           "topic_id":topicId,
           "status":"文案编辑中",
@@ -745,12 +757,12 @@ const TopicSkeleton = () => (
             <DialogTrigger asChild>
               <div className="flex items-center gap-2 w-full cursor-pointer hover:bg-gray-200 p-2 rounded">
                 <Search className="h-4 w-4 text-gray-500" />
-                <span className="text-gray-500 text-sm">搜索文案...</span>
+                <span className="text-gray-500 text-sm">搜索文档...</span>
               </div>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
               <DialogHeader>
-                <DialogTitle>搜索文案</DialogTitle>
+                <DialogTitle>搜索文档</DialogTitle>
               </DialogHeader>
               <div className="grid gap-4 py-4">
                 <Input
@@ -948,7 +960,7 @@ const TopicSkeleton = () => (
                 <BreadcrumbList>
                   <BreadcrumbItem>
                     <BreadcrumbLink href="#" className="flex items-center text-gray-500 hover:text-gray-900">
-                      <span>我的项目</span>
+                      <span>{product.title}</span>
                     </BreadcrumbLink>
                   </BreadcrumbItem>
                   <BreadcrumbSeparator>

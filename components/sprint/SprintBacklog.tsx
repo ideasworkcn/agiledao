@@ -146,9 +146,10 @@ function SprintBacklog({
           <thead>
             <tr className="bg-gray-50 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
               <th className="px-6 py-3">编号</th>
-              <th className="px-6 py-3">用户故事</th>
+              <th className="px-6 py-3">用户故事｜待办事项</th>
               <th className="px-6 py-3 hidden xl:table-cell">人天</th>
               <th className="px-6 py-3 hidden xl:table-cell">如何演示</th>
+              <th className="px-6 py-3">负责人</th>
               <th className="px-6 py-3">状态</th>
               <th className="px-6 py-3">操作</th>
             </tr>
@@ -157,7 +158,7 @@ function SprintBacklog({
             {sprintBacklogList.map((row) => (
               <tr key={row.id} className="hover:bg-gray-50">
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  {row.number}
+                 <div className="w-8 inline-block ">{row.number}</div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                   {row.name}
@@ -167,6 +168,9 @@ function SprintBacklog({
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden xl:table-cell">
                   {row.howtodemo}
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden xl:table-cell">
+                  {row.fzr}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <span className={

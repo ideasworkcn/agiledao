@@ -54,7 +54,7 @@ function ChooseBacklog({
     <Dialog>
       <DialogTrigger asChild>
         <Button variant="outline" className="bg-blue-500 text-white hover:bg-blue-600">
-          选择 Backlog
+          选择待办事项
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[80vh] overflow-y-auto w-full max-w-4xl">
@@ -74,7 +74,7 @@ function ChooseBacklog({
             <TableHeader>
               <TableRow>
                 <TableHead className="w-24">编号</TableHead>
-                <TableHead className="w-1/3">用户故事</TableHead>
+                <TableHead className="w-1/3">用户故事｜待办事项</TableHead>
                 <TableHead className="w-24 text-center">优先级</TableHead>
                 <TableHead className="w-24 text-center">人天</TableHead>
                 <TableHead className="w-24 text-center">状态</TableHead>

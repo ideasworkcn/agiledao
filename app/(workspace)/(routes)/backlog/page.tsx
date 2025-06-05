@@ -9,11 +9,11 @@ import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import type { UserStory,Feature } from "@/types/Model";
+import type { UserStory,Feature,Product } from "@/types/Model";
 import { Toaster } from "@/components/ui/toaster";
 import EditableDataGrid from "@/components/backlog/EditableDataGrid";
 import { useRouter } from "next/navigation";
-
+import { useSearchParams } from 'next/navigation';
 interface Column {
   key: keyof UserStory;
   name: string;
@@ -32,7 +32,7 @@ const columns: Column[] = [
   },
   {
     key: "name",
-    name: "用户故事",
+    name: "用户故事｜待办事项",
     editable: true,
     width: "300px",
     resizable: true,
@@ -88,45 +88,59 @@ export default function Backlog() {
   const [filterStatus, setFilterStatus] = useState("all");
   const [statusList] = useState(["To Do", "In Progress", "Done"]);
   const [featureList, setFeatureList] = useState<Feature[]>([]);
-  const [product, setProduct] = useState({name:""});
+  const [product, setProduct] = useState<Product>();
   const { toast } = useToast();
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const fetchUserStories = async () => {
+    try {
+      const response = await fetch(`/api/userstory/product?product_id=${product.id}`);
+      if (!response.ok) throw new Error("Failed to fetch user stories");
+      
+      const data = await response.json();
+      setRows(data);
+      
+      // 从用户故事中提取唯一的功能特性
+      const featuresMap = new Map<string, Feature>();
+      data.forEach((story: UserStory) => {
+        if (story.feature && story.feature.id && story.feature.name) {
+          featuresMap.set(story.feature.id, story.feature);
+        }
+      });
+      setFeatureList(Array.from(featuresMap.values()));
+    } catch (error) {
+      console.error("Error fetching user stories:", error);
+      toast({ title: "加载失败", variant: "destructive" });
+    }
+  };
 
   useEffect(() => {
-    const fetchUserStories = async () => {
-      try {
-        if (typeof window === 'undefined') return;
-        
-        const product = JSON.parse(localStorage.getItem("currentProduct") || "{}");
-        if (!product?.id) {
-          toast({ title: "请先选择产品空间", variant: "destructive" });
-          router.push('/workspace');
-          return;
-        }
-        
-        const response = await fetch(`/api/userstory/product?product_id=${product.id}`);
-        if (!response.ok) throw new Error("Failed to fetch user stories");
-        
-        const data = await response.json();
-        setRows(data);
-        setProduct(product);
-        
-        // Extract unique features from user stories
-        const featuresMap = new Map<string, Feature>();
-        data.forEach((story: UserStory) => {
-          if (story.feature && story.feature.id && story.feature.name) {
-            featuresMap.set(story.feature.id, story.feature);
-          }
+    // 从 url 中获取 product_id
+    const productId =searchParams.get('product_id');
+    if (productId) {
+      fetch(`/api/product/${productId}`)
+       .then(response => response.json())
+       .then(data => {
+            console.log(data);
+            setProduct(data);
+        })
+       .catch(error => {
+          console.error('Error fetching product:', error);
         });
-        setFeatureList(Array.from(featuresMap.values()));
-      } catch (error) {
-        console.error("Error fetching user stories:", error);
-        toast({ title: "加载失败", variant: "destructive" });
+    }else{
+      const currentProduct = localStorage.getItem("currentProduct");
+      if (currentProduct) {
+        setProduct(JSON.parse(currentProduct));
       }
-    };
+    }
+    if (product?.id) {
+      fetchUserStories();
+    }
 
-    fetchUserStories();
-  }, []);
+  }, [product?.id]);
+
+
 
   const handleRowsChange = (newRows: UserStory[], data: { indexes: number[] }) => {
     if (data?.indexes) {
@@ -183,7 +197,7 @@ export default function Backlog() {
             <span className="w-full sm:w-auto mt-2 sm:mt-0">产品待办列表</span>
           </div>
         </h1>
-        <div className="bg-gray-50 rounded-2xl shadow-sm py-4 mb-4">
+        <div className="bg-gray-50 rounded-2xl shadow-sm py-4 ">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-2">
             <Input
               className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200 transition duration-200"

@@ -13,25 +13,40 @@ import SprintBacklog from "@/components/sprint/SprintBacklog";
 
 import History from "@/components/sprint/History";
 import { Product,UserStory,Sprint } from "@/types/Model";
-
+import { useSearchParams } from "next/navigation";
 
 export default function SprintManagement() {
   const [product, setProduct] = useState<Product>();
   const { toast } = useToast()
   
-  useEffect(() => {
-    const productString = localStorage.getItem("currentProduct");
-    if (productString) {
-      const product = JSON.parse(productString);
-      setProduct(product);
-    }
-  }, []);
-
-  const productId = (product as Product)?.id;
+  const searchParams = useSearchParams();
+  const productId =searchParams.get('product_id');
   const [sprint, setSprint] = useState<Sprint>();
   const [sprintList, setSprintList] = useState<Sprint[]>([]);
- 
   const [backlogList, setBacklogList] = useState<UserStory[]>([]);
+
+  useEffect(() => {
+
+    if (productId) {
+      fetch(`/api/product/${productId}`)
+       .then(response => response.json())
+       .then(data => {
+            console.log(data);
+            setProduct(data);
+        })
+       .catch(error => {
+          console.error('Error fetching product:', error);
+        });
+    }else{
+      const currentProduct = localStorage.getItem("currentProduct");
+      if (currentProduct) {
+        setProduct(JSON.parse(currentProduct));
+      }
+    }
+
+  }, []);
+
+
 
   const getProductBacklogList = async (productId: string): Promise<UserStory[]> => {
     try {
@@ -54,12 +69,12 @@ export default function SprintManagement() {
   };
 
   useEffect(() => {
-    if (!productId) return;
+    if (!product?.id) return;
 
     const fetchData = async () => {
       try {
         // Fetch sprints
-        const sprintsResponse = await fetch(`/api/sprint?product_id=${productId}`);
+        const sprintsResponse = await fetch(`/api/sprint?product_id=${product.id}`);
         if (!sprintsResponse.ok) throw new Error('Failed to fetch sprints');
         const sprints = await sprintsResponse.json();
         setSprintList(sprints);
@@ -74,7 +89,7 @@ export default function SprintManagement() {
         }
 
         // Fetch product backlog
-        await getProductBacklogList(productId);
+        await getProductBacklogList(product.id);
       } catch (error) {
         console.error('Error fetching data:', error);
         toast({
@@ -86,7 +101,7 @@ export default function SprintManagement() {
     };
 
     fetchData();
-  }, [productId]);
+  }, [product?.id]);
 
   const createSprint = async (productId: string) => {
     const newSprint = {
@@ -199,7 +214,7 @@ export default function SprintManagement() {
       toast({ title: "保存成功" });
       
       // Refresh sprint list
-      const sprintsResponse = await fetch(`/api/sprint?product_id=${productId}`);
+      const sprintsResponse = await fetch(`/api/sprint?product_id=${product.id}`);
       const sprints = await sprintsResponse.json();
       setSprintList(sprints);
     } catch (error) {
@@ -218,7 +233,7 @@ export default function SprintManagement() {
         <div className="border-b-2 border-blue-300">
         <span className="text-blue-600 break-all">{product?.name || "当前产品"}</span>
         <span className="mx-2 hidden sm:inline">·</span>
-        <span className="w-full sm:w-auto mt-2 sm:mt-0">迭代计划</span>
+        <span className="w-full sm:w-auto mt-2 sm:mt-0">项目阶段计划</span>
         </div>
       </h1>
       <div className="flex min-h-screen w-full flex-col bg-muted/40 border border-gray-100 ">
@@ -226,7 +241,7 @@ export default function SprintManagement() {
           <History
             sprintList={sprintList}
             getSprintById={getSprintById}
-            productId={productId}
+            productId={product?.id}
             createSprint={createSprint}
             
           />
@@ -234,8 +249,8 @@ export default function SprintManagement() {
           <div className="grid gap-4 md:gap-6">
             {(!sprint?.id || sprintList.length === 0) ? (
                   <div className="flex flex-col items-center justify-center h-full text-gray-500">
-                    <div className="text-2xl font-semibold mb-2">没有 Sprint</div>
-                    <p className="text-lg">请选择或创建一个 Sprint</p>
+                    <div className="text-2xl font-semibold mb-2">没有阶段 Sprint</div>
+                    <p className="text-lg">请选择或创建一个阶段 Sprint</p>
                   </div>
             ) : (
               <> 

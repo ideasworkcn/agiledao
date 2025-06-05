@@ -19,56 +19,185 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
     const completionPercentage = Array.isArray(taskList) && taskList.length > 0 
       ? Math.round((taskList.filter((task: Task) => task && task.status === "Done").length / taskList.length) * 10000) / 100
       : 0;
+    
+    // 计算所有backlog的预估总时间
+    const totalBacklogEstimate = Array.isArray(backlogList) 
+      ? backlogList.reduce((sum, backlog) => sum + (backlog.estimate || 0), 0)
+      : 0;
+    
+    // 计算所有任务的实际总时间
+    const totalTaskHours = Array.isArray(taskList) 
+      ? Math.round(taskList.reduce((sum, task) => sum + (task.hours || 0), 0)/8)
+      : 0;
     return (
       <Card className="col-span-full lg:col-span-4 bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300 h-full">
         <CardHeader className="border-b border-gray-200 dark:border-gray-700 bg-white gdark:bg-gray-700">
           <div className="flex flex-col  items-start  justify-between space-y-2 sm:space-y-0">
             <CardTitle className="text-xl font-bold  text-gray-800 dark:text-gray-100">{sprint.name}：{sprint.goal}</CardTitle>
-              <div className="text-base sm:text-base font-medium text-gray-900 dark:text-gray-400 pt-2">
-                <time dateTime={sprint.start_date}>{moment(sprint.start_date).format('YYYY-MM-DD')}</time>
-                {' '}-{' '}
-                <time dateTime={sprint.end_date}>{moment(sprint.end_date).format('YYYY-MM-DD')}</time>
-              </div>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center w-full gap-2 sm:gap-4 mt-2">
+                <div className="flex items-center gap-2">
+                    <svg className="w-4 h-4 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <div className="text-sm sm:text-base font-medium text-gray-700 dark:text-gray-300">
+                        <time dateTime={sprint.start_date} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            {moment(sprint.start_date).format('YYYY-MM-DD')}
+                        </time>
+                        <span className="mx-2 text-gray-400">→</span>
+                        <time dateTime={sprint.end_date} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            {moment(sprint.end_date).format('YYYY-MM-DD')}
+                        </time>
+                    </div>
+                </div>
+                <div className={`inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full text-sm font-semibold transition-colors ${
+                    sprint.status === '规划中'
+                        ? 'text-yellow-700 bg-yellow-100 dark:text-yellow-300 dark:bg-yellow-900/50'
+                        : sprint.status === '进行中'
+                        ? 'text-blue-700 bg-blue-100 dark:text-blue-300 dark:bg-blue-900/50'
+                        : sprint.status === '已结束'
+                        ? 'text-green-700 bg-green-100 dark:text-green-300 dark:bg-green-900/50'
+                        : 'text-gray-700 bg-gray-100 dark:text-gray-300 dark:bg-gray-900/50'
+                }`}>
+                    <span className={`w-2 h-2 rounded-full ${
+                        sprint.status === '规划中'
+                            ? 'bg-yellow-500'
+                            : sprint.status === '进行中'
+                            ? 'bg-blue-500'
+                            : sprint.status === '已结束'
+                            ? 'bg-green-500'
+                            : 'bg-gray-500'
+                    }`}></span>
+                    {sprint.status}
+                </div>
+            </div>
           </div>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:gap-6 p-4 sm:p-6">
-  
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="bg-blue-100 dark:bg-blue-900 p-3 sm:p-4 rounded-lg shadow-inner flex justify-center items-center">
-              <div className="text-3xl sm:text-3xl font-bold text-blue-600 dark:text-blue-300">
-                {daysLeft <= 0 ? "0" : daysLeft}
-              </div>
-              <div className="text-base text-blue-500 dark:text-blue-200 ml-4">
-                {daysLeft <= 0 ? "Ended" : "Days Left"}
+        <CardContent className="grid gap-4 sm:gap-4 p-4 sm:p-6">
+          <div className="flex flex-wrap gap-2">
+            <div className="flex-1 min-w-[120px] bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900 dark:to-blue-800 p-2 rounded-lg">
+              <div className="text-sm text-blue-600 dark:text-blue-300">剩余天数</div>
+              <div className="flex items-baseline">
+                <span className="text-2xl font-bold text-blue-700 dark:text-blue-200">
+                  {daysLeft <= 0 ? "0" : daysLeft}
+                </span>
+                <span className="ml-1 text-blue-600 dark:text-blue-300">天</span>
               </div>
             </div>
-            <div className="bg-green-100 dark:bg-green-900 p-3 sm:p-4 rounded-lg shadow-inner  flex justify-center items-center">
-              <div className="text-3xl sm:text-3xl font-bold text-green-600 dark:text-green-300">
-                {completionPercentage} %
+
+            <div className="flex-1 min-w-[120px] bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900 dark:to-green-800 p-2 rounded-lg">
+              <div className="text-sm text-green-600 dark:text-green-300">完成进度</div>
+              <div className="flex items-baseline">
+                <span className="text-2xl font-bold text-green-700 dark:text-green-200">
+                  {completionPercentage}
+                </span>
+                <span className="ml-1 text-green-600 dark:text-green-300">%</span>
+              </div>
+            </div>
+
+            <div className="flex-1 min-w-[120px] bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900 dark:to-purple-800 p-2 rounded-lg">
+              <div className="text-sm text-purple-600 dark:text-purple-300">预估工时</div>
+              <div className="flex items-baseline">
+                <span className="text-2xl font-bold text-purple-700 dark:text-purple-200">
+                  {totalBacklogEstimate}
+                </span>
+                <span className="ml-1 text-purple-600 dark:text-purple-300">人天</span>
+              </div>
+            </div>
+
+            <div className="flex-1 min-w-[120px] bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900 dark:to-orange-800 p-2 rounded-lg">
+              <div className="text-sm text-orange-600 dark:text-orange-300">实际工时</div>
+              <div className="flex items-baseline">
+                <span className="text-2xl font-bold text-orange-700 dark:text-orange-200">
+                  {totalTaskHours}
+                </span>
+                <span className="ml-1 text-orange-600 dark:text-orange-300">人天</span>
               </div>
             </div>
           </div>
    
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-            <div className="bg-gray-50 dark:bg-gray-700 p-4 sm:p-6 rounded-lg shadow-inner">
-              <div className="text-lg sm:text-xl font-bold text-gray-800 dark:text-gray-200 mb-2 sm:mb-3">Daily Standup</div>
-              <div className="text-sm sm:text-base text-gray-600 dark:text-gray-300">{sprint.daily_standup}</div>
+          <div className="bg-white dark:bg-gray-700 p-3 rounded-lg shadow-inner">
+            <div className="flex items-center justify-between mb-2">
+              {/* <h3 className="text-base font-semibold text-gray-800 dark:text-gray-200">会议信息</h3> */}
+              <div className="flex space-x-2">
+                <div className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">
+                  每日站会：{sprint.daily_standup}
+                </div>
+                <div className="px-2 py-1 text-xs rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300">
+                  评审会议：{sprint.sprint_review}
+                </div>
+              </div>
             </div>
-            <div className="bg-gray-50 dark:bg-gray-700 p-4 sm:p-6 rounded-lg shadow-inner">
-              <div className="text-lg sm:text-xl font-bold text-gray-800 dark:text-gray-200 mb-2 sm:mb-3">Sprint Review</div>
-              <div className="text-sm sm:text-base text-gray-600 dark:text-gray-300">{sprint.sprint_review}</div>
+            <div className="relative">
+              <div className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 hover:line-clamp-none transition-all duration-200" 
+                   title={sprint.review_summary}>
+                <span className="font-medium">评审总结: </span>
+                {sprint.review_summary}
+              </div>
+              <div className="absolute bottom-0 right-0 bg-gradient-to-l from-white dark:from-gray-700 to-transparent w-8 h-full pointer-events-none"></div>
             </div>
           </div>
-          <div className="bg-gray-50 dark:bg-gray-700 p-4 sm:p-6 rounded-lg shadow-inner">
-            <div className="text-lg sm:text-xl font-bold text-gray-800 dark:text-gray-200 mb-2 sm:mb-3">Sprint Backlog（Estimated Days）</div>
-            <ul className="list-disc pl-4 sm:pl-6 text-gray-600 dark:text-gray-300 space-y-1 sm:space-y-2">
+          
+          <div className="bg-white dark:bg-gray-700 p-4 rounded-lg shadow-inner">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-800 dark:text-gray-200">
+                阶段待办事项
+              </h3>
+              <div className="flex items-center gap-4 text-sm">
+                <div className="flex items-center gap-1">
+                  <span className="w-3 h-3 rounded-full bg-green-500"></span>
+                  <span className="text-gray-600 dark:text-gray-300">已完成</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <span className="w-3 h-3 rounded-full bg-blue-500"></span>
+                  <span className="text-gray-600 dark:text-gray-300">进行中</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="space-y-1">
               {Array.isArray(backlogList) && backlogList.map((backlog: Backlog) => (
-                <li key={backlog.id} className="text-base sm:text-lg">
-                  {backlog.name} <span className="font-medium">({backlog.estimate || 0})</span>
-                </li>
+                <div 
+                  key={backlog.id} 
+                  className={`flex items-center justify-between p-2 rounded-lg transition-colors ${
+                    backlog.status === 'Done'
+                      ? 'bg-green-50 dark:bg-green-900/20'
+                      : backlog.status === 'In Progress'
+                      ? 'bg-blue-50 dark:bg-blue-900/20'
+                      : 'bg-gray-50 dark:bg-gray-900/20'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className={`w-2 h-2 rounded-full ${
+                      backlog.status === 'Done'
+                        ? 'bg-green-500'
+                        : backlog.status === 'In Progress'
+                        ? 'bg-blue-500'
+                        : 'bg-gray-500'
+                    }`}></span>
+                    <span className="text-gray-800 dark:text-gray-200">{backlog.name}</span>
+                  </div>
+                  
+                  <div className="flex items-center gap-3">
+                    <div className="px-2 py-1 text-sm rounded-md bg-gray-100 dark:bg-gray-800">
+                      <span className="text-gray-600 dark:text-gray-300">预估 </span>
+                      <span className="font-medium text-gray-800 dark:text-gray-200">{backlog.estimate || 0}</span>
+                      <span className="text-gray-600 dark:text-gray-300"> 天</span>
+                    </div>
+                    <div className={`w-20 text-sm font-medium ${
+                      backlog.status === 'Done'
+                        ? 'text-green-600 dark:text-green-400'
+                        : backlog.status === 'In Progress'
+                        ? 'text-blue-600 dark:text-blue-400'
+                        : 'text-gray-600 dark:text-gray-400'
+                    }`}>
+                      {backlog.status}
+                    </div>
+                  </div>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
+          
         </CardContent>
       </Card>
     );

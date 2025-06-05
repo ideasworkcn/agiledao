@@ -99,6 +99,7 @@ model Sprint {
   actual_velocity   Int?
   daily_standup     String?
   sprint_review     String?
+  review_summary    String?
   status            String?
   sprint_user_stories SprintUserStory[]
 }
@@ -208,3 +209,70 @@ model MediaFile {
   @@index([product_id])
 }
 
+model Opportunity {
+  id          String   @id @default(uuid())
+  name        String?
+  description String?
+  amount      Float?
+  probability Int?     // 0-100表示成交概率
+  stage       String?  // 销售阶段
+  source      String?  // 机会来源
+  contact     String?  // 联系人
+  phone       String?  // 联系电话
+  email       String?  // 联系邮箱
+  company     String?  // 客户公司
+  expected_close_date String?  // 预计成交日期
+  status      String?  // 状态(跟进中/已成交/已丢失)
+  notes       String?  // 备注
+  product_id  String?  // 关联产品
+  owner_id    String?  // 负责人
+  created_at  String?  // 创建时间
+  updated_at  String?  // 更新时间
+
+  product     Product? @relation(fields: [product_id], references: [id])
+  owner       User?    @relation(fields: [owner_id], references: [id])
+
+  @@index([product_id])
+  @@index([owner_id])
+  @@index([status])
+  @@index([stage])
+}
+
+
+model Order {
+  id          String   @id @default(uuid())
+  order_no    String   @unique  // 订单编号
+  customer    String？ // 客户名称
+  contact     String?  // 联系方式
+  amount      Float?   // 订单金额
+  status      String?  // 订单状态
+  items       String?  // 订单项描述
+  created_at  String?  // 创建时间
+  updated_at  String?  // 更新时间
+  remark      String?  // 备注
+  settlement  Settlement[]?  // 关联结算
+  
+  product_id  String?  // 关联产品
+  opportunity_id String? // 关联机会
+  
+  product     Product? @relation(fields: [product_id], references: [id])
+  opportunity Opportunity? @relation(fields: [opportunity_id], references: [id]) // 关联销售线索
+
+  @@index([customer_id])
+  @@index([status])
+  @@index([created_at])
+  @@index([opportunity_id])
+}
+
+model Settlement {
+  id          String   @id @default(uuid())
+  order_id    String   @unique  // 订单ID
+  amount      Float?   // 结算金额
+  method      String?  // 支付方式
+  status      String?  // 结算状态
+  settled_at  String?  // 结算时间
+  
+  order       Order    @relation(fields: [order_id], references: [id])
+  @@index([status])
+  @@index([settled_at])
+}

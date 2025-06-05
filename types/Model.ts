@@ -61,6 +61,7 @@ export interface UserStory {
     actual_velocity: number;
     daily_standup: string;
     sprint_review: string;
+    review_summary: string;
     status: string;
     sprint_user_stories: SprintUserStory[];
   }

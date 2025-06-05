@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
       actual_velocity,
       daily_standup,
       sprint_review,
+      review_summary,
       status
     } = await request.json();
 
@@ -52,6 +53,7 @@ export async function POST(request: NextRequest) {
         actual_velocity,
         daily_standup,
         sprint_review,
+        review_summary,
         status
       }
     });
@@ -80,6 +82,7 @@ export async function PUT(request: NextRequest) {
       actual_velocity,
       daily_standup,
       sprint_review,
+      review_summary,
       status
     } = await request.json();
 
@@ -96,6 +99,7 @@ export async function PUT(request: NextRequest) {
         actual_velocity,
         daily_standup,
         sprint_review,
+        review_summary,
         status
       }
     });

@@ -29,6 +29,7 @@ import {
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
 import { Sprint,User } from "@/types/Model";
+import { useSearchParams } from "next/navigation";
 
 export default function Task() {
   const [sprint, setSprint] = useState<Sprint>();
@@ -52,27 +53,62 @@ export default function Task() {
     }
   };
 
+
+  const searchParams = useSearchParams();
+  const productId = searchParams.get('product_id');
   useEffect(() => {
-    fetchUsers();
+
+    if (productId) {
+      fetch(`/api/product/${productId}`)
+       .then(response => response.json())
+       .then(data => {
+            console.log(data);
+            setProduct(data);
+        })
+       .catch(error => {
+          console.error('Error fetching product:', error);
+        });
+    }else{
+      const storedProduct = JSON.parse(localStorage.getItem("currentProduct") || "{}");
+      if (!storedProduct) return;
+      setProduct(storedProduct);
+    }
+
   }, []);
 
   useEffect(() => {
-    const storedProduct = JSON.parse(localStorage.getItem("currentProduct") || "{}");
-    if (!storedProduct) return;
-
-    setProduct(storedProduct);
-    const productId = storedProduct.id;
+    if (!product?.id) return;
 
     const fetchInitialData = async () => {
       try {
-        const response = await fetch(`/api/sprint?product_id=${productId}`);
+        const response = await fetch(`/api/sprint?product_id=${product.id}`);
         const sprints = await response.json();
         console.log(sprints)
         setSprintList(sprints);
         const storedSprint = localStorage.getItem("currentSprint");
-        const initialSprint = storedSprint 
-          ? JSON.parse(storedSprint)
-          : sprints[0];
+        let initialSprint: Sprint | undefined;
+        
+        // 处理存储的sprint数据
+        if (!storedSprint) {
+          initialSprint = sprints[0];
+        } else {
+          try {
+            const parsedSprint = JSON.parse(storedSprint);
+            // 如果有productId参数，检查stored sprint是否属于当前产品
+            if (productId && parsedSprint.product_id === productId) {
+              initialSprint = parsedSprint;
+            } else if (!productId) {
+              // 无productId参数时直接使用stored sprint
+              initialSprint = parsedSprint;
+            } else {
+              // productId不匹配时使用sprints中第一个
+              initialSprint = sprints[0];
+            }
+          } catch (e) {
+            // JSON解析错误时使用默认值
+            initialSprint = sprints[0];
+          }
+        }
           
         if (initialSprint) {
           setSprint(initialSprint);
@@ -87,8 +123,11 @@ export default function Task() {
     };
 
     fetchInitialData();
-  }, []);
+  }, [product?.id]);
 
+  useEffect(() => {
+    fetchUsers();
+  }, []);
 
   const finishBacklog = async (backlog: UserStory) => {
     if (!sprint?.id) return;
@@ -140,42 +179,62 @@ export default function Task() {
     <div className="flex flex-col min-h-screen ">
       <div className="flex-grow flex flex-col py-4 bg-white">
         <header className="bg-white shadow-sm">
-          <div className="max-w-7xl py-4 px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0 lg:space-x-4">
-              <h1 className="text-lg sm:text-xl font-semibold text-gray-900 flex flex-wrap items-center">
-                {/* <CheckSquare className="mr-2 h-5 w-5 text-gray-500" /> */}
-                <span className="text-blue-600 font-semibold break-all">{product?.name || '未命名产品'}</span>
-                <span className="mx-2 text-gray-400 hidden sm:inline">·</span>
-                <span className="text-gray-800 break-all font-bold text-2xl">{sprint?.name || '未选择Sprint'}</span>
-                <span className="ml-2 text-gray-600">任务看板</span>
-              </h1>
-              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full lg:w-auto">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="bg-blue-500 text-white hover:bg-blue-600 transition-colors duration-200 w-full sm:w-auto"
-                    >
-                      切换 Sprint 任务看板
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-full sm:w-auto">
-                    {sprintList.map((sprintItem: Sprint) => (
-                      <DropdownMenuItem
-                        key={sprintItem.id}
-                        onClick={() => handleSprintChange(sprintItem)}
-                      >
-                        {sprintItem.name}
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-                <div className="text-sm text-gray-600 flex flex-col sm:flex-row sm:items-center sm:space-x-4">
-                  <div className="break-words ">目标： <span className="font-bold text-2xl">{sprint?.goal || '未设置目标'}</span></div>
-                  <div>截止日期：<span className="font-bold text-2xl">{sprint?.end_date ? new Date(sprint.end_date).toLocaleDateString() : '未设置'}</span></div>
+          <div className="w-full py-4 px-4 sm:px-6 xl:px-8">
+            <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between space-y-6 xl:space-y-0 xl:space-x-8 p-4 bg-gradient-to-r from-blue-50 to-white rounded-lg shadow-sm">
+              <div className="flex-1 flex-col space-y-4 lg:items-end">
+                  <h1 className="text-blue-600 font-semibold text-xl  truncate max-w-xs">
+                    {product?.name || '未命名产品'}
+                    <span className="font-bold text-gray-900 ">  {sprint?.name || '未设置'}  </span>
+                    <span className=" font-medium text-gray-900 hidden sm:inline"> 任务看板 </span> 
+                  </h1>
+                  {/* <div className="flex flex-col space-y-4 lg:items-end ">
+                  <div> */}
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="outline"
+                          size="lg"
+                          className="bg-blue-500 text-white hover:bg-blue-600 transition-all duration-200 w-56 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                        >
+                          切换 Sprint 任务看板
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-56">
+                        {sprintList.map((sprintItem: Sprint) => (
+                          <DropdownMenuItem
+                            key={sprintItem.id}
+                            onClick={() => handleSprintChange(sprintItem)}
+                            className="py-2 px-4 hover:bg-blue-50 cursor-pointer"
+                          >
+                            {sprintItem.name}
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  {/* </div>
+              </div> */}
+              </div>
+              
+              
+              <div className="flex flex-col space-y-4 lg:items-end ">
+                <div className="bg-white px-4 py-3 rounded-lg shadow-sm border border-gray-100 w-full">
+                  <div className="text-sm text-gray-500 mb-1">目标</div>
+                  <div className="font-bold text-xl text-gray-800">
+                    {sprint?.goal || '未设置'}
+                  </div>
                 </div>
               </div>
+
+              <div className="flex flex-col space-y-4 lg:items-end ">
+                <div className="bg-white px-4 py-3 rounded-lg shadow-sm border border-gray-100 w-full">
+                  <div className="text-sm text-gray-500 mb-1">评审会议</div>
+                  <div className="font-bold text-xl text-gray-800">
+                    {sprint?.sprint_review || '未设置'}
+                  </div>
+                </div>
+              </div>
+              
+              
             </div>
           </div>
         </header>

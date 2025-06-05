@@ -126,36 +126,36 @@ export default function ScrumTeamManagement() {
 
   return (
     <div className="container mx-auto py-10">
-      <h1 className="text-3xl font-bold mb-8">Scrum Team Management</h1>
+      <h1 className="text-3xl font-bold mb-8">团队管理</h1>
       <Card>
         <CardHeader>
-          <CardTitle>Team Members</CardTitle>
+          <CardTitle>团队成员</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
           <div className="flex space-x-4">
-      <Input
-        placeholder="Search"
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        className="mb-4"
-      />
-      <Select
-        value={selectedRole}
-        onValueChange={(value) => setSelectedRole(value)}
-      >
-        <SelectTrigger className="w-[180px]">
-          <SelectValue placeholder="Select role" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="all">All</SelectItem>
-          <SelectItem value="Scrum Master">Scrum Master</SelectItem>
-          <SelectItem value="Product Owner">Product Owner</SelectItem>
-          <SelectItem value="Developer">Developer</SelectItem>
-        </SelectContent>
-      </Select>
-      <Button onClick={InviteMember}>Invite Member</Button>
-    </div>
+            <Input
+              placeholder="Search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="mb-4"
+            />
+            <Select
+              value={selectedRole}
+              onValueChange={(value) => setSelectedRole(value)}
+            >
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Select role" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All</SelectItem>
+                <SelectItem value="Scrum Master">Scrum Master</SelectItem>
+                <SelectItem value="Product Owner">Product Owner</SelectItem>
+                <SelectItem value="Developer">Developer</SelectItem>
+              </SelectContent>
+            </Select>
+            <Button onClick={InviteMember}>Invite Member</Button>
+          </div>
           
             <Table>
               <TableHeader>

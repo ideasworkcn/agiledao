@@ -11,18 +11,30 @@ import { Toaster } from "@/components/ui/toaster";
 import { Button } from "@/components/ui/button";
 import { Product } from '@/types/Model';
 import Board from "@/components/userstory/Board";
-
+import { useSearchParams } from "next/navigation";
 
 const StoryBoard = () => {
   const [product, setProduct] = useState<Product>();
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
-
+  const searchParams = useSearchParams();
+  
   useEffect(() => {
-    const storedProduct = localStorage.getItem('currentProduct');
-    if (storedProduct) {
-      const product = JSON.parse(storedProduct);
-      setProduct(product);
-      console.log(product)
+    const productId =searchParams.get('product_id');
+    if (productId) {
+      fetch(`/api/product/${productId}`)
+       .then(response => response.json())
+       .then(data => {
+            console.log(data);
+            setProduct(data);
+        })
+       .catch(error => {
+          console.error('Error fetching product:', error);
+        });
+    }else{
+      const currentProduct = localStorage.getItem("currentProduct");
+      if (currentProduct) {
+        setProduct(JSON.parse(currentProduct));
+      }
     }
   }, []);
   
