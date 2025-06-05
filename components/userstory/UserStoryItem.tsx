@@ -53,13 +53,13 @@ export default function UserStoryItem({
                 <DropdownMenuItem>
                   <button 
                     onClick={() => {
-                      if (window.confirm('Are you sure you want to delete this story?')) {
+                      if (window.confirm('确认删除需求?')) {
                         storyDelete(userstory.id);
                       }
                     }}
                     className="w-full text-left text-sm text-red-600"
                   >
-                    Delete Story
+                    - 删除需求
                   </button>
                 </DropdownMenuItem>
               </DropdownMenuContent>

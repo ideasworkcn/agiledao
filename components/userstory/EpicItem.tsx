@@ -62,7 +62,7 @@ export default function EpicItem({
                     onClick={() => epicAdd(epic.id)} 
                     className="w-full text-left text-sm text-blue-600 hover:text-blue-700"
                   >
-                    + EPIC
+                    + 新增板块
                   </button>
                 </DropdownMenuItem>
                 <DropdownMenuItem className="px-3 py-2">
@@ -70,19 +70,19 @@ export default function EpicItem({
                     onClick={() => featureAdd(epic.id)} 
                     className="w-full text-left text-sm text-blue-600 hover:text-blue-700"
                   >
-                    + FEATURE
+                    + 新增模块
                   </button>
                 </DropdownMenuItem>
                 <DropdownMenuItem className="px-3 py-2">
                   <button 
                     onClick={() => {
-                      if (window.confirm('Are you sure you want to delete this epic and all its features and user stories?')) {
+                      if (window.confirm('确认删除板块和其下的所有模块和需求?')) {
                         epicDelete(epic.id);
                       }
                     }} 
                     className="w-full text-left text-sm text-red-600 hover:text-red-700"
                   >
-                    - DELETE EPIC
+                    - 删除板块
                   </button>
                 </DropdownMenuItem>
               </DropdownMenuContent>

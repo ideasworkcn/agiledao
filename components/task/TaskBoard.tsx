@@ -408,9 +408,9 @@ export default function TaskBoard({
   //   setShowModal(true);
   //   setSelectedTask(task);
   // };
-
+  
   const handleDeleteTask = (task: Task) => {
-    if (window.confirm("Are you sure you want to delete this task?")) {
+    if (window.confirm("确认删除任务?")) {
       fetch(`/api/task/${task.id}`, {
         method: 'DELETE',
       })

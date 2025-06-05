@@ -49,7 +49,7 @@ export default function Board({ product }: { product: Product }) {
         const epic: Epic = {
           id: "",
           product_id: product.id,
-          name: `New Epic ${(epics?.length || 0) + 1}`,
+          name: `新板块 ${(epics?.length || 0) + 1}`,
           features: [],
           px: newPx
         };
@@ -92,7 +92,7 @@ export default function Board({ product }: { product: Product }) {
     const epic: Epic = {
       id: "",
       product_id: product.id,
-      name: `New Epic ${(epics?.length || 0) + 1}`,
+      name: `新板块 ${(epics?.length || 0) + 1}`,
       features: [],
       px: newPx
     };
@@ -168,7 +168,7 @@ export default function Board({ product }: { product: Product }) {
     }
 
     const newFeature = {
-      name: 'New Feature',
+      name: '新模块',
       px: newPx,
       epic_id: epicId,
     };
@@ -254,7 +254,7 @@ export default function Board({ product }: { product: Product }) {
       const story: UserStory = {
         id: "",
         feature_id: featureId,
-        name: "New Story",
+        name: "新需求",
         status: "To Do",
         px: (epics?.flatMap(epic => epic.features || [])?.filter(feature => feature.id === featureId)?.length || 0) + 1,
         number: 0,
@@ -641,7 +641,7 @@ export default function Board({ product }: { product: Product }) {
                 className="h-40 w-60 bg-white hover:bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center space-y-2 transition-colors duration-200"
               >
                 <Plus className="w-8 h-8 text-gray-400" />
-                <span className="text-gray-600 font-medium">ADD EPIC</span>
+                <span className="text-gray-600 font-medium">新增板块</span>
               </button>
             </div>
           </div>

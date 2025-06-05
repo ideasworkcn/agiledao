@@ -60,19 +60,19 @@ export default function FeatureItem({
                     onClick={() => featureAdd(epicId,feature.id)} 
                     className="w-full text-left text-sm text-blue-600"
                   >
-                    Add Feature
+                    + 新增模块
                   </button>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <button 
                     onClick={() => {
-                      if (window.confirm('Are you sure you want to delete this feature and all its user stories?')) {
+                      if (window.confirm('确认删除模块和其下的所有需求?')) {
                         featureDelete(feature.id);
                       }
                     }} 
                     className="w-full text-left text-sm text-red-600"
                   >
-                    Delete Feature
+                    - 删除模块
                   </button>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -108,7 +108,7 @@ export default function FeatureItem({
               onClick={() => storyAdd(feature.id)}
             >
               <Plus className="w-4 h-4 mr-2" />
-              <span>Add Story</span>
+              <span>需求事项</span>
             </button>
           </div>
         </div>
