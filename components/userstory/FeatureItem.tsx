@@ -104,11 +104,11 @@ export default function FeatureItem({
           </Droppable>
           <div className="mt-3 px-2">
             <button
-              className="w-full py-2 px-4 bg-yellow-300 text-gray-900 text-sm font-medium rounded-md hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-colors duration-150 ease-in-out flex items-center justify-center"
+              className="w-full py-1.5 px-3 bg-blue-50 text-blue-600 text-sm font-medium rounded hover:bg-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-200 ease-in-out flex items-center justify-center border border-blue-200"
               onClick={() => storyAdd(feature.id)}
             >
-              <Plus className="w-4 h-4 mr-2" />
-              <span>需求事项</span>
+              <Plus className="w-4 h-4 mr-2 text-blue-500" />
+              <span>新增需求事项</span>
             </button>
           </div>
         </div>

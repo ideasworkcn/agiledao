@@ -139,7 +139,7 @@ export default function ProductPage() {
     .then(() => {
       setProjects(projects.filter(project => project.id !== projectId));
       toast({
-        title: "产品删除成功",
+        title: "产品项目删除成功",
         description: `产品 "${projectToDelete.name}" 已成功删除`,
       })
     })

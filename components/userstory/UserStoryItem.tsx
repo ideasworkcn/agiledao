@@ -36,20 +36,28 @@ export default function UserStoryItem({
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
-          className={`p-3 bg-yellow-300 rounded  shadow-sm  transition-transform  duration-200 ${
-            snapshot.isDragging  ? 'bg-yellow-200 scale-105'  : 'bg-white '
-          }`}
+          className={`
+            p-2 text-sm rounded-lg border border-gray-200
+            ${snapshot.isDragging 
+              ? 'bg-yellow-50 shadow-lg scale-102 rotate-1' 
+              : 'bg-white hover:bg-gray-50'
+            }
+            transition-all duration-200 ease-in-out
+            cursor-grab active:cursor-grabbing
+          `}
         >
-          <div className="flex justify-between items-center">
-            <EditableText 
-              text={userstory.name} 
-              onTextChange={(newText: string) => handleNameChange(userstory.id, newText)} 
-            />
+          <div className="flex justify-between items-center gap-2">
+            <div className="flex-1 min-w-0">
+              <EditableText 
+                text={userstory.name} 
+                onTextChange={(newText: string) => handleNameChange(userstory.id, newText)} 
+              />
+            </div>
             <DropdownMenu>
-              <DropdownMenuTrigger>
-                <EllipsisVertical className="h-5 w-5 text-gray-500" />
+              <DropdownMenuTrigger className="flex items-center justify-center h-8 w-8 rounded-full hover:bg-gray-100">
+                <EllipsisVertical className="h-4 w-4 text-gray-500" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent>
+              <DropdownMenuContent align="end">
                 <DropdownMenuItem>
                   <button 
                     onClick={() => {
@@ -57,9 +65,9 @@ export default function UserStoryItem({
                         storyDelete(userstory.id);
                       }
                     }}
-                    className="w-full text-left text-sm text-red-600"
+                    className="w-full text-left text-sm text-red-600 hover:text-red-700"
                   >
-                    - 删除需求
+                    删除需求
                   </button>
                 </DropdownMenuItem>
               </DropdownMenuContent>

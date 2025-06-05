@@ -121,10 +121,10 @@ export default function Board({ product }: { product: Product }) {
         method: 'DELETE',
       });
       setEpics(epics?.filter((epic) => epic.id !== epicId) || []);
-      toast({ title: "Epic 删除成功", variant: "default" });
+      toast({ title: "板块删除成功", variant: "default" });
     } catch (error) {
       console.error("Error deleting epic:", error);
-      toast({ title: "删除失败", variant: "destructive" });
+      toast({ title: "板块删除失败", variant: "destructive" });
     }
   };
   const updateEpic = async (epic: Epic) => {
@@ -242,10 +242,10 @@ export default function Board({ product }: { product: Product }) {
         ...epic,
         features: epic.features?.filter(feature => feature.id !== featureId) || []
       })) || []);
-      toast({ title: "Feature 删除成功", variant: "default" });
+      toast({ title: "模块删除成功", variant: "default" });
     } catch (error) {
       console.error("Error deleting feature:", error);
-      toast({ title: "删除失败", variant: "destructive" });
+      toast({ title: "模块删除失败", variant: "destructive" });
     }
   };
 
@@ -336,13 +336,13 @@ export default function Board({ product }: { product: Product }) {
             userstories: feature.userstories?.filter(story => story.id !== storyId) || []
           })) || []
         })) || []);
-        toast({ title: "Story 删除成功", variant: "default" });
+        toast({ title: "需求删除成功", variant: "default" });
       } else {
         throw new Error('Failed to delete story');
       }
     } catch (error) {
       console.error("Error deleting story:", error);
-      toast({ title: "删除失败", variant: "destructive" });
+      toast({ title: "需求删除失败", variant: "destructive" });
     }
   };
 

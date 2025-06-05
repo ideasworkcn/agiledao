@@ -38,12 +38,12 @@ export async function DELETE(
 
 
     return new Response(
-      JSON.stringify({ message: '话题删除成功' }),
+      JSON.stringify({ message: '分类删除成功' }),
       { status: 200 }
     )
   } catch (error: any) {
     return new Response(
-      JSON.stringify({ error: error.message || '删除话题失败' }),
+      JSON.stringify({ error: error.message || '删除分类失败' }),
       { status: 500 }
     )
   }

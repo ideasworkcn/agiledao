@@ -179,7 +179,7 @@ export default function SprintManagement() {
         throw new Error('Failed to delete sprint');
       }
 
-      toast({ title: "删除成功" });
+      toast({ title: "阶段删除成功" });
       
       // Update sprint list locally instead of fetching from API
       const updatedSprints = sprintList.filter(sprint => sprint.id !== id);

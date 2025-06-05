@@ -319,7 +319,7 @@ export default function Page() {
           setTopics(prev => prev.filter(t => t.id !== topicId));
           toast({
             title: '删除成功',
-            description: '话题已成功删除',
+            description: '分类已成功删除',
           });
         } catch (error) {
           console.error('删除话题失败:', error);
@@ -493,7 +493,7 @@ export default function Page() {
           }
           toast({
             title: '删除成功',
-            description: '文案已成功删除',
+            description: '文档已成功删除',
           })
 
           setTopics(prev => prev.map(topic => ({
