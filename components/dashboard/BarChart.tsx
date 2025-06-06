@@ -2,18 +2,18 @@ import { memo } from 'react';
 import { ResponsiveBar } from '@nivo/bar';
 
 interface BarChartProps {
-  velocityData: Array<{ name: string; count: number }>;
+  velocityData?: Array<{ name: string; count: number }>;
   height?: number;
 }
 
-const BarChart = memo(({ velocityData, height = 300 }: BarChartProps) => {
+const BarChart = memo(({ velocityData }: BarChartProps) => {
   return (
-    <div className={`h-[${height}px] w-full `}>
+    <div className={`w-full `} style={{height: "35vh"}}>
       <ResponsiveBar
         data={velocityData}
         keys={["count"]}
         indexBy="name"
-        margin={{ top: 50, right: 50, bottom: 50, left: 60 }}
+        margin={{ top: 20, right: 50, bottom: 50, left: 60 }}
         padding={velocityData.length < 5 ? 0.6 : 0.3}
         valueScale={{ type: 'linear' }}
         indexScale={{ type: 'band', round: true }}

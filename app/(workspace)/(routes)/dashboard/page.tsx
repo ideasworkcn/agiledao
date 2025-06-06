@@ -319,7 +319,7 @@ function DashboardContent() {
           {/* Right Column */}
           <div className="col-span-1 lg:col-span-4 flex flex-col gap-6 h-full">
             {/* Burndown Chart - Full Width */}
-            <Card className="flex-1">
+            <Card className="">
               <CardHeader>
                 <CardTitle className="">当前阶段燃尽图</CardTitle>
                 <CardDescription className="text-sm md:text-base">
@@ -335,7 +335,7 @@ function DashboardContent() {
             </Card>
 
             {/* Bottom Row - Speed and Workload */}
-              <Card className="flex-1">
+              <Card className="">
                 <CardHeader>
                   <CardTitle className="">里程碑统计</CardTitle>
                   <CardDescription className="text-sm md:text-base">
@@ -353,9 +353,11 @@ function DashboardContent() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <BarChart
-                    velocityData={velocityData}
-                  />
+                  {velocityData && velocityData.length > 0 && (
+                    <BarChart
+                      velocityData={velocityData}
+                    />
+                  )}
                 </CardContent>
               </Card>
 

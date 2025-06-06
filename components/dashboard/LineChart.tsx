@@ -44,7 +44,7 @@ const LineChart = memo<LineChartProps>(({ burndownChartData, idealBurndownData }
     }, [burndownChartData, idealBurndownData, chartData]);
 
     return (
-      <div className="w-full h-48 md:h-64 lg:h-80" style={{ height: "300px" }}>
+      <div className="w-full " style={{ height: "30vh" }}>
         <ResponsiveLine
           data={chartData}
           margin={{ top: 60, right: 40, bottom: 40, left: 40 }}
