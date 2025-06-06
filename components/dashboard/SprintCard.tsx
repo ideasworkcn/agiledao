@@ -116,16 +116,14 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
           </div>
    
           <div className="bg-white dark:bg-gray-700 p-3 rounded-lg shadow-inner">
+            {/* <h3 className="text-base font-semibold text-gray-800 dark:text-gray-200">会议信息</h3> */}
             <div className="flex items-center justify-between mb-2">
-              {/* <h3 className="text-base font-semibold text-gray-800 dark:text-gray-200">会议信息</h3> */}
-              <div className="flex space-x-2">
                 <div className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">
                   每日站会：{sprint.daily_standup}
                 </div>
                 <div className="px-2 py-1 text-xs rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300">
                   评审会议：{sprint.sprint_review}
                 </div>
-              </div>
             </div>
             <div className="relative">
               <div className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 hover:line-clamp-none transition-all duration-200" 
@@ -139,8 +137,8 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
           
           <div className="bg-white dark:bg-gray-700 p-4 rounded-lg shadow-inner">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg sm:text-xl font-bold text-gray-800 dark:text-gray-200">
-                阶段待办事项
+              <h3 className="text-lg font-bold text-gray-800 dark:text-gray-200">
+                阶段待办事项｜Backlog
               </h3>
               <div className="flex items-center gap-4 text-sm">
                 <div className="flex items-center gap-1">
@@ -183,7 +181,7 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
                       <span className="font-medium text-gray-800 dark:text-gray-200">{backlog.estimate || 0}</span>
                       <span className="text-gray-600 dark:text-gray-300"> 天</span>
                     </div>
-                    <div className={`w-20 text-sm font-medium ${
+                    {/* <div className={`w-20 text-sm font-medium ${
                       backlog.status === 'Done'
                         ? 'text-green-600 dark:text-green-400'
                         : backlog.status === 'In Progress'
@@ -191,7 +189,7 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
                         : 'text-gray-600 dark:text-gray-400'
                     }`}>
                       {backlog.status}
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               ))}

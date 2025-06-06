@@ -132,7 +132,7 @@ export default function Task() {
   const finishBacklog = async (backlog: UserStory) => {
     if (!sprint?.id) return;
     
-    if (window.confirm("确定完成 Backlog 吗？")) {
+    if (window.confirm("确定完成待办 Backlog 吗？")) {
       try {
         await fetch(`/api/userstory`, {
           method: 'PUT',
@@ -196,7 +196,7 @@ export default function Task() {
                           size="lg"
                           className="bg-blue-500 text-white hover:bg-blue-600 transition-all duration-200 w-56 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                         >
-                          切换 Sprint 任务看板
+                          切换项目阶段｜Sprint
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-56">
@@ -218,7 +218,7 @@ export default function Task() {
               
               <div className="flex flex-col space-y-4 lg:items-end ">
                 <div className="bg-white px-4 py-3 rounded-lg shadow-sm border border-gray-100 w-full">
-                  <div className="text-sm text-gray-500 mb-1">目标</div>
+                  <div className="text-sm text-gray-500 mb-1">阶段目标</div>
                   <div className="font-bold text-xl text-gray-800">
                     {sprint?.goal || '未设置'}
                   </div>
@@ -284,7 +284,7 @@ export default function Task() {
                           }}
                           className="bg-blue-500 text-white hover:bg-blue-600 transition-colors duration-200 text-xs w-full sm:w-auto inline-block text-center py-2 px-4 rounded mx-4"
                         >
-                          完成 Backlog
+                          完成待办｜Backlog
                         </a>
                       </div>
                     </div>

@@ -273,8 +273,8 @@ function DashboardContent() {
           <div className="col-span-1 lg:col-span-2">
             <div className="flex flex-col">
              <ProductCard product={product} />
-             <div>123</div>
-             <div>123</div>
+             <div>客户信息</div>
+             <div>验收信息</div>
             </div>
             
           </div>

@@ -108,7 +108,7 @@ export default function Workspace() {
       {
         href: "/notion",
         title: "文档管理",
-        content: "项目管理相关文档",
+        content: "管理项目产品文档",
         icon: FileBox,
         color: "text-orange-500",
         roles: ['Product Owner', 'Scrum Master']
@@ -116,7 +116,7 @@ export default function Workspace() {
       {
         href: "/userstory",
         title: "用户需求",
-        content: "收集用户需求和拆分产品待办事项",
+        content: "根据用户故事收集需求",
         icon: Map,
         color: "text-blue-500",
         roles: ['Product Owner', 'Scrum Master']
@@ -131,7 +131,7 @@ export default function Workspace() {
       },
       { 
         href: "/sprint", 
-        title: "项目阶段", 
+        title: "里程碑", 
         content: "创建和管理项目阶段冲刺",
         icon: TrendingUpIcon,
         color: "text-yellow-500",
@@ -170,14 +170,14 @@ export default function Workspace() {
         color: "text-orange-500",
         roles: ['Team Member', 'Scrum Master', 'Product Owner']
       },
-      // {
-      //   href: "/mediaLibrary",
-      //   title: "媒体库",
-      //   content: "媒体库",
-      //   icon: FolderArchive,
-      //   color: "text-blue-500",
-      //   roles: ['Scrum Master']
-      // },
+      {
+        href: "/mediaLibrary",
+        title: "项目附件",
+        content: "项目附件管理",
+        icon: FolderArchive,
+        color: "text-blue-500",
+        roles: ['Scrum Master']
+      },
       // {
       //   href: "/system",
       //   title: "系统设置",
@@ -265,7 +265,7 @@ export default function Workspace() {
     </div>
 
     {/* Menu Grid with Larger Text Cards */}
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
       {loading ? (
         Array.from({ length: 9 }).map((_, index) => (
           <Card key={index} className="rounded-xl border-0 shadow-md overflow-hidden ">

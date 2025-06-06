@@ -18,7 +18,7 @@ import { useState, useEffect } from "react";
 import { MediaFile, Product } from "@/types/Model";
 import { FileText, Image, File, FileVideo, FileAudio, FileArchive } from 'lucide-react';
 import { Search } from 'lucide-react';
-
+import { useSearchParams } from "next/navigation";
 export default function MediaLibraryPage() {
   const { toast } = useToast();
   const [files, setFiles] = useState<MediaFile[]>([]);
@@ -32,18 +32,37 @@ export default function MediaLibraryPage() {
     file.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+    
+  const searchParams = useSearchParams();
   useEffect(() => {
-    const storedProduct = JSON.parse(localStorage.getItem('currentProduct') || '{}');
-    setCurrentProduct(storedProduct);
-  }, []);
-
-  useEffect(() => {
-    const storedProduct = JSON.parse(localStorage.getItem('currentProduct') || '{}');
-    if (storedProduct?.id) {
-      setCurrentProduct(storedProduct);
-      fetchFiles(storedProduct.id);
+    // 从URL中获取product_id参数
+    const productId = searchParams.get('product_id');
+    if (productId) {
+      // 如果URL中有product_id，获取产品详情并更新状态
+      fetch(`/api/product/${productId}`)
+        .then(response => response.json())
+        .then(data => {
+          setCurrentProduct(data);
+          fetchFiles(productId);
+        })
+        .catch(error => {
+          console.error('Error fetching product:', error);
+          // 获取失败时回退到localStorage
+          const storedProduct = JSON.parse(localStorage.getItem('currentProduct') || '{}');
+          if (storedProduct?.id) {
+            setCurrentProduct(storedProduct);
+            fetchFiles(storedProduct.id);
+          }
+        });
+    } else {
+      // 如果URL中没有product_id，则回退到使用localStorage中的数据
+      const storedProduct = JSON.parse(localStorage.getItem('currentProduct') || '{}');
+      if (storedProduct?.id) {
+        setCurrentProduct(storedProduct);
+        fetchFiles(storedProduct.id);
+      }
     }
-  }, [])
+  }, []);
 
   const fetchFiles = async (product_id: string) => {
     if (!product_id) return;
@@ -141,7 +160,7 @@ export default function MediaLibraryPage() {
         <div className="px-8 py-8 flex-grow flex flex-col items-center overflow-auto">
           <div className="w-full max-w-6xl">
             <div className="flex flex-col md:flex-row justify-between items-center mb-6">
-              <h1 className="text-3xl font-bold text-gray-800 mb-4 md:mb-0">媒体库管理</h1>
+              <h1 className="text-3xl font-bold text-gray-800 mb-4 md:mb-0"><span className="text-blue-600">{currentProduct?.name} </span>附件管理</h1>
               <div className="flex items-center space-x-4">
                 <Button 
                   onClick={() => setShowUploadModal(true)}

@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import AuthGuard from '@/components/AuthGuard';
-import { Calendar, Tag, User,FileText,ListChecks,ClipboardList,BarChart2,Clock } from "lucide-react";
+import { Calendar, Tag, User,FileText,ListChecks,ClipboardList,BarChart2,Clock, FileArchiveIcon } from "lucide-react";
 
 import { useState, useEffect } from "react";
 import { Product } from "@/types/Model";
@@ -172,7 +172,7 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
   <div className="w-full max-w-6xl">
     <div className="flex flex-col md:flex-row justify-between items-start gap-6 mb-8">
       <div className="w-full md:w-auto">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">产品&项目管理</h1>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">项目管理</h1>
         <p className="text-gray-600 text-sm">管理您的所有产品和项目</p>
       </div>
       
@@ -286,7 +286,8 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
               { icon: Calendar, label: '阶段', path: 'sprint', color: 'text-orange-500' },
               { icon: FaTasks, label: '任务', path: 'task', color: 'text-red-500' },
               { icon: BarChart2, label: '报表', path: 'dashboard', color: 'text-indigo-500' },
-              { icon: Clock, label: '工时', path: 'worklog/user', color: 'text-teal-500' }
+              { icon: Clock, label: '工时', path: 'worklog/user', color: 'text-teal-500' },
+              { icon: FileArchiveIcon, label: '附件', path: 'mediaLibrary', color: 'text-pink-500' },
             ].map(({ icon: Icon, label, path, color }) => (
               <Button
                 key={path}
