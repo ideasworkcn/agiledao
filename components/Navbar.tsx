@@ -18,12 +18,12 @@ import { Button } from "@/components/ui/button";
 
 const navMenu = [
     { href: "/", labelKey: "主页" },
-    { href: "/workspace", labelKey: "项目空间" },
-    { href: "/opportunity", labelKey: "商机空间" },
+    { href: "/workspace", labelKey: "工作空间" },
+    // { href: "/opportunity", labelKey: "商机空间" },
     { href: "/product", labelKey: "项目管理" },
     // { href: "/orders", labelKey: "订单管理" },
     { href: "/team", labelKey: "团队管理" },
-    { href: "/usercenter", labelKey: "个人中心" },
+    // { href: "/usercenter", labelKey: "个人中心" },
     { href: "/system", labelKey: "系统设置" },
     // { href: "/mediaLibrary", labelKey: "MediaLibrary" },
     // { href: "/dashboard", labelKey: "Dashboard" },

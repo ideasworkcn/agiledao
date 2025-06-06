@@ -272,18 +272,43 @@ function DashboardContent() {
         <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 w-full py-4 h-full">
           {/* Left Column */}
           {/* product card */}
-          <div className="col-span-1 lg:col-span-2">
-            <div className="flex flex-col">
-             <ProductCard product={product} />
-             <TeamCard product={product} />
-             <div>客户信息</div>
-             <div>验收信息</div>
-            </div>
-            
-          </div>
+          <div className="col-span-1 lg:col-span-3 h-full flex flex-col space-y-4">
+              <div className="flex-3">
+                <ProductCard product={product} />
+              </div>
+              <div className="flex-2">
+                <Card>
+                    <CardHeader>
+                      <CardTitle className="">当前阶段工作负载情况</CardTitle>
+                      <CardDescription className="text-sm md:text-base">
+                        <div className="text-sm md:text-base text-gray-500 dark:text-gray-400">
+                          <ActivityIcon className="w-4 h-4 md:w-5 md:h-5 inline-block mr-1" />
+                          平均每人
+                          {Math.round(
+                            workloadData
+                              .map((item) => item.value)
+                              .filter((item) => item !== 0)
+                              .reduce((a, b) => a + b, 0) /
+                              workloadData.filter((item) => item.value !== 0).length
+                          )} h
+                        </div>
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="">
+                      <PieChart
+                        workloadData={workloadData}
+                      />
+                    </CardContent>
+                  </Card>
+              </div>
+
+              <div className="flex-1">
+                <TeamCard product={product} />
+              </div>
+        </div>
           
           {/* Sprint Card - Left Column */}
-          <div className="col-span-1 lg:col-span-4">
+          <div className="col-span-1 lg:col-span-5 h-full">
             <SprintCard
               sprint={sprint}
               backlogList={backlogList}
@@ -292,11 +317,11 @@ function DashboardContent() {
           </div>
 
           {/* Right Column */}
-          <div className="col-span-1 lg:col-span-6 flex flex-col gap-6">
+          <div className="col-span-1 lg:col-span-4 flex flex-col gap-6 h-full">
             {/* Burndown Chart - Full Width */}
-            <Card className="w-full">
+            <Card className="flex-1">
               <CardHeader>
-                <CardTitle className="text-xl md:text-2xl">BurndownChart</CardTitle>
+                <CardTitle className="">当前阶段燃尽图</CardTitle>
                 <CardDescription className="text-sm md:text-base">
                   {/* 查看 Sprint 和产品燃尽图 */}
                 </CardDescription>
@@ -310,13 +335,13 @@ function DashboardContent() {
             </Card>
 
             {/* Bottom Row - Speed and Workload */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card>
+              <Card className="flex-1">
                 <CardHeader>
-                  <CardTitle className="text-xl md:text-2xl">Speed</CardTitle>
+                  <CardTitle className="">里程碑统计</CardTitle>
                   <CardDescription className="text-sm md:text-base">
                     <div className="text-sm md:text-base text-gray-500 dark:text-gray-400">
                       <GaugeIcon className="w-4 h-4 md:w-5 md:h-5 inline-block mr-1" />
+                      平均完成速度
                       {Math.round(
                         velocityData
                           .map((item) => item.count)
@@ -334,29 +359,6 @@ function DashboardContent() {
                 </CardContent>
               </Card>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-xl md:text-2xl">Work Load</CardTitle>
-                  <CardDescription className="text-sm md:text-base">
-                    <div className="text-sm md:text-base text-gray-500 dark:text-gray-400">
-                      <ActivityIcon className="w-4 h-4 md:w-5 md:h-5 inline-block mr-1" />
-                      {Math.round(
-                        workloadData
-                          .map((item) => item.value)
-                          .filter((item) => item !== 0)
-                          .reduce((a, b) => a + b, 0) /
-                          workloadData.filter((item) => item.value !== 0).length
-                      )} h
-                    </div>
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <PieChart
-                    workloadData={workloadData}
-                  />
-                </CardContent>
-              </Card>
-            </div>
           </div>
         </main>
 

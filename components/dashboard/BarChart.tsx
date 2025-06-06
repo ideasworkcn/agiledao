@@ -13,8 +13,8 @@ const BarChart = memo(({ velocityData, height = 300 }: BarChartProps) => {
         data={velocityData}
         keys={["count"]}
         indexBy="name"
-        margin={{ top: 50, right: 50, bottom: 70, left: 60 }}
-        padding={0.3}
+        margin={{ top: 50, right: 50, bottom: 50, left: 60 }}
+        padding={velocityData.length < 5 ? 0.6 : 0.3}
         valueScale={{ type: 'linear' }}
         indexScale={{ type: 'band', round: true }}
         colors={{ scheme: 'nivo' }}
@@ -28,9 +28,9 @@ const BarChart = memo(({ velocityData, height = 300 }: BarChartProps) => {
           tickSize: 5,
           tickPadding: 5,
           tickRotation: -45,
-          legend: 'Sprint',
+          legend: '里程阶段',
           legendPosition: 'middle',
-          legendOffset: 60
+          legendOffset: 10
         }}
         axisLeft={{
           tickSize: 5,

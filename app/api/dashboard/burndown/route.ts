@@ -68,7 +68,7 @@ export async function GET(request: Request) {
 
   // 初始化日期范围
   let currentDate = moment(start_date).subtract(1, 'day');
-  const endDate = moment(end_date);
+  const endDate = moment(end_date).add(1, 'day');
 
 
   

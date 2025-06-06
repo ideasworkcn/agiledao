@@ -1,5 +1,6 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import moment from "moment";
+import { CalendarDays } from "lucide-react";
 
 
 import { Sprint, UserStory as Backlog, Task } from "@/types/Model";
@@ -31,14 +32,11 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
       : 0;
     return (
       <Card className="col-span-full lg:col-span-4 bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300 h-full">
-        <CardHeader className="border-b border-gray-200 dark:border-gray-700 bg-white gdark:bg-gray-700">
-          <div className="flex flex-col  items-start  justify-between space-y-2 sm:space-y-0">
-            <CardTitle className="text-xl font-bold  text-gray-800 dark:text-gray-100">{sprint.name}：{sprint.goal}</CardTitle>
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center w-full gap-2 sm:gap-4 mt-2">
+        <CardHeader className="pb-0  bg-white ">
+            <CardTitle className="">当前阶段：{sprint.name}-{sprint.goal}</CardTitle>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between  w-full">
                 <div className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
+                    <CalendarDays className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                     <div className="text-sm sm:text-base font-medium text-gray-700 dark:text-gray-300">
                         <time dateTime={sprint.start_date} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                             {moment(sprint.start_date).format('YYYY-MM-DD')}
@@ -49,16 +47,17 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
                         </time>
                     </div>
                 </div>
-                <div className={`inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full text-sm font-semibold transition-colors ${
+
+                <div className={`inline-flex items-center gap-2 py-1 px-4 rounded-full text-sm font-medium transition-colors ${
                     sprint.status === '规划中'
-                        ? 'text-yellow-700 bg-yellow-100 dark:text-yellow-300 dark:bg-yellow-900/50'
+                        ? 'text-yellow-700 bg-yellow-50 dark:text-yellow-300 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-800'
                         : sprint.status === '进行中'
-                        ? 'text-blue-700 bg-blue-100 dark:text-blue-300 dark:bg-blue-900/50'
+                        ? 'text-blue-700 bg-blue-50 dark:text-blue-300 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800'
                         : sprint.status === '已结束'
-                        ? 'text-green-700 bg-green-100 dark:text-green-300 dark:bg-green-900/50'
-                        : 'text-gray-700 bg-gray-100 dark:text-gray-300 dark:bg-gray-900/50'
+                        ? 'text-green-700 bg-green-50 dark:text-green-300 dark:bg-green-900/30 border border-green-200 dark:border-green-800'
+                        : 'text-gray-700 bg-gray-50 dark:text-gray-300 dark:bg-gray-900/30 border border-gray-200 dark:border-gray-800'
                 }`}>
-                    <span className={`w-2 h-2 rounded-full ${
+                    <span className={`w-2.5 h-2.5 rounded-full ${
                         sprint.status === '规划中'
                             ? 'bg-yellow-500'
                             : sprint.status === '进行中'
@@ -70,7 +69,6 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
                     {sprint.status}
                 </div>
             </div>
-          </div>
         </CardHeader>
         <CardContent className="grid gap-4 sm:gap-4 p-4 sm:p-6">
           <div className="flex flex-wrap gap-2">
@@ -137,8 +135,8 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
           
           <div className="bg-white dark:bg-gray-700 p-4 rounded-lg shadow-inner">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-gray-800 dark:text-gray-200">
-                阶段待办事项｜Backlog
+              <h3 className=" font-bold text-gray-800 dark:text-gray-200">
+                当前阶段待办列表｜Backlog
               </h3>
               <div className="flex items-center gap-4 text-sm">
                 <div className="flex items-center gap-1">

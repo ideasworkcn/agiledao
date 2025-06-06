@@ -108,7 +108,7 @@ export default function FeatureItem({
               onClick={() => storyAdd(feature.id)}
             >
               <Plus className="w-4 h-4 mr-2 text-blue-500" />
-              <span>新增需求事项</span>
+              <span>新增需求｜userstory</span>
             </button>
           </div>
         </div>

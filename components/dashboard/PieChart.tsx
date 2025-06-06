@@ -12,16 +12,16 @@ interface PieChartProps {
 const PieChart = memo<PieChartProps>(({ workloadData }) => {
     console.log(workloadData);
     return (
-      <div className="w-full h-[300px]  h-48 ">
+      <div className="h-[180px]">
         {workloadData.length === 0 ? (
           <div className="flex items-center justify-center h-full">
             <p className="text-gray-500">暂无数据</p>
           </div>
         ) : (
           <ResponsivePie
+            margin={{ top: 40, right: 40, bottom: 40, left: 40 }}
             data={workloadData}
             sortByValue
-            margin={{ top: 10, right: 10, bottom: 10, left: 10 }}
             innerRadius={0.5} 
             cornerRadius={0.5}
             activeOuterRadiusOffset={8} // 鼠标悬停时扇形外扩大小
@@ -40,7 +40,7 @@ const PieChart = memo<PieChartProps>(({ workloadData }) => {
             theme={{
               labels: {
                 text: {
-                  fontSize: "18px",
+                  fontSize: "12px",
                 },
               },
               tooltip: {
@@ -48,14 +48,14 @@ const PieChart = memo<PieChartProps>(({ workloadData }) => {
                   borderRadius: "9999px",
                 },
                 container: {
+                  padding: "20px",
                   fontSize: "12px",
-                  textTransform: "capitalize",
+                  // textTransform: "capitalize",
                   borderRadius: "6px",
                 },
               },
 
             }}
-
             
             role="application"
           />

@@ -118,8 +118,8 @@ export default function ProductPage() {
       setProjects(projects.map(project => project.id === data.id ? data : project));
       setShowModal(false);
       toast({
-        title: "产品更新成功",
-        description: "产品已成功更新",
+        title: "产品｜项目更新成功",
+        description: "产品｜项目已成功更新",
       })
     })
     .catch(error => console.error("Error editing project:", error));
@@ -129,7 +129,7 @@ export default function ProductPage() {
     const projectToDelete = projects.find(project => project.id === projectId);
     if (!projectToDelete) return;
 
-    const confirmDelete = window.confirm(`确定要删除产品 "${projectToDelete.name}" 吗？此操作不可撤销。`);
+    const confirmDelete = window.confirm(`确定要删除产品｜项目 "${projectToDelete.name}" 吗？此操作不可撤销。`);
     if (!confirmDelete) return;
 
     fetch(`/api/product/${projectId}`, {
@@ -139,7 +139,7 @@ export default function ProductPage() {
     .then(() => {
       setProjects(projects.filter(project => project.id !== projectId));
       toast({
-        title: "产品项目删除成功",
+        title: "产品｜项目删除成功",
         description: `产品 "${projectToDelete.name}" 已成功删除`,
       })
     })
@@ -147,7 +147,7 @@ export default function ProductPage() {
       console.error("Error deleting project:", error);
       toast({
         title: "删除失败",
-        description: `删除产品 "${projectToDelete.name}" 时出错`,
+        description: `删除产品｜项目 "${projectToDelete.name}" 时出错`,
         variant: "destructive"
       })
     });
@@ -177,9 +177,9 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
       </div>
       
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full md:w-auto">
-        <div className="flex-1 min-w-[200px]">
+        <div className="flex-1 min-w-[240px]">
           <Input
-            placeholder="搜索产品名称、经理或标签"
+            placeholder="搜索产品项目、负责人或标签"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full bg-white border border-gray-300 text-gray-800 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"

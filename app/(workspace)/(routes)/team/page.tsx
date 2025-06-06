@@ -154,18 +154,18 @@ export default function ScrumTeamManagement() {
                 <SelectItem value="Developer">Developer</SelectItem>
               </SelectContent>
             </Select>
-            <Button onClick={InviteMember}>Invite Member</Button>
+            <Button onClick={InviteMember}>邀请成员</Button>
           </div>
           
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Position</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead>姓名</TableHead>
+                  <TableHead>账号</TableHead>
+                  <TableHead>角色</TableHead>
+                  <TableHead>岗位</TableHead>
+                  <TableHead>激活</TableHead>
+                  <TableHead>操作</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -184,12 +184,12 @@ export default function ScrumTeamManagement() {
                           </DialogTrigger>
                           <DialogContent>
                             <DialogHeader>
-                              <DialogTitle>Edit Member</DialogTitle>
+                              <DialogTitle>编辑人员信息</DialogTitle>
                             </DialogHeader>
                             <div className="grid gap-4 py-4">
                               <div className="grid grid-cols-4 items-center gap-4">
                                 <Label htmlFor="name" className="text-right">
-                                  Name
+                                  姓名
                                 </Label>
                                 <Input
                                   id="name"
@@ -200,7 +200,7 @@ export default function ScrumTeamManagement() {
                               </div>
                               <div className="grid grid-cols-4 items-center gap-4">
                                 <Label htmlFor="email" className="text-right">
-                                  Email
+                                  邮箱
                                 </Label>
                                 <Input
                                   id="email"
@@ -211,7 +211,7 @@ export default function ScrumTeamManagement() {
                               </div>
                               <div className="grid grid-cols-4 items-center gap-4">
                                 <Label htmlFor="position" className="text-right">
-                                  Position
+                                  部门岗位
                                 </Label>
                                 <Input
                                   id="position"
@@ -222,7 +222,7 @@ export default function ScrumTeamManagement() {
                               </div>
                               <div className="grid grid-cols-4 items-center gap-4">
                                 <Label htmlFor="role" className="text-right">
-                                  Role
+                                  项目角色
                                 </Label>
                                 <Select
                                   value={editingMember?.role||''}
@@ -240,7 +240,7 @@ export default function ScrumTeamManagement() {
                               </div>
                               <div className="grid grid-cols-4 items-center gap-4">
                                 <Label htmlFor="status" className="text-right">
-                                  Status
+                                  账号状态
                                 </Label>
                                 <Select
                                   value={editingMember?.status || ''}
@@ -250,22 +250,22 @@ export default function ScrumTeamManagement() {
                                     <SelectValue placeholder="Select status" />
                                   </SelectTrigger>
                                   <SelectContent>
-                                    <SelectItem value="Active">Active</SelectItem>
-                                    <SelectItem value="Inactive">Inactive</SelectItem>
+                                    <SelectItem value="Active">正常</SelectItem>
+                                    <SelectItem value="Inactive">停用</SelectItem>
                                   </SelectContent>
                                 </Select>
                               </div>
                             </div>
-                            <Button onClick={updateMember}>Save Changes</Button>
+                            <Button onClick={updateMember}>保存</Button>
                           </DialogContent>
                         </Dialog>
                         <Dialog open={showResetModal} onOpenChange={setShowResetModal}>
                           <DialogTrigger asChild>
-                            <Button variant="outline">Reset Password</Button>
+                            <Button variant="outline">重置密码</Button>
                           </DialogTrigger>
                           <DialogContent>
                             <DialogHeader>
-                              <DialogTitle>Reset Password</DialogTitle>
+                              <DialogTitle>重置密码</DialogTitle>
                             </DialogHeader>
                             <div className="py-4">
                               <p>确定要重置该用户的密码吗？重置后的默认密码为123456。</p>

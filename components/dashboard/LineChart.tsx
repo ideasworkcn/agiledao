@@ -47,7 +47,7 @@ const LineChart = memo<LineChartProps>(({ burndownChartData, idealBurndownData }
       <div className="w-full h-48 md:h-64 lg:h-80" style={{ height: "300px" }}>
         <ResponsiveLine
           data={chartData}
-          margin={{ top: 50, right: 40, bottom: 40, left: 40 }}
+          margin={{ top: 60, right: 40, bottom: 40, left: 40 }}
           xScale={{
             type: "point",
           }}
@@ -59,8 +59,8 @@ const LineChart = memo<LineChartProps>(({ burndownChartData, idealBurndownData }
           axisTop={null}
           axisRight={null}
           axisBottom={{
-            tickSize: 0,
-            tickPadding: 16,
+            tickSize: 5,
+            tickPadding: 10,
             tickRotation: -45,
             tickValues: 5,
             format: (value: string | number) => {
@@ -70,15 +70,15 @@ const LineChart = memo<LineChartProps>(({ burndownChartData, idealBurndownData }
               return value;
             },
             legend: "时间",
-            legendOffset: 36,
+            legendOffset: 0,
             legendPosition: "middle",
           }}
           axisLeft={{
-            tickSize: 0,
+            tickSize: 5,
             tickValues: 5,
-            tickPadding: 16,
+            tickPadding: 10,
             legend: "任务量",
-            legendOffset: -32,
+            legendOffset: 0,
             legendPosition: "middle",
           }}
           colors={["#2563eb", "#e11d48"]}
