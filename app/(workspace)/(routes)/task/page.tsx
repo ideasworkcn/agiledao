@@ -62,11 +62,52 @@ function Task() {
     }
   };
 
-
+  const fetchInitialData = async () => {
+    try {
+      const response = await fetch(`/api/sprint?product_id=${product.id}`);
+      const sprints = await response.json();
+      console.log(sprints)
+      setSprintList(sprints);
+      const storedSprint = localStorage.getItem("currentSprint");
+      let initialSprint: Sprint | undefined;
+      
+      // 处理存储的sprint数据
+      if (!storedSprint) {
+        initialSprint = sprints[0];
+      } else {
+        try {
+          const parsedSprint = JSON.parse(storedSprint);
+          // 如果有productId参数，检查stored sprint是否属于当前产品
+          if (productId && parsedSprint.product_id === productId) {
+            initialSprint = parsedSprint;
+          } else if (!productId) {
+            // 无productId参数时直接使用stored sprint
+            initialSprint = parsedSprint;
+          } else {
+            // productId不匹配时使用sprints中第一个
+            initialSprint = sprints[0];
+          }
+        } catch (e) {
+          // JSON解析错误时使用默认值
+          initialSprint = sprints[0];
+        }
+      }
+        
+      if (initialSprint) {
+        setSprint(initialSprint);
+        const response = await fetch(`/api/sprint/userstory-task?sprint_id=${initialSprint.id}`);
+        const backlogsAndTasks = await response.json();
+        setBacklogList(backlogsAndTasks);
+      }
+    } catch (error) {
+      console.error("Error fetching initial data:", error);
+      toast({ title: "Failed to load data", variant: "destructive" });
+    }
+  };
 
   const productId = searchParams?.get('product_id');
   useEffect(() => {
-
+    fetchUsers();
     if (productId) {
       fetch(`/api/product/${productId}`)
        .then(response => response.json())
@@ -82,61 +123,12 @@ function Task() {
       if (!storedProduct) return;
       setProduct(storedProduct);
     }
-
-  }, []);
-
-  useEffect(() => {
     if (!product?.id) return;
-
-    const fetchInitialData = async () => {
-      try {
-        const response = await fetch(`/api/sprint?product_id=${product.id}`);
-        const sprints = await response.json();
-        console.log(sprints)
-        setSprintList(sprints);
-        const storedSprint = localStorage.getItem("currentSprint");
-        let initialSprint: Sprint | undefined;
-        
-        // 处理存储的sprint数据
-        if (!storedSprint) {
-          initialSprint = sprints[0];
-        } else {
-          try {
-            const parsedSprint = JSON.parse(storedSprint);
-            // 如果有productId参数，检查stored sprint是否属于当前产品
-            if (productId && parsedSprint.product_id === productId) {
-              initialSprint = parsedSprint;
-            } else if (!productId) {
-              // 无productId参数时直接使用stored sprint
-              initialSprint = parsedSprint;
-            } else {
-              // productId不匹配时使用sprints中第一个
-              initialSprint = sprints[0];
-            }
-          } catch (e) {
-            // JSON解析错误时使用默认值
-            initialSprint = sprints[0];
-          }
-        }
-          
-        if (initialSprint) {
-          setSprint(initialSprint);
-          const response = await fetch(`/api/sprint/userstory-task?sprint_id=${initialSprint.id}`);
-          const backlogsAndTasks = await response.json();
-          setBacklogList(backlogsAndTasks);
-        }
-      } catch (error) {
-        console.error("Error fetching initial data:", error);
-        toast({ title: "Failed to load data", variant: "destructive" });
-      }
-    };
 
     fetchInitialData();
   }, [product?.id]);
 
-  useEffect(() => {
-    fetchUsers();
-  }, []);
+
 
   const finishBacklog = async (backlog: UserStory) => {
     if (!sprint?.id) return;

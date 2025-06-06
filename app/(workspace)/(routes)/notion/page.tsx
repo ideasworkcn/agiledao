@@ -75,11 +75,11 @@ function NotionPage() {
   } | null>(null);
 
   const [topics, setTopics] = useState<Topic[]>([]);
-  const [product, setProduct] = useState<ProductCopy | undefined>(undefined)
+  const [product, setProduct] = useState<Product>()
+  const productId =searchParams.get('product_id');
 
   
   useEffect(() => {
-    const productId =searchParams.get('product_id');
     if (productId) {
       fetch(`/api/product/${productId}`)
        .then(response => response.json())
@@ -96,7 +96,7 @@ function NotionPage() {
         setProduct(JSON.parse(currentProduct));
       }
     }
-  }, []);
+  }, [product?.id]);
 
 
   // 添加搜索处理函数
@@ -971,7 +971,7 @@ const TopicSkeleton = () => (
                 <BreadcrumbList>
                   <BreadcrumbItem>
                     <BreadcrumbLink href="#" className="flex items-center text-gray-500 hover:text-gray-900">
-                      <span>{product.title}</span>
+                      <span>{product?.name}</span>
                     </BreadcrumbLink>
                   </BreadcrumbItem>
                   <BreadcrumbSeparator>
