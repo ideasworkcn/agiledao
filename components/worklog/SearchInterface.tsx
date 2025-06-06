@@ -15,12 +15,16 @@ interface SearchInterfaceProps {
   onExport: () => void
 }
 
+import { useSearchParams } from 'next/navigation'
+
 export function SearchInterface({ isAdmin, users,products, onSearch, onExport }: SearchInterfaceProps) {
+  const searchParams = useSearchParams()
   const [userId, setUserId] = useState('all')
   const [period, setPeriod] = useState('all')
   const [productId,setProductId] = useState('all')
   const [dateRange, setDateRange] = useState<{ from: Date | null; to: Date | null }>({ from: null, to: null })
-  const searchParams = new URLSearchParams(window.location.search);
+
+
 
   const handlePeriodChange = (value: string) => {
     setPeriod(value)

@@ -14,13 +14,23 @@ import SprintBacklog from "@/components/sprint/SprintBacklog";
 import History from "@/components/sprint/History";
 import { Product,UserStory,Sprint } from "@/types/Model";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+export default function SprintPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <SprintManagement />
+    </Suspense>
+  );
+}
 
-export default function SprintManagement() {
+
+function SprintManagement() {
+  const searchParams = useSearchParams();
   const [product, setProduct] = useState<Product>();
   const { toast } = useToast()
   
-  const searchParams = useSearchParams();
-  const productId =searchParams.get('product_id');
+
+  const productId =searchParams?.get('product_id');
   const [sprint, setSprint] = useState<Sprint>();
   const [sprintList, setSprintList] = useState<Sprint[]>([]);
   const [backlogList, setBacklogList] = useState<UserStory[]>([]);

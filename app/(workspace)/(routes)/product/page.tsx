@@ -168,8 +168,8 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
     <AuthGuard>
      <div className="flex flex-col w-full h-full ">
 
-<div className="px-8 py-8 flex-grow flex flex-col items-center overflow-auto">
-  <div className="w-full max-w-6xl">
+<div className=" px-8 py-8 flex-grow flex flex-col items-center overflow-auto">
+  <div className="w-full container">
     <div className="flex flex-col md:flex-row justify-between items-start gap-6 mb-8">
       <div className="w-full md:w-auto">
         <h1 className="text-3xl font-bold text-gray-800 mb-2">项目管理</h1>
@@ -210,7 +210,7 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
         </Button>
       </div>
     </div>
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
       {loading ? (
         Array.from({ length: 9 }).map((_, index) => (
           <div  key={index} className="flex flex-col space-y-3">

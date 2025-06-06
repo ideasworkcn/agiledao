@@ -65,9 +65,10 @@ const docs = [
   },
 ]
 export function Sidebar({ className }: { className?: string }) {
+  const searchParams = useSearchParams()
   const [search, setSearch] = useState('')
   const pathname = usePathname()
-  const searchParams = useSearchParams()
+
 
   // 修改链接生成方式
   const createHref = (file: string) => {

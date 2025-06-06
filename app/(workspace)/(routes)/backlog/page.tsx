@@ -14,6 +14,16 @@ import { Toaster } from "@/components/ui/toaster";
 import EditableDataGrid from "@/components/backlog/EditableDataGrid";
 import { useRouter } from "next/navigation";
 import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react'
+
+export default function Backlog() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <BacklogContent />
+    </Suspense>
+  )
+}
+
 interface Column {
   key: keyof UserStory;
   name: string;
@@ -80,7 +90,9 @@ const columns: Column[] = [
 ];
 
 
-export default function Backlog() {
+
+function BacklogContent() {
+  const searchParams = useSearchParams();
   const [rows, setRows] = useState<UserStory[]>([]);
   const [filterId, setFilterId] = useState("");
   const [filterName, setFilterName] = useState("");
@@ -91,7 +103,7 @@ export default function Backlog() {
   const [product, setProduct] = useState<Product>();
   const { toast } = useToast();
   const router = useRouter();
-  const searchParams = useSearchParams();
+
 
   const fetchUserStories = async () => {
     try {
@@ -117,7 +129,7 @@ export default function Backlog() {
 
   useEffect(() => {
     // 从 url 中获取 product_id
-    const productId =searchParams.get('product_id');
+    const productId =searchParams?.get('product_id');
     if (productId) {
       fetch(`/api/product/${productId}`)
        .then(response => response.json())

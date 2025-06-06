@@ -29,7 +29,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 
-import { useSearchParams } from 'next/navigation';
 import { Product } from '@/types/Model';
 
 interface Copy {
@@ -46,7 +45,19 @@ interface Topic {
 }
 
 
-export default function Page() {
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from "react";
+export default function Notion() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <NotionPage />
+    </Suspense>
+  );
+}
+
+
+function NotionPage() {
+  const searchParams = useSearchParams();
   const router = useRouter();
   // 搜索用
   const [searchDialogOpen, setSearchDialogOpen] = useState(false);
@@ -66,7 +77,7 @@ export default function Page() {
   const [topics, setTopics] = useState<Topic[]>([]);
   const [product, setProduct] = useState<ProductCopy | undefined>(undefined)
 
-  const searchParams = useSearchParams();
+  
   useEffect(() => {
     const productId =searchParams.get('product_id');
     if (productId) {

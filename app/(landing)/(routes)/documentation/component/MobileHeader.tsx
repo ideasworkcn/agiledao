@@ -7,9 +7,11 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Sidebar } from './SideBar'
 import { useSearchParams } from 'next/navigation'
 
+
 export function MobileHeader() {
-  const [open, setOpen] = useState(false)
   const searchParams = useSearchParams()
+  const [open, setOpen] = useState(false)
+
 
   return (
     <div className="lg:hidden flex items-center justify-between p-4 border-b">

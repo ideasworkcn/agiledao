@@ -401,13 +401,7 @@ export default function TaskBoard({
       });
   };
 
-  // 更新任务工时
-  // const handleUpdateTaskHours = (event: React.MouseEvent, task: Task) => {
-  //   event.stopPropagation();
-  //   console.log(task);
-  //   setShowModal(true);
-  //   setSelectedTask(task);
-  // };
+
   
   const handleDeleteTask = (task: Task) => {
     if (window.confirm("确认删除任务?")) {
@@ -614,15 +608,7 @@ export default function TaskBoard({
                                   <span className="font-medium text-gray-600 dark:text-gray-300">实际工时:</span>
                                   <span className="text-gray-800 dark:text-gray-200">{task.hours} h</span>
                                 </div>
-                                {/* <div className="hidden xl:flex">实际工时：{task.hours} h</div> */}
-                                {/* <div className="flex items-center">
-                                  <button
-                                    className="ml-2 px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
-                                    onClick={(event) => handleUpdateTaskHours(event, task)}
-                                  >
-                                    工时
-                                  </button>
-                                </div> */}
+                                
                               </>
                             )}
                           </div>

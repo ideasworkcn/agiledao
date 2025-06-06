@@ -19,7 +19,18 @@ import { MediaFile, Product } from "@/types/Model";
 import { FileText, Image, File, FileVideo, FileAudio, FileArchive } from 'lucide-react';
 import { Search } from 'lucide-react';
 import { useSearchParams } from "next/navigation";
-export default function MediaLibraryPage() {
+
+import { Suspense } from "react";
+export default function MediaLibrary() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <MediaLibraryPage />
+    </Suspense>
+  );
+}
+
+function MediaLibraryPage() {
+  const searchParams = useSearchParams();
   const { toast } = useToast();
   const [files, setFiles] = useState<MediaFile[]>([]);
   const [loading, setLoading] = useState(true);
@@ -33,7 +44,7 @@ export default function MediaLibraryPage() {
   );
 
     
-  const searchParams = useSearchParams();
+
   useEffect(() => {
     // 从URL中获取product_id参数
     const productId = searchParams.get('product_id');

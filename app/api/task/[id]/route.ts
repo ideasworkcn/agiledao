@@ -34,12 +34,7 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   try {
-    // 首先删除关联的工时记录
-    await prisma.taskHour.deleteMany({
-      where: { task_id: params.id },
-    });
 
-    // 然后删除任务
     const deletedTask = await prisma.task.delete({
       where: { id: params.id },
     });

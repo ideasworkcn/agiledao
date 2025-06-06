@@ -136,7 +136,6 @@ model Task {
   status          String?
   
   user_story      UserStory? @relation(fields: [user_story_id], references: [id])
-  task_hours      TaskHour[]  // One-to-many relationship with TaskHour
   
   @@index([product_id])
   @@index([user_story_id])
@@ -144,24 +143,6 @@ model Task {
   @@index([member_id])
   @@index([assigner_id])
   @@index([status])
-}
-
-model TaskHour {
-  id          String   @id @default(uuid())
-  note        String?
-  product_id  String?
-  sprint_id   String?
-  task_id     String
-  member_id   String?
-  create_time String?
-  hours       Int?
-  
-  task        Task      @relation(fields: [task_id], references: [id])  // Many-to-one relationship with Task
-
-  @@index([product_id])
-  @@index([sprint_id])
-  @@index([task_id])
-  @@index([member_id])
 }
 
 

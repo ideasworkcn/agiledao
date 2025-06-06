@@ -42,7 +42,7 @@ function SprintInfo({
                         variant="outline"
                         size="sm"
                         onClick={() => {
-                            if (window.confirm("确定要删除这个 Sprint 吗？删除后无法恢复")) {
+                            if (window.confirm("确定要删除这个阶段Sprint 吗？删除后无法恢复")) {
                                 deleteSprintById(sprint.id);
                             }
                         }}

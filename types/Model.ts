@@ -108,23 +108,23 @@ export interface UserStory {
     create_time: string|null;
     status: "To Do" | "In Progress" | "Done";
     user_story?: UserStory;
-    task_hours?: TaskHour[];
+    // task_hours?: TaskHour[];
     assigner?: User;
     member?: User;
     
   }
 
-  export interface TaskHour {
-    id: string;
-    note: string;
-    product_id: string;
-    sprint_id: string;
-    task_id: string;
-    member_id: string;
-    create_time: string;
-    hours: number;
-    task?: Task;
-  }
+  // export interface TaskHour {
+  //   id: string;
+  //   note: string;
+  //   product_id: string;
+  //   sprint_id: string;
+  //   task_id: string;
+  //   member_id: string;
+  //   create_time: string;
+  //   hours: number;
+  //   task?: Task;
+  // }
 
   export interface BurndownItem {
     date: string;

@@ -8,12 +8,11 @@
 import StatisticsView from '@/components/worklog/StatisticsView'
 import { User, TaskHourTableItem, Product } from '@/types/Model'
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+
 import {SearchInterface} from '@/components/worklog/SearchInterface'
 import moment from 'moment';
 import { Suspense } from 'react';
-
-
+import { useSearchParams } from 'next/navigation';
 
 export default function AdminPage() {
   return (
@@ -24,12 +23,14 @@ export default function AdminPage() {
 }
 
 function AdminPageContent() {
+  const searchParams = useSearchParams();
   const [users, setUsers] = useState<User[]>([]);
   const [products,setProducts]=useState<Product[]>([]);
   const [workItems, setWorkItems] = useState<TaskHourTableItem[]>([]);
   const [filteredItems, setFilteredItems] = useState<TaskHourTableItem[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
-  const searchParams = useSearchParams();
+  const urlProductId = searchParams?.get('product_id');
+
 
   useEffect(() => {
     // Get user role once when component mounts
@@ -59,8 +60,6 @@ function AdminPageContent() {
         throw new Error('Failed to fetch users');
       }
       const data = await response.json();
-      const searchParams = new URLSearchParams(window.location.search);
-      const urlProductId = searchParams.get('product_id');
       
       // 如果URL中存在product_id参数，则只保留该产品
       if (urlProductId) {
@@ -91,7 +90,7 @@ function AdminPageContent() {
         console.log(data);
         // 获取URL中的product_id参数
 
-        const urlProductId = searchParams.get('product_id');
+        const urlProductId = searchParams?.get('product_id');
         // console.log(urlProductId);
         if (urlProductId) {
            // 过滤数据只保留指定product_id的记录

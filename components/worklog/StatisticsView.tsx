@@ -46,7 +46,7 @@ export default function StatisticsView({ workItems }: StatisticsViewProps) {
               <TableRow>
                 <TableHead>产品</TableHead>
                 <TableHead>负责人</TableHead>
-                <TableHead>用户故事</TableHead>
+                <TableHead>用户故事｜待办事项</TableHead>
                 <TableHead>任务</TableHead>
                 <TableHead>耗时</TableHead>
                 <TableHead>备注</TableHead>

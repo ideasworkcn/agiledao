@@ -12,14 +12,24 @@ import { Button } from "@/components/ui/button";
 import { Product } from '@/types/Model';
 import Board from "@/components/userstory/Board";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+export default function UserStory() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <StoryBoard />
+    </Suspense>
+  );
+}
 
-const StoryBoard = () => {
+
+function StoryBoard() {
+  const searchParams = useSearchParams();
   const [product, setProduct] = useState<Product>();
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
-  const searchParams = useSearchParams();
+
 
   useEffect(() => {
-    const productId =searchParams.get('product_id');
+    const productId =searchParams?.get('product_id');
     if (productId) {
       fetch(`/api/product/${productId}`)
        .then(response => response.json())
@@ -76,4 +86,4 @@ const StoryBoard = () => {
   );
 };
 
-export default StoryBoard;
+

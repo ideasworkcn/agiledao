@@ -17,15 +17,17 @@ import  LineChart  from "@/components/dashboard/LineChart";
 import  PieChart  from "@/components/dashboard/PieChart";
 import BarChart from '@/components/dashboard/BarChart'
 import ProductCard from "@/components/dashboard/ProductCard";
+import TeamCard from "@/components/dashboard/TeamCard";
 
 import { VelocityItem, WorkLoadItem } from "@/types/Model";
-import { useSearchParams } from 'next/navigation';
 
 import { useState, useEffect } from "react";
 import { Suspense } from "react";
 
 // import { getSprintBacklogsAndTasks } from "@/api/task.api";
 import { Product, Sprint, UserStory, Task,BurndownItem } from "@/types/Model";
+import { useSearchParams } from 'next/navigation';
+
 
 export default function Dashboard() {
   return (
@@ -36,7 +38,7 @@ export default function Dashboard() {
 }
 
 function DashboardContent() {
-
+  const searchParams = useSearchParams();
   const [product, setProduct] = useState<Product>();
   const [sprint, setSprint] = useState<Sprint>({} as Sprint);
   const [currentSprint, setCurrentSprint] = useState<Sprint>();
@@ -49,7 +51,7 @@ function DashboardContent() {
   const [velocityData, setVelocityData] = useState([{ name: "1", count: 0 }]);
   const [workloadData, setWorkloadData] = useState([{ id: "1", value: 0 }]);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const searchParams = useSearchParams();
+
 
   useEffect(() => {
 
@@ -273,6 +275,7 @@ function DashboardContent() {
           <div className="col-span-1 lg:col-span-2">
             <div className="flex flex-col">
              <ProductCard product={product} />
+             <TeamCard product={product} />
              <div>客户信息</div>
              <div>验收信息</div>
             </div>

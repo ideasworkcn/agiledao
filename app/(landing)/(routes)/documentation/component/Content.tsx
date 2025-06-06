@@ -5,9 +5,11 @@ import { marked } from 'marked'
 import 'github-markdown-css';
 import { useSearchParams } from 'next/navigation'
 
+
 export function Content({ file }: { file: string }) {
-  const [content, setContent] = useState('')
   const searchParams = useSearchParams()
+
+  const [content, setContent] = useState('')
 
   useEffect(() => {
     const fetchContent = async () => {

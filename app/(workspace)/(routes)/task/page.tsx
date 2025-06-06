@@ -16,7 +16,6 @@ import "@/app/globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
 import TaskBoard from "@/components/task/TaskBoard";
-// import TaskHoursTable from "@/components/task/TaskHoursTable";
 
 import { Button } from "@/components/ui/button";
 import {  useToast } from "@/hooks/use-toast";
@@ -30,8 +29,18 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sprint,User } from "@/types/Model";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+export default function TaskPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <Task />
+    </Suspense>
+  );
+}
 
-export default function Task() {
+
+function Task() {
+  const searchParams = useSearchParams();
   const [sprint, setSprint] = useState<Sprint>();
   const [sprintList, setSprintList] = useState<Sprint[]>([]);
   const [backlogList, setBacklogList] = useState<UserStory[]>([]);
@@ -54,8 +63,8 @@ export default function Task() {
   };
 
 
-  const searchParams = useSearchParams();
-  const productId = searchParams.get('product_id');
+
+  const productId = searchParams?.get('product_id');
   useEffect(() => {
 
     if (productId) {
@@ -312,14 +321,7 @@ export default function Task() {
             )}
           </Accordion>
         </main>
-        {/* <TaskHoursTable
-          backlogList={backlogList}
-          setBacklogList={setBacklogList}
-          sprint={sprint}
-          selectedTask={selectedTask}
-          showModal={showModal}
-          setShowModal={setShowModal}
-        /> */}
+     
       </div>
       <Toaster />
     </div>
