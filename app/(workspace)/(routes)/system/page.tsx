@@ -178,7 +178,7 @@ const handleBackupDatabase = async () => {
       </Card>
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>服务访问地址</CardTitle>
+          <CardTitle>图片服务访问地址（建议固定域名）</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
        
@@ -187,7 +187,7 @@ const handleBackupDatabase = async () => {
             <Input
               id="serviceUrl"
               type="text"
-              placeholder="输入Service URL"
+              placeholder="输入图片访问URL"
               value={serviceUrl}
               onChange={(e) => setServiceUrl(e.target.value)}
             />

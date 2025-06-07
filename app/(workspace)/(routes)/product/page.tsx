@@ -7,7 +7,7 @@
  */
 import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog"
+import { Dialog, DialogTrigger, DialogContent, DialogHeader,DialogFooter, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
@@ -190,11 +190,12 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
         <Select 
           onValueChange={(value) => setFilterStatus(value)} 
           defaultValue="所有"
+          className="w-full sm:w-24"
         >
-          <SelectTrigger className="w-24 bg-white border border-gray-300 text-gray-800 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+          <SelectTrigger className="bg-white border border-gray-300 text-gray-800 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent min-w-[120px] sm:min-w-0">
             <SelectValue placeholder="选择状态" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="min-w-[120px]">
             {statusOptions.map((status) => (
               <SelectItem key={status} value={status}>
                 {status}
@@ -211,7 +212,7 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
         </Button>
       </div>
     </div>
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
       {loading ? (
         Array.from({ length: 9 }).map((_, index) => (
           <div  key={index} className="flex flex-col space-y-3">
@@ -340,140 +341,119 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
     </div>
   </div>
 </div>
-
-<Dialog open={showModal} onOpenChange={setShowModal} >
-    <DialogTrigger asChild>
-      <div></div>
-    </DialogTrigger>
-    <DialogContent>
-      <DialogHeader>
-        <DialogTitle>
-          {selectedProject ? "修改产品｜项目" : "创建产品｜项目"}
-        </DialogTitle>
-        <DialogDescription>
-          {selectedProject
-            ? "编辑产品或项目信息并保存更改"
-            : "填写信息创建新产品或项目"}
-        </DialogDescription>
-      </DialogHeader>
-      <div className="space-y-4">
-        <div>
-          <Label htmlFor="name">产品或项目名</Label>
+<Dialog open={showModal} onOpenChange={setShowModal}>
+  <DialogTrigger asChild>
+    <div></div>
+  </DialogTrigger>
+  <DialogContent className="sm:max-w-[425px]">
+    <DialogHeader>
+      <DialogTitle className="text-xl">
+        {selectedProject ? "修改产品｜项目" : "创建产品｜项目"}
+      </DialogTitle>
+      <DialogDescription className="text-sm text-muted-foreground">
+        {selectedProject ? "编辑产品或项目信息并保存更改" : "填写信息创建新产品或项目"}
+      </DialogDescription>
+    </DialogHeader>
+    
+    <div className="grid gap-3 py-4">
+        <div className="space-y-2">
+          <Label htmlFor="name">产品名称</Label>
           <Input
             id="name"
             value={newProject.name}
-            onChange={(e) =>
-              setNewProject({ ...newProject, name: e.target.value })
-            }
+            onChange={(e) => setNewProject({ ...newProject, name: e.target.value })}
+            className="h-9"
           />
         </div>
-        <div>
-          <Label htmlFor="description">描述</Label>
-          <Input
-            id="description"
-            value={newProject.description}
-            onChange={(e) =>
-              setNewProject({
-                ...newProject,
-                description: e.target.value,
-              })
-            }
-          />
-        </div>
-        <div>
+
+      <div className="space-y-2">
+        <Label htmlFor="description">描述</Label>
+        <Input
+          id="description"
+          value={newProject.description}
+          onChange={(e) => setNewProject({ ...newProject, description: e.target.value })}
+          className="h-9"
+        />
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div className="space-y-2">
           <Label htmlFor="start_date">开始日期</Label>
           <Input
             id="start_date"
             type="date"
             value={newProject.start_date}
-            onChange={(e) =>
-              setNewProject({ ...newProject, start_date: e.target.value })
-            }
+            onChange={(e) => setNewProject({ ...newProject, start_date: e.target.value })}
+            className="h-9"
           />
         </div>
-        <div>
+        <div className="space-y-2">
           <Label htmlFor="due_date">截止日期</Label>
           <Input
             id="due_date"
             type="date"
             value={newProject.due_date}
-            onChange={(e) =>
-              setNewProject({ ...newProject, due_date: e.target.value })
-            }
+            onChange={(e) => setNewProject({ ...newProject, due_date: e.target.value })}
+            className="h-9"
           />
         </div>
-        <div>
+        <div className="space-y-2">
           <Label htmlFor="manager">项目经理</Label>
           <Input
             id="manager"
             value={newProject.manager}
-            onChange={(e) =>
-              setNewProject({ ...newProject, manager: e.target.value })
-            }
+            onChange={(e) => setNewProject({ ...newProject, manager: e.target.value })}
+            className="h-9"
           />
         </div>
-        <div>
-          <Label htmlFor="tags">项目集标签</Label>
+        <div className="space-y-2">
+          <Label>状态</Label>
+          <Select
+            defaultValue="进行中"
+            value={newProject.status}
+            onValueChange={(value) => setNewProject({ ...newProject, status: value })}
+          >
+            <SelectTrigger className="h-9">
+              <SelectValue placeholder="选择状态" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="未开始">未开始</SelectItem>
+              <SelectItem value="进行中">进行中</SelectItem>
+              <SelectItem value="已完成">已完成</SelectItem>
+              <SelectItem value="已暂停">已暂停</SelectItem>
+              <SelectItem value="已终止">已终止</SelectItem>
+              <SelectItem value="延期">延期</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="tags">标签</Label>
           <Input
             id="tags"
-            placeholder="输入标签，多个标签用逗号分隔"
+            placeholder="多个标签用逗号分隔"
             value={newProject.tags}
-            onChange={(e) =>
-              setNewProject({ ...newProject, tags: e.target.value })
-            }
+            onChange={(e) => setNewProject({ ...newProject, tags: e.target.value })}
+            className="h-9"
           />
         </div>
-        <div>
-          <Label>状态</Label>
-          <RadioGroup
-            defaultValue="进行中"
-            className="flex justify-start gap-4 py-2"
-            value={newProject.status}
-            onValueChange={(value) =>
-              setNewProject({ ...newProject, status: value })
-            }
-          >
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="未开始" id="未开始" />
-              <Label htmlFor="未开始">未开始</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="进行中" id="进行中" />
-              <Label htmlFor="进行中">进行中</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="已完成" id="已完成" />
-              <Label htmlFor="已完成">已完成</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="已暂停" id="已暂停" />
-              <Label htmlFor="已暂停">已暂停</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="已终止" id="已终止" />
-              <Label htmlFor="已终止">已终止</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="延期" id="延期" />
-              <Label htmlFor="延期">延期</Label>
-            </div>
-          </RadioGroup>
-        </div>
-      </div>
-      <div className="flex justify-end gap-2 mt-4">
-        <DialogClose asChild>
-          <Button variant="outline" onClick={() => setShowModal(false)}>取消</Button>
-        </DialogClose>
-        <Button
-          onClick={
-            selectedProject ? handleEditProject : handleCreateProject
-          }
-        >
-          {selectedProject ? "保存" : "创建"}
-        </Button>
-      </div>
-    </DialogContent>
-  </Dialog>
+       
+    </div>
+
+    <DialogFooter>
+      <DialogClose asChild>
+        <Button variant="outline" size="sm">取消</Button>
+      </DialogClose>
+      <Button
+        size="sm"
+        onClick={selectedProject ? handleEditProject : handleCreateProject}
+      >
+        {selectedProject ? "保存" : "创建"}
+      </Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
 </div>
     </AuthGuard>
   )
