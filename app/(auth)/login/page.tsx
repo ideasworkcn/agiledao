@@ -134,7 +134,7 @@ export default function LoginPage() {
             </div>
             {error && <p className="text-sm text-red-500">{error}</p>}
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Logging in...' : 'Login'}
+              {loading ? '登陆中...' : '登陆'}
             </Button>
             <div className="text-center text-sm">
               还没有账号？{' '}

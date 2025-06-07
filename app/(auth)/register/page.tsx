@@ -65,7 +65,7 @@ export default function RegisterPage() {
                 required
               />
             </div>
-            <div className="space-y-2">
+            {/* <div className="space-y-2">
               <Label htmlFor="position">职位</Label>
               <Input
                 id="position"
@@ -74,7 +74,7 @@ export default function RegisterPage() {
                 value={position}
                 onChange={(e) => setPosition(e.target.value)}
               />
-            </div>
+            </div> */}
             <div className="space-y-2">
               <Label htmlFor="email">账号</Label>
               <Input

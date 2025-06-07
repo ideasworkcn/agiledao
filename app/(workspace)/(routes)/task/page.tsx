@@ -249,7 +249,7 @@ function Task() {
                   className="bg-white rounded-lg shadow"
                 >
                   <AccordionTrigger className="px-3 sm:px-4 py-2 sm:py-3 hover:bg-gray-50">
-                    <div className="flex flex-col lg:flex-row w-full text-left items-start justify-between">
+                    <div className="flex flex-col lg:flex-row w-full text-left items-center justify-between">
                       <div className="flex flex-col sm:flex-row lg:flex-row space-y-2 sm:space-y-0 lg:space-y-0 sm:space-x-4 lg:space-x-6 flex-grow">
                         <div className="flex items-center justify-start w-full sm:w-auto">
                           <div className="font-medium text-gray-700 text-sm sm:text-base w-28 flex justify-between items-center">
@@ -266,10 +266,24 @@ function Task() {
                             {backlog.status}
                           </span>
                         </div>
-                        <div className="text-sm sm:text-base font-semibold text-gray-900 break-words flex-grow text-left">
+                        <div className="text-sm sm:text-base font-semibold text-gray-900 break-words flex-grow text-left py-1">
                           {backlog.name}
                         </div>
                         <div className="flex items-center gap-2 justify-start ">
+                          <div className="text-sm text-gray-500">负责人:</div>
+                          <div className="flex items-center">
+                            {backlog.fzr ? (
+                              <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600">
+                                {backlog.fzr}
+                              </div>
+                            ) : (
+                              <div className="inline-flex items-center justify-center w-14 h-8 rounded-full bg-gray-100 text-gray-400">
+                                未指定
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 justify-start py-1">
                           <div className={`w-12  inline-flex items-center justify-center rounded-md text-xs font-medium ring-1 ring-inset px-2.5 py-0.5 ${
                             calculateCompletionPercentage(backlog.tasks) === 100
                               ? 'bg-green-50 text-green-700 ring-green-600/20'
@@ -284,18 +298,18 @@ function Task() {
                         </div>
                       </div>
                       <div className="mt-3 lg:mt-0 w-full sm:w-auto">
-                      <Button
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            finishBacklog(backlog);
-                          }}
-                          variant="default"
-                          size="sm"
-                          className="w-full sm:w-auto mx-4"
-                        >
-                          完成待办｜Backlog
-                        </Button>
+                        <Button
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              finishBacklog(backlog);
+                            }}
+                            variant="default"
+                            size="sm"
+                            className="w-full sm:w-auto mx-4"
+                          >
+                            完成待办｜Backlog
+                          </Button>
                       </div>
                     </div>
                   </AccordionTrigger>

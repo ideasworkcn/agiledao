@@ -164,7 +164,7 @@ export default function ScrumTeamManagement() {
                   <TableHead>账号</TableHead>
                   <TableHead>角色</TableHead>
                   <TableHead>岗位</TableHead>
-                  <TableHead>激活</TableHead>
+                  {/* <TableHead>激活</TableHead> */}
                   <TableHead>操作</TableHead>
                 </TableRow>
               </TableHeader>
@@ -175,12 +175,12 @@ export default function ScrumTeamManagement() {
                     <TableCell>{member.email}</TableCell>
                     <TableCell>{member.role}</TableCell>
                     <TableCell>{member.position}</TableCell>
-                    <TableCell>{member.status}</TableCell>
+                    {/* <TableCell>{member.status}</TableCell> */}
                     <TableCell>
                       <div className="flex space-x-2">
                         <Dialog open={showModal} onOpenChange={setShowModal}>
                           <DialogTrigger asChild>
-                            <Button variant="outline" onClick={() => { setEditingMember(member); setShowModal(true); }}>Edit</Button>
+                            <Button variant="outline" onClick={() => { setEditingMember(member); setShowModal(true); }}>编辑</Button>
                           </DialogTrigger>
                           <DialogContent>
                             <DialogHeader>
@@ -238,7 +238,7 @@ export default function ScrumTeamManagement() {
                                   </SelectContent>
                                 </Select>
                               </div>
-                              <div className="grid grid-cols-4 items-center gap-4">
+                              {/* <div className="grid grid-cols-4 items-center gap-4">
                                 <Label htmlFor="status" className="text-right">
                                   账号状态
                                 </Label>
@@ -254,14 +254,14 @@ export default function ScrumTeamManagement() {
                                     <SelectItem value="Inactive">停用</SelectItem>
                                   </SelectContent>
                                 </Select>
-                              </div>
+                              </div> */}
                             </div>
                             <Button onClick={updateMember}>保存</Button>
                           </DialogContent>
                         </Dialog>
                         <Dialog open={showResetModal} onOpenChange={setShowResetModal}>
                           <DialogTrigger asChild>
-                            <Button variant="outline">重置密码</Button>
+                            <Button variant="link">重置密码</Button>
                           </DialogTrigger>
                           <DialogContent>
                             <DialogHeader>

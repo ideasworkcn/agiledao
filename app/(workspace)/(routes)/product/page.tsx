@@ -138,7 +138,7 @@ export default function ProductPage() {
     })
     .then(response => response.json())
     .then(() => {
-      setProjects(projects.filter(project => project.id !== projectId));
+      setProjects(projects?.filter(project => project.id !== projectId));
       toast({
         title: "产品｜项目删除成功",
         description: `产品 "${projectToDelete.name}" 已成功删除`,
@@ -190,9 +190,8 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
         <Select 
           onValueChange={(value) => setFilterStatus(value)} 
           defaultValue="所有"
-          className="w-full sm:w-24"
         >
-          <SelectTrigger className="bg-white border border-gray-300 text-gray-800 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent min-w-[120px] sm:min-w-0">
+          <SelectTrigger className="w-full sm:w-24 bg-white border border-gray-300 text-gray-800 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent min-w-[120px] sm:min-w-0">
             <SelectValue placeholder="选择状态" />
           </SelectTrigger>
           <SelectContent className="min-w-[120px]">
