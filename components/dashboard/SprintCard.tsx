@@ -154,7 +154,7 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
               {Array.isArray(backlogList) && backlogList.map((backlog: Backlog) => (
                 <div 
                   key={backlog.id} 
-                  className={`flex items-center justify-between p-2 rounded-lg transition-colors ${
+                  className={`text-sm flex items-center pl-2 justify-between  rounded-lg transition-colors ${
                     backlog.status === 'Done'
                       ? 'bg-green-50 dark:bg-green-900/20'
                       : backlog.status === 'In Progress'
@@ -162,7 +162,7 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
                       : 'bg-gray-50 dark:bg-gray-900/20'
                   }`}
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex-grow items-center gap-2">
                     <span className={`w-2 h-2 rounded-full ${
                       backlog.status === 'Done'
                         ? 'bg-green-500'
@@ -170,10 +170,18 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
                         ? 'bg-blue-500'
                         : 'bg-gray-500'
                     }`}></span>
-                    <span className="text-gray-800 dark:text-gray-200">{backlog.name}</span>
+                    <span className=" text-gray-800 dark:text-gray-200">{backlog.name}</span>
+                  </div>
+
+                  <div className="flex-2 items-center gap-2 w-28">
+                    {backlog.fzr && (
+                      <div className="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+                        负责人: {backlog.fzr}
+                      </div>
+                    )}
                   </div>
                   
-                  <div className="flex items-center gap-3">
+                  <div className="flex-3 items-center gap-3 ">
                     <div className="px-2 py-1 text-sm rounded-md bg-gray-100 dark:bg-gray-800">
                       <span className="text-gray-600 dark:text-gray-300">预估 </span>
                       <span className="font-medium text-gray-800 dark:text-gray-200">{backlog.estimate || 0}</span>

@@ -269,15 +269,15 @@ function Task() {
                         <div className="text-sm sm:text-base font-semibold text-gray-900 break-words flex-grow text-left py-1">
                           {backlog.name}
                         </div>
-                        <div className="flex items-center gap-2 justify-start ">
+                        <div className="flex items-center gap-2 justify-start w-48">
                           <div className="text-sm text-gray-500">负责人:</div>
-                          <div className="flex items-center">
+                          <div className="flex items-center w-18">
                             {backlog.fzr ? (
-                              <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600">
+                              <div className="inline-flex items-center justify-center w-14 h-8 rounded-full">
                                 {backlog.fzr}
                               </div>
                             ) : (
-                              <div className="inline-flex items-center justify-center w-14 h-8 rounded-full bg-gray-100 text-gray-400">
+                              <div className="inline-flex items-center justify-center w-14 h-8 rounded-full ">
                                 未指定
                               </div>
                             )}

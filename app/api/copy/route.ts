@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { ProductCopy } from '@/types/Model'
 import prisma from '@/lib/db'
 import { verifyToken } from '@/lib/auth'
+import moment from 'moment'
 
 // GET all copies for a topic
 export async function GET(
@@ -104,7 +105,7 @@ export async function POST(request: Request): Promise<Response> {
         title: body.title,
         intro: body.intro || '',
         status: '文案编辑中',
-        cjsj: new Date(),
+        cjsj: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),
         pxh: newPxh,
         content: body.content,
         md_content:''

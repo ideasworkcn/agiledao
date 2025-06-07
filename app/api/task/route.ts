@@ -27,7 +27,6 @@ export async function GET(request: NextRequest) {
       },
       include: {
         user_story: true,
-        task_hours: true,
       },
       orderBy: {
         px: "asc",

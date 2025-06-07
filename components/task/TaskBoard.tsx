@@ -543,7 +543,7 @@ export default function TaskBoard({
                           <div className="text-xs flex flex-row items-center justify-between font-medium pt-2 text-gray-500 dark:text-gray-400">
                             {editingTask?.id === task.id ? (
                               <>
-                                <div>
+                                <div className="">
                                   负责人：
                                   {localStorage.getItem("user_role") === "Scrum Master" ? (
                                     <select

@@ -450,7 +450,7 @@ function NotionPage() {
           "topic_id":topicId,
           "status":"文案编辑中",
           "script_num":0,
-          "cjsj":new Date(),
+          "cjsj": new Date().toISOString().split('T')[0],
           "content": JSON.stringify(novelcopy)
         }
         const token = localStorage.getItem('token')

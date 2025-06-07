@@ -13,7 +13,6 @@ export async function GET(
       where: { id: params.id },
       include: {
         user_story: true,
-        task_hours: true,
       },
     });
 
