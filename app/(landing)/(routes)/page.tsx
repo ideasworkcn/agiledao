@@ -69,7 +69,7 @@ export default function LandingPage() {
               通过<span className="text-blue-600 dark:text-blue-500"> 敏捷之道 </span>提升团队效率
             </h1>
             <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 text-center mb-10 max-w-2xl mx-auto">
-              简约高效的 Scrum 方法论工具，为您的产品开发注入新活力
+              简约高效的 Scrum 方法论工具，为您的产品项目开发注入新活力
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
               <Link href="/workspace">
@@ -96,7 +96,7 @@ export default function LandingPage() {
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">全面的产品功能</h2>
             <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              一站式敏捷项目管理平台，满足产品项目开发全生命周期需求
+              轻量化敏捷项目管理平台，满足产品项目开发全生命周期需求
             </p>
           </div>
           
@@ -117,15 +117,15 @@ export default function LandingPage() {
                 <Card className="border-0 shadow-lg dark:bg-gray-800">
                   <CardContent className="p-6">
                     <div className="flex flex-col gap-8">
-                      <div className="flex items-center gap-4">
-                        <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-full">
+                      <div className="flex items-center space-x-4 px-2">
+                        <div className="bg-blue-50/50 dark:bg-blue-900/20 p-3 rounded-lg">
                           {React.cloneElement(feature.icon, { 
-                            className: "h-6 w-6 text-blue-600 dark:text-blue-400" 
+                            className: "h-5 w-5 text-blue-600 dark:text-blue-400" 
                           })}
                         </div>
                         <div>
-                          <h3 className="text-2xl font-semibold">{feature.title}</h3>
-                          <p className="text-gray-600 dark:text-gray-300 mt-2">
+                          <h3 className="text-lg font-semibold">{feature.title}</h3>
+                          <p className="text-sm text-muted-foreground">
                             {feature.description}
                           </p>
                         </div>
