@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import prisma from '@/lib/db';
+import { cookies } from 'next/headers';
+import { verifyToken } from '@/lib/auth';
+
 
 export async function GET(
   request: Request,
@@ -34,6 +37,38 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   try {
+    const token = cookies().get('token')?.value;
+    const session = token ? await verifyToken(token) : null;
+    
+    if (!session) {
+      return NextResponse.json(
+        { message: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
+    // 获取当前任务以检查权限
+    const currentTask = await prisma.task.findUnique({
+      where: { id: params.id },
+      select: {
+        member_id: true
+      }
+    });
+
+    if (!currentTask) {
+      return NextResponse.json(
+        { message: "Task not found" },
+        { status: 404 }
+      );
+    }
+
+    // 检查是否是任务的执行者
+    if (currentTask.member_id !== session.user_id) {
+      return NextResponse.json(
+        { message: "You can only delete tasks assigned to you" },
+        { status: 403 }
+      );
+    }
 
     const deletedTask = await prisma.task.delete({
       where: { id: params.id },

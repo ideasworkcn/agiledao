@@ -253,7 +253,7 @@ function Task() {
                       <div className="flex flex-col sm:flex-row lg:flex-row space-y-2 sm:space-y-0 lg:space-y-0 sm:space-x-4 lg:space-x-6 flex-grow">
                         <div className="flex items-center justify-start w-full sm:w-auto">
                           <div className="font-medium text-gray-700 text-sm sm:text-base w-28 flex justify-between items-center">
-                            <div className="text-xs w-16">BACKLOG #</div> 
+                            <div className="text-xs w-20">BACKLOG #</div> 
                             <div className="pr-4">{backlog.number}</div> 
                           </div>
                           <span className={`inline-flex items-center justify-center rounded-md text-xs font-medium ring-1 ring-inset ml-2 w-28 px-2 py-1 ${

@@ -11,7 +11,8 @@
     "migrate": "prisma migrate dev",
     "generate": "prisma generate",
     "studio": "prisma studio",
-    "test": "jest"
+    "test": "jest",
+    "analyze": "ANALYZE=true next build"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^17.0.0",
@@ -77,6 +78,7 @@
   },
   "devDependencies": {
     "@jest/types": "^29.6.3",
+    "@next/bundle-analyzer": "^15.3.3",
     "@types/bcryptjs": "^2.4.6",
     "@types/jest": "^29.5.14",
     "@types/node": "^20.17.30",

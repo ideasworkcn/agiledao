@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/db';
 
+
 export async function PUT(request: Request) {
   try {
     const tasks = await request.json();
-    
+
     // Validate input
     if (!Array.isArray(tasks)) {
       return NextResponse.json(

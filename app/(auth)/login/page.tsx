@@ -103,30 +103,30 @@ export default function LoginPage() {
   return (
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold text-center">Login</CardTitle>
+          <CardTitle className="text-2xl font-bold text-center">登陆</CardTitle>
           <CardDescription className="text-center">
-            Enter your credentials to access your account
+            请输入您的账号密码以登录
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">账号</Label>
               <Input
                 id="email"
-                type="email"
-                placeholder="Enter your email"
+                // type="email"
+                placeholder="请输入您的微信账号或电话"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">密码</Label>
               <Input
                 id="password"
                 type="password"
-                placeholder="Enter your password"
+                placeholder="请输入您的密码"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -137,10 +137,10 @@ export default function LoginPage() {
               {loading ? 'Logging in...' : 'Login'}
             </Button>
             <div className="text-center text-sm">
-            Don&apos;t have an account?{' '}
-              <Link href="/register" className="text-primary hover:underline">
-                Register here
-              </Link>
+              还没有账号？{' '}
+              <Button variant="link" className="font-bold" onClick={() => window.location.href = '/register'}>
+                点击注册
+              </Button>
             </div>
           </form>
         </CardContent>

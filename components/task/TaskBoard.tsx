@@ -73,7 +73,13 @@ export default function TaskBoard({
     if (!destination) {
       return;
     }
-
+    // 检查操作人是否有修改权限，除了 Scrum Master 之外的用户，只有本人可以修改
+    const isScrumMaster = localStorage.getItem("user_role") === "Scrum Master";
+    const isme = editingTask?.member_id === localStorage.getItem("user_id");
+    if (isScrumMaster || isme) {
+      toast({ title: "您没有修改权限", variant: "destructive" });
+      return;
+    }
     // 如果拖拽前后位置和状态都相同，直接返回
     if (source.droppableId === destination.droppableId && source.index === destination.index) {
       return;
@@ -408,11 +414,12 @@ export default function TaskBoard({
       fetch(`/api/task/${task.id}`, {
         method: 'DELETE',
       })
-      .then(response => {
+      .then(async response => {
         if (!response.ok) {
-          throw new Error('Failed to delete task');
+          // 解析错误响应
+          const errorData = await response.json();
+          throw new Error(errorData.message || 'Failed to delete task');
         }
-        console.log("Task deleted successfully!");
         const updateBacklogTasks = (prevBacklogList: UserStory[]): UserStory[] => {
           return prevBacklogList.map(backlog => {
             return {
@@ -422,9 +429,19 @@ export default function TaskBoard({
           });
         };
         setBacklogList(updateBacklogTasks(backlogList));
+        toast({
+          title: "删除成功",
+          variant: "default"
+        });
       })
       .catch(error => {
         console.error('Error deleting task:', error);
+        toast({
+          title: "删除失败",
+          // 显示后端返回的具体错误信息
+          description: "只能删除分配给自己的任务",
+          variant: "destructive"
+        });
       });
     }
   };
@@ -528,19 +545,25 @@ export default function TaskBoard({
                               <>
                                 <div>
                                   负责人：
-                                  <select
-                                    value={editingTask?.member_id || ""}
-                                    onChange={handleAssignerChange}
-                                    onClick={(event) => event.stopPropagation()}
-                                    className="border rounded px-2 py-1 text-sm"
-                                  >
-                                    <option value="">选择负责人</option>
-                                    {Array.isArray(userList) && userList.map((user) => (
-                                      <option key={user.id} value={user.id}>
-                                        {user.name || "未知用户"}
-                                      </option>
-                                    ))}
-                                  </select>
+                                  {localStorage.getItem("user_role") === "Scrum Master" ? (
+                                    <select
+                                      value={editingTask?.member_id || ""}
+                                      onChange={handleAssignerChange}
+                                      onClick={(event) => event.stopPropagation()}
+                                      className="border rounded px-2 py-1 text-sm"
+                                    >
+                                      <option value="">选择负责人</option>
+                                      {Array.isArray(userList) && userList.map((user) => (
+                                        <option key={user.id} value={user.id}>
+                                          {user.name || "未知用户"}
+                                        </option>
+                                      ))}
+                                    </select>
+                                  ) : (
+                                    <span className="text-gray-600">
+                                      {userList?.find(user => user.id === editingTask?.member_id)?.name || "未分配"}
+                                    </span>
+                                  )}
                                 </div>
                                 <div className="items-center hidden xl:flex">
                                   <div className="ml-2">

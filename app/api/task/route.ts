@@ -185,7 +185,7 @@ export async function PUT(request: NextRequest) {
     // If not Scrum Master, check if user is assigned to the task
     if (!isScrumMaster && currentTask.member_id !== (await session)?.user_id) {
       return NextResponse.json(
-        { message: "You can only modify tasks assigned to you" },
+        { message: "您只能修改分配给您的任务" },
         { status: 403 }
       );
     }

@@ -47,51 +47,51 @@ export default function RegisterPage() {
   return (
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold text-center">Register</CardTitle>
+          <CardTitle className="text-2xl font-bold text-center">注册</CardTitle>
           <CardDescription className="text-center">
-            Create a new account
+            创建试用账号
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleRegister} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="name">Name</Label>
+              <Label htmlFor="name">姓名</Label>
               <Input
                 id="name"
                 type="text"
-                placeholder="Enter your name"
+                placeholder="请输入姓名"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="position">Position</Label>
+              <Label htmlFor="position">职位</Label>
               <Input
                 id="position"
                 type="text"
-                placeholder="Enter your position"
+                placeholder="请输入您的职位"
                 value={position}
                 onChange={(e) => setPosition(e.target.value)}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">账号</Label>
               <Input
                 id="email"
-                type="email"
-                placeholder="Enter your email"
+                // type="email"
+                placeholder="请输入您的微信或电话"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">密码</Label>
               <Input
                 id="password"
                 type="password"
-                placeholder="Enter your password"
+                placeholder="请输入您的密码"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -99,12 +99,12 @@ export default function RegisterPage() {
             </div>
             {error && <p className="text-sm text-red-500">{error}</p>}
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Registering...' : 'Register'}
+              {loading ? '注册中...' : '注册'}
             </Button>
             <div className="text-center text-sm">
-              Already have an account?{' '}
+              已有账号？{' '}
               <Link href="/login" className="text-primary hover:underline">
-                Login here
+                点此登录
               </Link>
             </div>
           </form>
