@@ -37,7 +37,7 @@ const columns: Column[] = [
   { 
     key: "number", 
     name: "编号", 
-    width: "80px",
+    width: "40px",
     type: 'number'
   },
   {
@@ -55,7 +55,7 @@ const columns: Column[] = [
     editable: true,
     sortable: true,
     type: 'number',
-    width: "80px",
+    width: "40px",
   },
   {
     key: "estimate",
@@ -63,7 +63,7 @@ const columns: Column[] = [
     editable: true,
     sortable: true,
     type: 'number',
-    width: "100px",
+    width: "40px",
   },
   {
     key: "howtodemo",
@@ -77,7 +77,7 @@ const columns: Column[] = [
     key: "fzr",
     name: "负责人",
     editable: true,
-    width: "80px",
+    width: "40px",
     resizable: true,
     type: 'string'
   },
@@ -209,28 +209,28 @@ function BacklogContent() {
             <span className="w-full sm:w-auto mt-2 sm:mt-0">产品待办列表</span>
           </div>
         </h1>
-        <div className="bg-gray-50 rounded-2xl shadow-sm py-4 ">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-2">
+        <div className="bg-card rounded-lg border shadow-sm p-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <Input
-              className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200 transition duration-200"
               type="text"
               value={filterId}
               onChange={(e) => setFilterId(e.target.value)}
               placeholder="编号"
+              className="w-full"
             />
             <Input
-              className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200 transition duration-200"
               type="text"
               value={filterName}
               onChange={(e) => setFilterName(e.target.value)}
               placeholder="用户故事"
+              className="w-full"
             />
             <Select
               value={filterFeature}
               onValueChange={(value) => setFilterFeature(value)}
             >
-              <SelectTrigger className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200 transition duration-200">
-                <SelectValue placeholder="Feature" />
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="功能特性" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">全部功能</SelectItem>
@@ -245,7 +245,7 @@ function BacklogContent() {
               value={filterStatus}
               onValueChange={(value) => setFilterStatus(value)}
             >
-              <SelectTrigger className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200 transition duration-200">
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="状态" />
               </SelectTrigger>
               <SelectContent>
@@ -259,7 +259,7 @@ function BacklogContent() {
             </Select>
           </div>
         </div>
-        <div className="bg-white rounded-2xl shadow-sm overflow-hidden px-2 py-8">
+        <div className="bg-white rounded-2xl shadow-sm overflow-hidden px-2 py-2">
           <EditableDataGrid
             columns={columns}
             rows={filteredRows}

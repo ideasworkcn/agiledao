@@ -53,7 +53,7 @@ function ChooseBacklog({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline" className="bg-blue-500 text-white hover:bg-blue-600">
+        <Button variant="default" className="">
           选择待办事项
         </Button>
       </DialogTrigger>

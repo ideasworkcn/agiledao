@@ -256,7 +256,7 @@ function SprintManagement() {
             
           />
           <main className="flex-1 p-4 md:p-6">
-          <div className="grid gap-4 md:gap-6">
+          <div className="grid gap-4 md:gap-4">
             {(!sprint?.id || sprintList.length === 0) ? (
                   <div className="flex flex-col items-center justify-center h-full text-gray-500">
                     <div className="text-2xl font-semibold mb-2">没有阶段 Sprint</div>

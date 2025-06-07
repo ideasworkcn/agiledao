@@ -134,59 +134,57 @@ function SprintBacklog({
   return (
     <div className="grid gap-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold">Sprint Backlog</h3>
+        <h3 className="text-lg font-semibold">待办｜Backlog</h3>
         <ChooseBacklog
           sprint={sprint}
           backlogList={backlogList}
           addBacklogToSprint={addBacklogToSprint}
         />
       </div>
-      <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-        <table className="w-full">
+      <div className="border rounded-md">
+        <table className="w-full caption-bottom text-sm">
           <thead>
-            <tr className="bg-gray-50 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-              <th className="px-6 py-3">编号</th>
-              <th className="px-6 py-3">用户故事｜待办事项</th>
-              <th className="px-6 py-3 hidden xl:table-cell">人天</th>
-              <th className="px-6 py-3 hidden xl:table-cell">如何演示</th>
-              <th className="px-6 py-3">负责人</th>
-              <th className="px-6 py-3">状态</th>
-              <th className="px-6 py-3">操作</th>
+            <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+              <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">编号</th>
+              <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">用户故事｜待办事项</th>
+              <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground hidden xl:table-cell">人天</th>
+              <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground hidden xl:table-cell">如何演示</th>
+              <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">负责人</th>
+              <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">状态</th>
+              <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">操作</th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody>
             {sprintBacklogList.map((row) => (
-              <tr key={row.id} className="hover:bg-gray-50">
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                 <div className="w-8 inline-block ">{row.number}</div>
+              <tr key={row.id} className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                <td className="p-2 align-middle text-sm">
+                  <div className="w-8 pl-2">{row.number}</div>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td className="p-2 align-middle text-sm">
                   {row.name}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden xl:table-cell">
+                <td className="p-2 align-middle text-sm hidden xl:table-cell">
                   {row.estimate}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden xl:table-cell">
+                <td className="p-2 align-middle text-sm hidden xl:table-cell">
                   {row.howtodemo}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden xl:table-cell">
+                <td className="p-2 align-middle text-sm">
                   {row.fzr}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className={
-                    `px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                      row.status === "Done" ? "bg-green-100 text-green-800" :
-                      row.status === "In Progress" ? "bg-yellow-100 text-yellow-800" :
-                      row.status === "To Do" ? "bg-blue-100 text-blue-800" : ""
-                    }`
-                  }>
+                <td className="p-2 align-middle">
+                  <span className={`inline-block min-w-[80px] text-center px-2 py-1 text-xs font-medium rounded-full ${
+                    row.status === "Done" ? "bg-green-100 text-green-800" :
+                    row.status === "In Progress" ? "bg-yellow-100 text-yellow-800" :
+                    row.status === "To Do" ? "bg-blue-100 text-blue-800" : ""
+                  }`}>
                     {row.status}
                   </span>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                <td className="p-2 align-middle">
                   <button
-                    className="text-red-600 hover:text-red-900"
                     onClick={() => deleteBacklogFromSprint(sprint.id, row.id)}
+                    className="text-sm font-medium text-destructive hover:text-destructive/90"
                   >
                     移除
                   </button>

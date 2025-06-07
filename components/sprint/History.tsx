@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Sprint } from "@/types/Model"; 
+import { Button } from "@/components/ui/button";
 
 interface HistoryProps {
   sprintList: Sprint[];
@@ -16,12 +17,13 @@ function History({ sprintList, getSprintById, productId, createSprint }: History
       <div className="flex h-full flex-col p-4">
         <h3 className="mb-4 text-lg md:text-xl font-semibold text-gray-900">项目阶段计划</h3>
         <div className="space-y-3">
-          <button
+          <Button
             onClick={() => createSprint(productId)}
-            className="w-full rounded-md bg-blue-500 py-2 text-sm font-medium text-white active:bg-blue-600 transition-colors hover:bg-blue-600"
+            className="w-full"
+            variant="default"
           >
             添加阶段 Sprint
-          </button>
+          </Button>
           {Array.isArray(sprintList) && sprintList.length > 0 ? (
             sprintList.map((sprint: Sprint) => (
               <div

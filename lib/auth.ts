@@ -24,7 +24,7 @@ export const generateToken = async (user_id: string, role: string, email: string
   })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
-    .setExpirationTime('8h')
+    .setExpirationTime('7d')
     .sign(secret)
 }
 

@@ -193,9 +193,9 @@ function Task() {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button
-                          variant="outline"
+                          variant="default"
                           size="lg"
-                          className="bg-blue-500 text-white hover:bg-blue-600 transition-all duration-200 w-56 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                          className=""
                         >
                           切换项目阶段｜Sprint
                         </Button>
@@ -252,16 +252,16 @@ function Task() {
                     <div className="flex flex-col lg:flex-row w-full text-left items-start justify-between">
                       <div className="flex flex-col sm:flex-row lg:flex-row space-y-2 sm:space-y-0 lg:space-y-0 sm:space-x-4 lg:space-x-6 flex-grow">
                         <div className="flex items-center justify-start w-full sm:w-auto">
-                          <div className="font-medium text-gray-700 text-sm sm:text-base w-32 flex justify-between items-center">
+                          <div className="font-medium text-gray-700 text-sm sm:text-base w-28 flex justify-between items-center">
                             <div className="text-xs w-16">BACKLOG #</div> 
-                            <div className="w-16 text-right pr-4">{backlog.number}</div> 
+                            <div className="pr-4">{backlog.number}</div> 
                           </div>
-                          <span className={`text-xs sm:text-sm font-medium px-2 py-1 rounded-full ml-2 w-28 text-center ${
-                            backlog.status === 'In Progress' 
-                              ? 'bg-orange-100 text-orange-700'
+                          <span className={`inline-flex items-center justify-center rounded-md text-xs font-medium ring-1 ring-inset ml-2 w-28 px-2 py-1 ${
+                            backlog.status === 'In Progress'
+                              ? 'bg-orange-50 text-orange-700 ring-orange-600/20'
                               : backlog.status === 'Done'
-                              ? 'bg-green-100 text-green-700'
-                              : 'bg-blue-100 text-blue-700'
+                              ? 'bg-green-50 text-green-700 ring-green-600/20' 
+                              : 'bg-blue-50 text-blue-700 ring-blue-600/20'
                           }`}>
                             {backlog.status}
                           </span>
@@ -270,23 +270,32 @@ function Task() {
                           {backlog.name}
                         </div>
                         <div className="flex items-center gap-2 justify-start ">
-                          <div className={`mr-8 text-xs sm:text-sm font-medium text-white px-3 py-1 rounded-full text-center w-20 ${getProgressColor( calculateCompletionPercentage(backlog.tasks))} shadow-md`}>
+                          <div className={`w-12  inline-flex items-center justify-center rounded-md text-xs font-medium ring-1 ring-inset px-2.5 py-0.5 ${
+                            calculateCompletionPercentage(backlog.tasks) === 100
+                              ? 'bg-green-50 text-green-700 ring-green-600/20'
+                              : calculateCompletionPercentage(backlog.tasks) >= 75
+                              ? 'bg-blue-50 text-blue-700 ring-blue-600/20'
+                              : calculateCompletionPercentage(backlog.tasks) >= 50
+                              ? 'bg-yellow-50 text-yellow-700 ring-yellow-600/20'
+                              : 'bg-red-50 text-red-700 ring-red-600/20'
+                          }`}>
                             {calculateCompletionPercentage(backlog.tasks)}%
                           </div>
                         </div>
                       </div>
                       <div className="mt-3 lg:mt-0 w-full sm:w-auto">
-                      <a
-                          href="#"
+                      <Button
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
                             finishBacklog(backlog);
                           }}
-                          className="bg-blue-500 text-white hover:bg-blue-600 transition-colors duration-200 text-xs w-full sm:w-auto inline-block text-center py-2 px-4 rounded mx-4"
+                          variant="default"
+                          size="sm"
+                          className="w-full sm:w-auto mx-4"
                         >
                           完成待办｜Backlog
-                        </a>
+                        </Button>
                       </div>
                     </div>
                   </AccordionTrigger>

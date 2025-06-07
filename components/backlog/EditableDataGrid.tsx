@@ -158,13 +158,13 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full">
-        <thead className="bg-gray-100">
+      <table className="w-full border-collapse">
+        <thead>
           <tr>
             {columns.map((col) => (
               <th
                 key={col.key.toString()}
-                className={`cursor-pointer text-left py-3 px-4 font-semibold text-gray-700 border-b border-gray-200 ${
+                className={`h-8 px-2 text-xs font-medium text-muted-foreground border-b cursor-pointer text-left ${
                   col.key === 'number' || col.key === 'name' || col.key === 'status' || col.key === 'importance'
                     ? ''
                     : 'hidden md:table-cell'
@@ -186,11 +186,14 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
         </thead>
         <tbody>
           {sortedRows.map((row, rowIndex) => (
-            <tr key={rowIndex} className="hover:bg-gray-50 transition-colors duration-150">
+            <tr 
+              key={rowIndex} 
+              className="hover:bg-muted/50 data-[state=selected]:bg-muted"
+            >
               {columns.map((col) => (
                 <td
                   key={col.key.toString()}
-                  className={`py-3 px-4 ${
+                  className={`p-2 align-middle text-sm ${
                     col.key === 'number' || col.key === 'name' || col.key === 'status' ||  col.key === 'importance'
                       ? ''
                       : 'hidden md:table-cell'
@@ -200,7 +203,7 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
                   {col.editable ? (
                     renderEditableField(col, rowIndex, row)
                   ) : (
-                    <span className="text-gray-700">{renderCellContent(col, row)}</span>
+                    <span className="text-foreground">{renderCellContent(col, row)}</span>
                   )}
                 </td>
               ))}

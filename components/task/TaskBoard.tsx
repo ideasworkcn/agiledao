@@ -436,15 +436,11 @@ export default function TaskBoard({
           <Droppable key={status} droppableId={status}>
             {(provided, snapshot) => (
               <div
-                className={`w-1/3 ${
-                  status === "To Do"
-                    ? "bg-blue-100"
-                    : status === "In Progress"
-                    ? "bg-orange-100"
-                    : "bg-green-100"
-                } px-4 py-2 rounded-md transition-all duration-200 ${
-                  snapshot.isDraggingOver ? "ring-2 ring-blue-500" : ""
-                }`}
+                className={`w-1/3 bg-white border rounded-lg shadow-sm p-4 ${
+                  snapshot.isDraggingOver 
+                    ? "ring-2 ring-primary/20 bg-muted" 
+                    : "hover:shadow-md"
+                } transition-all duration-200`}
                 ref={provided.innerRef}
                 {...provided.droppableProps}
               >
@@ -461,7 +457,7 @@ export default function TaskBoard({
                         ref={provided.innerRef}
                         {...provided.draggableProps}
                         {...provided.dragHandleProps}
-                        className={`bg-white p-4 rounded-lg shadow-sm mb-4 hover:shadow-md transition-all duration-200 ${
+                        className={`bg-white border border-gray-600 p-4 rounded-lg shadow-sm mb-4 hover:shadow-md transition-all duration-200 ${
                           snapshot.isDragging ? "ring-2 ring-blue-500 scale-105" : ""
                         }`}
                       >
@@ -621,10 +617,10 @@ export default function TaskBoard({
                 {provided.placeholder}
                 {status === "To Do" && (
                     <Button
-                      variant="outline"
+                      variant="default"
                       size="sm"
                       onClick={() => addTodoTask(filterTasksByStatus(status))}
-                      className="w-full mt-2 bg-blue-50 text-blue-700 hover:bg-blue-300 hover:text-blue-800 transition-colors duration-200 font-medium flex items-center justify-center"
+                      className="w-full mt-2 "
                     >
                       <PlusIcon className="w-4 h-4 mr-2" />
                       <span>添加任务</span>

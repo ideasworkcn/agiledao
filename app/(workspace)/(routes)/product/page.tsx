@@ -10,6 +10,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Badge } from "@/components/ui/badge"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { useToast } from "@/hooks/use-toast"
 import {
@@ -21,7 +22,7 @@ import {
 } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import AuthGuard from '@/components/AuthGuard';
-import { Calendar, Tag, User,FileText,ListChecks,ClipboardList,BarChart2,Clock, FileArchiveIcon } from "lucide-react";
+import { Calendar, Tag, User,FileText,ListChecks,ClipboardList,BarChart2,Clock, FileArchiveIcon, DeleteIcon, EditIcon, Delete } from "lucide-react";
 
 import { useState, useEffect } from "react";
 import { Product } from "@/types/Model";
@@ -204,7 +205,7 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
 
         <Button 
           onClick={openCreateModal} 
-          className="whitespace-nowrap bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm transition-all duration-200 hover:shadow-md"
+          className="whitespace-nowrap bg-gray-700 hover:bg-gray-900 text-white font-semibold rounded-lg shadow-sm transition-all duration-200 hover:shadow-md"
         >
           创建产品或项目
         </Button>
@@ -225,130 +226,109 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
         filteredProjects.map((project: any) => (
 <Card
   key={project.id}
-  className="bg-white shadow-sm hover:shadow-lg transition-all duration-200 rounded-xl border border-gray-200 overflow-hidden"
+  className="hover:shadow-md transition-shadow border rounded-lg"
 >
-  <CardHeader className="bg-gradient-to-r bg-blue-600  text-white p-4">
-    <div className="flex justify-between items-start gap-3">
+  <CardHeader className="pb-2">
+    <div className="flex justify-between items-start">
       <div className="flex-1">
-        <CardTitle className="text-xl font-bold hover:text-blue-100 transition-colors cursor-pointer">
-          {project.name}
+        <CardTitle className="text-lg">
+          <Button 
+            variant="link"
+            className="p-0 text-left font-semibold text-lg h-auto"
+          >
+            {project.name}
+          </Button>
         </CardTitle>
-        <CardDescription className="text-blue-50 text-sm line-clamp-2 mt-2">
+        <CardDescription className="text-sm text-muted-foreground line-clamp-2 mt-1">
           {project.description}
         </CardDescription>
       </div>
-      <div
-        className={`px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap ${
-          project.status === "进行中"
-            ? "bg-yellow-100 text-yellow-800"
-            : project.status === "已完成"
-            ? "bg-green-100 text-green-800"
-            : project.status === "未开始"
-            ? "bg-gray-100 text-gray-800"
-            : project.status === "已暂停"
-            ? "bg-orange-100 text-orange-800"
-            : project.status === "已终止"
-            ? "bg-red-100 text-red-800"
-            : "bg-purple-100 text-purple-800"
-        }`}
-      >
+      <Badge variant="outline">
         {project.status}
-      </div>
+      </Badge>
     </div>
   </CardHeader>
-  
-  <CardContent className="p-4">
-    <div className="grid grid-cols-2 gap-3">
-      <div className="flex items-center text-gray-700">
-        <Tag className="h-5 w-5 mr-2 text-blue-500" />
-        <span className="truncate font-medium" title={project.tags}>{project.tags || "未设置标签"}</span>
+
+  <CardContent className="space-y-4">
+    <div className="grid grid-cols-2 gap-3 text-sm">
+      <div className="flex items-center gap-2">
+        <Tag className="h-4 w-4" />
+        <span className="truncate" title={project.tags}>{project.tags || "未设置标签"}</span>
       </div>
-      <div className="flex items-center text-gray-700">
-        <User className="h-5 w-5 mr-2 text-blue-500" />
-        <span className="truncate font-medium">{project.manager}</span>
+      <div className="flex items-center gap-2">
+        <User className="h-4 w-4" />
+        <span className="truncate">{project.manager}</span>
       </div>
-      <div className="flex items-center text-gray-700">
-        <Calendar className="h-5 w-5 mr-2 text-blue-500" />
+      <div className="flex items-center gap-2">
+        <Calendar className="h-4 w-4" />
         <span className="truncate">{project.start_date || "未设置"}</span>
       </div>
-      <div className="flex items-center text-gray-700">
-        <Calendar className="h-5 w-5 mr-2 text-blue-500" />
+      <div className="flex items-center gap-2">
+        <Calendar className="h-4 w-4" />
         <span className="truncate">{project.due_date || "未设置"}</span>
       </div>
     </div>
 
-    <div className="mt-4 flex justify-between gap-2">
-      <div className="grid grid-cols-4 gap-2 flex-1">
-            {[
-              { icon: FileText, label: '文档', path: 'notion', color: 'text-purple-500' },
-              { icon: ListChecks, label: '需求', path: 'userstory', color: 'text-blue-500' },
-              { icon: ClipboardList, label: '待办', path: 'backlog', color: 'text-green-500' },
-              { icon: Calendar, label: '阶段', path: 'sprint', color: 'text-orange-500' },
-              { icon: FaTasks, label: '任务', path: 'task', color: 'text-red-500' },
-              { icon: BarChart2, label: '报表', path: 'dashboard', color: 'text-indigo-500' },
-              { icon: Clock, label: '工时', path: 'worklog/user', color: 'text-teal-500' },
-              { icon: FileArchiveIcon, label: '附件', path: 'mediaLibrary', color: 'text-pink-500' },
-            ].map(({ icon: Icon, label, path, color }) => (
-              <Button
-                key={path}
-                variant="outline"
-                size="sm"
-                onClick={() => window.location.href = `/${path}?product_id=${project.id}`}
-                className="flex items-center gap-2 text-gray-900 hover:bg-gray-50 border-gray-200"
-              >
-                <Icon className={`w-4 h-4 ${color}`} />
-                {label}
-              </Button>
-          ))}
-      </div>
+    <div className="grid grid-cols-4 gap-2">
+      {[
+        { icon: FileText, label: '文档', path: 'notion' },
+        { icon: ListChecks, label: '需求', path: 'userstory' },
+        { icon: ClipboardList, label: '待办', path: 'backlog' },
+        { icon: Calendar, label: '阶段', path: 'sprint' },
+        { icon: FaTasks, label: '任务', path: 'task' },
+        { icon: BarChart2, label: '报表', path: 'dashboard' },
+        { icon: Clock, label: '工时', path: 'worklog/user' },
+        { icon: FileArchiveIcon, label: '附件', path: 'mediaLibrary' },
+      ].map(({ icon: Icon, label, path }) => (
+        <Button
+          key={path}
+          variant="outline"
+          size="sm"
+          onClick={() => window.location.href = `/${path}?product_id=${project.id}`}
+          className="flex items-center gap-2"
+        >
+          <Icon className="h-4 w-4" />
+          {label}
+        </Button>
+      ))}
     </div>
   </CardContent>
 
-  <CardFooter className="p-2  flex justify-between items-center">
-    <div className="">
-      <Dialog>
-        <DialogTrigger asChild>
+  <CardFooter className="flex justify-between gap-2 ">
+    <Dialog>
+      <DialogTrigger asChild>
+      <Button  
+       variant="ghost" size="sm">
+        <DeleteIcon></DeleteIcon>
+       </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>确认删除</DialogTitle>
+          <DialogDescription>您确定要删除这个产品吗？此操作无法撤销。</DialogDescription>
+        </DialogHeader>
+        <div className="flex justify-end gap-2">
           <Button
-            variant="link"
+            variant="outline"
             size="sm"
-            className="text-red-600"
+            onClick={() => handleDeleteProject(project.id)}
           >
-            删除
+            确认删除
           </Button>
-        </DialogTrigger>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>确认删除</DialogTitle>
-            <DialogDescription>您确定要删除这个产品吗？此操作无法撤销。</DialogDescription>
-          </DialogHeader>
-          <div className="flex justify-end gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => handleDeleteProject(project.id)}
-              className="text-red-600 hover:bg-red-50 border-red-200"
-            >
-              确认删除
-            </Button>
-            <DialogClose asChild>
-              <Button variant="outline" size="sm">取消</Button>
-            </DialogClose>
-          </div>
-        </DialogContent>
-      </Dialog>
-    </div>
-    <div>
-    <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => openEditModal(project)}
-        className="text-blue-600 hover:bg-blue-50 border-blue-200"
-      >
-        编辑
-      </Button>
-    </div>
-
+          <DialogClose asChild>
+            <Button variant="outline" size="sm">取消</Button>
+          </DialogClose>
+        </div>
+      </DialogContent>
+    </Dialog>
     
+    <Button
+      variant="ghost"
+      size="sm"
+      onClick={() => openEditModal(project)}
+    >
+      <EditIcon></EditIcon>
+    </Button>
   </CardFooter>
 </Card>
         ))
