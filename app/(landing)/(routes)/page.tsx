@@ -1,15 +1,68 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { CheckCircle, Users, Zap, TrendingUp, Gauge, Clock, Package, FileText, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 
 export default function LandingPage() {
-  
+  const features = [
+    {
+      id: "dashboard",
+      title: "数据仪表盘",
+      icon: <Gauge />,
+      description: "可视化项目进展与团队表现，支持决策优化",
+      image: "dashboard.png"
+    },
+    {
+      id: "product",
+      title: "产品管理",
+      icon: <Package />,
+      description: "创建并管理产品开发全流程，确保项目高效推进",
+      image: "project.png"
+    },
+    {
+      id: "doc",
+      title: "文档管理",
+      icon: <FileText />,
+      description: "AI辅助产品文档撰写，提升文档质量与创建效率",
+      image: "doc.png"
+    },
+    {
+      id: "story",
+      title: "用户故事地图",
+      icon: <CheckCircle />,
+      description: "直观规划用户旅程与产品功能，明确开发方向",
+      image: "userstory.png"
+    },
+    {
+      id: "backlog",
+      title: "产品待办",
+      icon: <Zap />,
+      description: "智能优先级排序，聚焦最具价值的开发任务",
+      image: "backlog.png"
+    },
+    {
+      id: "sprint",
+      title: "Sprint 迭代管理",
+      icon: <Clock />,
+      description: "科学规划迭代周期，确保高质量按时交付",
+      image: "task.png"
+    },
+    {
+      id: "time",
+      title: "工时管理",
+      icon: <Clock />,
+      description: "科学记录与分析工作时间，优化资源分配",
+      image: "workhours.png"
+    }
+  ];
+
   return (
     <div className="flex-1 min-h-screen w-full bg-white dark:bg-gray-950">
       {/* Hero Section - Minimalist with clear value proposition */}
-      <section className="w-full py-24 lg:py-40 relative overflow-hidden">
+      <section className="w-full pt-20 relative overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-center mb-6">
@@ -35,8 +88,69 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-blue-50 to-indigo-50 -z-10 dark:from-gray-900 dark:to-gray-800"></div>
       </section>
 
-      {/* Core Features Section - Clean grid with focused content */}
-      <section id="features" className="w-full py-24  bg-gray-50  dark:bg-gray-950">
+
+
+      {/* Product Features Section */}
+      <section id="product-features" className="w-full py-24 bg-white dark:bg-gray-900">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">全面的产品功能</h2>
+            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              一站式敏捷项目管理平台，满足产品项目开发全生命周期需求
+            </p>
+          </div>
+          
+          <Tabs defaultValue={features[0].id} className="w-full">
+            <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 lg:grid-cols-7 h-auto">
+              {features.map((feature) => (
+                <TabsTrigger 
+                  key={feature.id} 
+                  value={feature.id}
+                  className="data-[state=active]:bg-blue-50 dark:data-[state=active]:bg-blue-900/20"
+                >
+                  {feature.title}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            {features.map((feature) => (
+              <TabsContent key={feature.id} value={feature.id}>
+                <Card className="border-0 shadow-lg dark:bg-gray-800">
+                  <CardContent className="p-6">
+                    <div className="flex flex-col gap-8">
+                      <div className="flex items-center gap-4">
+                        <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-full">
+                          {React.cloneElement(feature.icon, { 
+                            className: "h-6 w-6 text-blue-600 dark:text-blue-400" 
+                          })}
+                        </div>
+                        <div>
+                          <h3 className="text-2xl font-semibold">{feature.title}</h3>
+                          <p className="text-gray-600 dark:text-gray-300 mt-2">
+                            {feature.description}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="w-full">
+                        <AspectRatio ratio={16 / 9}>
+                          <img 
+                            src={`/${feature.image}`}
+                            alt={feature.title}
+                            className="-p-10 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 object-cover"
+                          />
+                        </AspectRatio>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            ))}
+          </Tabs>
+        </div>
+      </section>
+
+
+            {/* Core Features Section */}
+            <section id="features" className="w-full py-24 bg-gray-50 dark:bg-gray-950">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
@@ -78,30 +192,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Product Features - Clean minimal cards */}
-      <section id="product-features" className="w-full py-24 bg-white dark:bg-gray-900">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">全面的产品功能</h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              一站式敏捷管理平台，满足产品开发全生命周期需求
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <FeatureCard icon={<Package />} title="产品管理" description="创建并管理产品开发全流程，确保项目高效推进" />
-            <FeatureCard icon={<FileText />} title="文档管理" description="AI辅助产品文档撰写，提升文档质量与创建效率" />
-            <FeatureCard icon={<Users />} title="团队管理" description="灵活管理团队角色与权限，优化协作流程" />
-            <FeatureCard icon={<CheckCircle />} title="用户故事地图" description="直观规划用户旅程与产品功能，明确开发方向" />
-            <FeatureCard icon={<Zap />} title="产品待办" description="智能优先级排序，聚焦最具价值的开发任务" />
-            <FeatureCard icon={<Clock />} title="Sprint 迭代管理" description="科学规划迭代周期，确保高质量按时交付" />
-            <FeatureCard icon={<TrendingUp />} title="Sprint 任务管理" description="精细化任务跟踪，提升团队协作与完成率" />
-            <FeatureCard icon={<Clock />} title="工时管理" description="科学记录与分析工作时间，优化资源分配" />
-            <FeatureCard icon={<Gauge />} title="数据仪表盘" description="可视化项目进展与团队表现，支持决策优化" />
-          </div>
-        </div>
-      </section>
-
-      {/* Value Proposition - Clean, minimalist boxes */}
+      {/* Value Proposition Section */}
       <section id="why-scrum" className="w-full py-24 bg-gray-50 dark:bg-gray-950">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
@@ -133,7 +224,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonials - Elegant, minimal design */}
+      {/* Testimonials Section */}
       <section id="testimonials" className="w-full py-24 bg-white dark:bg-gray-900">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
@@ -159,7 +250,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA Section - Bold, clear call to action */}
+      {/* CTA Section */}
       <section className="w-full py-20 bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-700 dark:to-indigo-700">
         <div className="container mx-auto px-6">
           <div className="flex flex-col items-center max-w-2xl mx-auto text-center">
@@ -181,22 +272,6 @@ export default function LandingPage() {
   );
 }
 
-// Component for feature cards
-function FeatureCard({ icon, title, description }) {
-  return (
-    <Card className="border-0 shadow-sm hover:shadow-md transition-shadow duration-300 dark:bg-gray-800">
-      <CardContent className="flex flex-col items-center p-6">
-        <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-full mb-4">
-          {React.cloneElement(icon, { className: "h-6 w-6 text-blue-600 dark:text-blue-400" })}
-        </div>
-        <h3 className="text-lg font-semibold mb-2">{title}</h3>
-        <p className="text-center text-gray-600 dark:text-gray-300 text-sm">{description}</p>
-      </CardContent>
-    </Card>
-  );
-}
-
-// Component for value proposition cards
 function ValueCard({ title, description }) {
   return (
     <div className="bg-gray-50 dark:bg-gray-900 p-8 rounded-lg border border-gray-100 dark:border-gray-800">
@@ -206,7 +281,6 @@ function ValueCard({ title, description }) {
   );
 }
 
-// Component for testimonial cards
 function TestimonialCard({ quote, author }) {
   return (
     <Card className="border-0 shadow-sm dark:bg-gray-800">
