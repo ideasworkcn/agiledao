@@ -29,7 +29,6 @@ yarn-error.log*
 
 # vercel
 .vercel
-.env
 
 # typescript
 *.tsbuildinfo
@@ -38,3 +37,4 @@ node_modules
 config.json
 lib/license.ts
 lib/license.test.ts
+.env
