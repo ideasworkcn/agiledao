@@ -44,39 +44,46 @@ export default function TeamCard({ product }: TeamCardProps) {
       </CardHeader>
       <CardContent>
         <div className="space-y-1">
-          {teamMembers.map((member) => (
-            <div
-              key={member.id}
-              className="flex items-center justify-between rounded-lg bg-card hover:bg-accent/10 transition-colors"
-            >
-              <div className="flex items-center gap-2">
-                {/* <Avatar className="h-8 w-8">
-                  <AvatarImage src={`https://avatar.vercel.sh/${member.email}`} />
-                  <AvatarFallback>{member.name[0]}</AvatarFallback>
-                </Avatar> */}
-                <div className="flex flex-col">
-                  <span className="text-sm font-semibold">
-                    {member.name}
-                  </span>
-                  {member.role && (
-                    <span className="text-xs text-muted-foreground">
-                      {member.role}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="flex flex-col items-end">
-                  <span className="text-sm font-medium">{member.taskCount}</span>
-                  <span className="text-xs text-muted-foreground">任务数</span>
-                </div>
-                <div className="flex flex-col items-end">
-                  <span className="text-sm font-medium">{member.totalActualHours}</span>
-                  <span className="text-xs text-muted-foreground">工时(h)</span>
-                </div>
-              </div>
+          {teamMembers.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-8 text-center">
+              <span className="text-sm text-muted-foreground">
+                暂无参与成员
+              </span>
+              <span className="text-xs text-muted-foreground mt-1">
+                需要在任务中添加负责人
+              </span>
             </div>
-          ))}
+          ) : (
+            teamMembers.map((member) => (
+              <div
+                key={member.id}
+                className="flex items-center justify-between rounded-lg bg-card hover:bg-accent/10 transition-colors"
+              >
+                <div className="flex items-center gap-2">
+                  <div className="flex flex-col">
+                    <span className="text-sm font-semibold">
+                      {member.name}
+                    </span>
+                    {member.role && (
+                      <span className="text-xs text-muted-foreground">
+                        {member.role}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="flex flex-col items-end">
+                    <span className="text-sm font-medium">{member.taskCount}</span>
+                    <span className="text-xs text-muted-foreground">任务数</span>
+                  </div>
+                  <div className="flex flex-col items-end">
+                    <span className="text-sm font-medium">{member.totalActualHours}</span>
+                    <span className="text-xs text-muted-foreground">工时(h)</span>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
         </div>
       </CardContent>
     </Card>

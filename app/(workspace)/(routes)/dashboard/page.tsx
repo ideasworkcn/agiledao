@@ -99,6 +99,14 @@ function DashboardContent() {
         .then(response => response.json())
         .then((sprintList: Sprint[]) => {
           setSprintList(sprintList);
+          
+          // 当 sprintList 为空时,设置默认空值
+          if (sprintList.length === 0) {
+            setSprint({} as Sprint);
+            setCurrentSprint({} as Sprint);
+            return;
+          }
+
           const storedSprint = localStorage.getItem("currentSprint");
           const initialSprint = storedSprint 
             ? JSON.parse(storedSprint)
@@ -284,20 +292,26 @@ function DashboardContent() {
                         <div className="text-sm md:text-base text-gray-500 dark:text-gray-400">
                           <ActivityIcon className="w-4 h-4 md:w-5 md:h-5 inline-block mr-1" />
                           平均每人
-                          {Math.round(
-                            workloadData
-                              .map((item) => item.value)
-                              .filter((item) => item !== 0)
-                              .reduce((a, b) => a + b, 0) /
-                              workloadData.filter((item) => item.value !== 0).length
-                          )} h
+                          {workloadData.length > 0 && workloadData.some(item => item.value !== 0) ? (
+                            Math.round(
+                              workloadData
+                                .map((item) => item.value)
+                                .filter((item) => item !== 0)
+                                .reduce((a, b) => a + b, 0) /
+                                workloadData.filter((item) => item.value !== 0).length
+                            )
+                          ) : 0} h
                         </div>
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="">
-                      <PieChart
-                        workloadData={workloadData}
-                      />
+                      {workloadData.length > 0 ? (
+                        <PieChart workloadData={workloadData} />
+                      ) : (
+                        <div className="flex items-center justify-center h-[200px] text-gray-500">
+                          暂无工作负载数据
+                        </div>
+                      )}
                     </CardContent>
                   </Card>
               </div>
@@ -309,11 +323,26 @@ function DashboardContent() {
           
           {/* Sprint Card - Left Column */}
           <div className="col-span-1 lg:col-span-5 h-full">
-            <SprintCard
-              sprint={sprint}
-              backlogList={backlogList}
-              taskList={taskList}
-            />
+            {sprint && sprint.id ? (
+              <SprintCard
+                sprint={sprint}
+                backlogList={backlogList}
+                taskList={taskList}
+              />
+            ) : (
+              <Card className="h-full flex flex-col items-start">
+                <CardHeader className="text-left">
+                  <CardTitle className="text-xl font-semibold">项目阶段</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-col items-center gap-4">
+                    <p className="text-gray-500 dark:text-gray-400 text-center">
+                      暂无项目阶段数据，请先创建或选择一个项目阶段
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
           </div>
 
           {/* Right Column */}
@@ -342,21 +371,27 @@ function DashboardContent() {
                     <div className="text-sm md:text-base text-gray-500 dark:text-gray-400">
                       <GaugeIcon className="w-4 h-4 md:w-5 md:h-5 inline-block mr-1" />
                       平均完成速度
-                      {Math.round(
-                        velocityData
-                          .map((item) => item.count)
-                          .filter((item) => item !== 0)
-                          .reduce((a, b) => a + b, 0) /
-                          velocityData.filter((item) => item.count !== 0).length
-                      )} h
+                      {velocityData.length > 0 ? (
+                        Math.round(
+                          velocityData
+                            .map((item) => item.count)
+                            .filter((item) => item !== 0)
+                            .reduce((a, b) => a + b, 0) /
+                            velocityData.filter((item) => item.count !== 0).length
+                        )
+                      ) : 0} h
                     </div>
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  {velocityData && velocityData.length > 0 && (
+                  {velocityData && velocityData.length > 0 ? (
                     <BarChart
                       velocityData={velocityData}
                     />
+                  ) : (
+                    <div className="flex items-center justify-center h-[200px] text-gray-500">
+                      暂无里程碑数据
+                    </div>
                   )}
                 </CardContent>
               </Card>

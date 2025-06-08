@@ -136,7 +136,7 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
           <div className="bg-white dark:bg-gray-700 p-4 rounded-lg shadow-inner">
             <div className="flex items-center justify-between mb-4">
               <h3 className=" font-bold text-gray-800 dark:text-gray-200">
-                当前阶段待办列表｜Backlog
+                待办列表｜Backlog
               </h3>
               <div className="flex items-center gap-4 text-sm">
                 <div className="flex items-center gap-1">
@@ -173,13 +173,13 @@ export default function SprintCard({ sprint, backlogList, taskList }: SprintCard
                     <span className=" text-gray-800 dark:text-gray-200">{backlog.name}</span>
                   </div>
 
-                  <div className="flex-2 items-center gap-2 w-28">
+                  {/* <div className="flex-2 items-center gap-2 w-28">
                     {backlog.fzr && (
                       <div className="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
-                        负责人: {backlog.fzr}
+                         {backlog.fzr}
                       </div>
                     )}
-                  </div>
+                  </div> */}
                   
                   <div className="flex-3 items-center gap-3 ">
                     <div className="px-2 py-1 text-sm rounded-md bg-gray-100 dark:bg-gray-800">

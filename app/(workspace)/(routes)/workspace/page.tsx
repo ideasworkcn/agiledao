@@ -222,7 +222,7 @@ export default function Workspace() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div className="space-y-2">
           <p className="text-base md:text-lg font-medium text-gray-500 dark:text-gray-400">当前产品项目</p>
-          <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 dark:text-gray-100">
+          <h2 className="text-2xl  font-semibold text-gray-800 dark:text-gray-100">
             {currentProduct?.name ?? "未选择产品"}
           </h2>
         </div>
@@ -267,7 +267,7 @@ export default function Workspace() {
     {/* Menu Grid with Larger Text Cards */}
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
       {loading ? (
-        Array.from({ length: 9 }).map((_, index) => (
+        Array.from({ length: 8 }).map((_, index) => (
           <Card key={index} className="rounded-xl border-0 shadow-md overflow-hidden ">
             <CardContent className="p-8  r">
               <div className="flex items-center mb-6">
@@ -287,10 +287,10 @@ export default function Workspace() {
             <Card className="rounded-xl border-0 shadow-md dark:bg-gray-800 h-full hover:shadow-lg transition-all duration-200 overflow-hidden ">
               <CardContent className="p-8 ">
                 <div className="flex items-center mb-4">
-                  <div className={`p-3 rounded-lg bg-opacity-15 ${getIconBackgroundColor(item.color)}`}>
+                  <div className={`p-1 rounded-lg bg-opacity-15 ${getIconBackgroundColor(item.color)}`}>
                     {item.icon && <item.icon className={`w-8 h-8 ${item.color}`} />}
                   </div>
-                  <CardTitle className="text-xl md:text-2xl font-semibold text-gray-800 dark:text-gray-200 ml-4">
+                  <CardTitle className="text-xl font-semibold text-gray-800 dark:text-gray-200 ml-4">
                     {item.title}
                   </CardTitle>
                 </div>

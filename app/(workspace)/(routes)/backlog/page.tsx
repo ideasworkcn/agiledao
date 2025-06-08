@@ -55,7 +55,7 @@ const columns: Column[] = [
     editable: true,
     sortable: true,
     type: 'number',
-    width: "40px",
+    width: "50px",
   },
   {
     key: "estimate",
@@ -63,7 +63,7 @@ const columns: Column[] = [
     editable: true,
     sortable: true,
     type: 'number',
-    width: "40px",
+    width: "50px",
   },
   {
     key: "howtodemo",
@@ -77,7 +77,7 @@ const columns: Column[] = [
     key: "fzr",
     name: "负责人",
     editable: true,
-    width: "40px",
+    width: "58px",
     resizable: true,
     type: 'string'
   },

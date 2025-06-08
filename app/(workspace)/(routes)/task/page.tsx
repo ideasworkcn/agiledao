@@ -218,7 +218,7 @@ function Task() {
               
               
               <div className="flex flex-col space-y-4 lg:items-end ">
-                <div className="bg-white px-4 py-3 rounded-lg shadow-sm border border-gray-100 w-full">
+                <div className="bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-100 w-full">
                   <div className="text-sm text-gray-500 mb-1">阶段目标</div>
                   <div className="font-bold text-xl text-gray-800">
                     {sprint?.goal || '未设置'}
@@ -226,8 +226,8 @@ function Task() {
                 </div>
               </div>
 
-              <div className="flex flex-col space-y-4 lg:items-end ">
-                <div className="bg-white px-4 py-3 rounded-lg shadow-sm border border-gray-100 w-full">
+              <div className="flex flex-col space-y-2 lg:items-end ">
+                <div className="bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-100 w-full">
                   <div className="text-sm text-gray-500 mb-1">评审会议</div>
                   <div className="font-bold text-xl text-gray-800">
                     {sprint?.sprint_review || '未设置'}
@@ -273,11 +273,11 @@ function Task() {
                           <div className="text-sm text-gray-500">负责人:</div>
                           <div className="flex items-center w-18">
                             {backlog.fzr ? (
-                              <div className="inline-flex items-center justify-center w-14 h-8 rounded-full">
+                              <div className="inline-flex items-center justify-center w-18 h-8 rounded-full text-left">
                                 {backlog.fzr}
                               </div>
                             ) : (
-                              <div className="inline-flex items-center justify-center w-14 h-8 rounded-full ">
+                              <div className="inline-flex items-center justify-center w-18 h-8 rounded-full ">
                                 未指定
                               </div>
                             )}
