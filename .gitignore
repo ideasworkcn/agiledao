@@ -37,4 +37,4 @@ node_modules
 config.json
 lib/license.ts
 lib/license.test.ts
-.env
+.env.local
