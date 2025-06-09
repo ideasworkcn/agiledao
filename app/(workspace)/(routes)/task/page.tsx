@@ -269,7 +269,7 @@ function Task() {
                         <div className="text-sm sm:text-base font-semibold text-gray-900 break-words flex-grow text-left py-1">
                           {backlog.name}
                         </div>
-                        <div className="flex items-center gap-2 justify-start w-48">
+                        {/* <div className="flex items-center gap-2 justify-start w-48">
                           <div className="text-sm text-gray-500">负责人:</div>
                           <div className="flex items-center w-18">
                             {backlog.fzr ? (
@@ -282,7 +282,7 @@ function Task() {
                               </div>
                             )}
                           </div>
-                        </div>
+                        </div> */}
                         <div className="flex items-center gap-2 justify-start py-1">
                           <div className={`w-12  inline-flex items-center justify-center rounded-md text-xs font-medium ring-1 ring-inset px-2.5 py-0.5 ${
                             calculateCompletionPercentage(backlog.tasks) === 100

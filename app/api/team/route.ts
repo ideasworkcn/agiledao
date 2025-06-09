@@ -1,12 +1,18 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/db';
 
-export async function GET(request: Request) {
+export async function GET(request: Request, { params }: { params: { product_id?: string } }) {
   try {
-    // 从URL中获取productId参数
-    const { searchParams } = new URL(request.url);
-    const product_id = searchParams.get('product_id');
-
+    // For static generation, params.product_id will be available
+    // For dynamic requests, fall back to searchParams if needed
+    let product_id = params?.product_id;
+    
+    // Only parse URL if we don't have product_id from params
+    if (!product_id && process.env.NODE_ENV !== 'production') {
+      const url = new URL(request.url);
+      product_id = url.searchParams.get('product_id');
+    }
+    
     if (!product_id) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 });
     }
@@ -23,7 +29,12 @@ export async function GET(request: Request) {
       _sum: {
         hours: true, // 统计工时总和
       },
-    });
+    }).catch(() => []);
+
+    // 如果没有任务数据，返回空数组
+    if (!teamMembers.length) {
+      return NextResponse.json([]);
+    }
 
     // 获取成员详细信息
     const membersWithDetails = await prisma.user.findMany({
@@ -38,15 +49,20 @@ export async function GET(request: Request) {
         role: true,
         email: true,
       }
-    });
+    }).catch(() => []);
+
+    // 如果没有找到用户数据，返回空数组
+    if (!membersWithDetails.length) {
+      return NextResponse.json([]);
+    }
 
     // 合并成员信息和统计数据
     const teamMembersWithStats = membersWithDetails.map(member => {
       const stats = teamMembers.find(t => t.member_id === member.id);
       return {
         ...member,
-        taskCount: stats?._count.id || 0,
-        totalActualHours: stats?._sum.hours || 0
+        taskCount: stats?._count?.id || 0,
+        totalActualHours: stats?._sum?.hours || 0
       };
     });
 

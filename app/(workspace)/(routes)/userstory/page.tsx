@@ -63,6 +63,12 @@ function StoryBoard() {
     }
   }, []);
 
+  useEffect(() => {
+    // 只在AI响应完整且不在加载状态时创建用户故事
+    if (aiResponse && !isLoading) {
+      handleCreateUserStories();
+    }
+  }, [aiResponse, isLoading, product?.id]);
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().then(() => {
@@ -78,7 +84,6 @@ function StoryBoard() {
   };
 
   const handleCreateUserStories = async () => {
-    // TODO: 实现创建用户故事的逻辑
     const stories = aiResponse.split('\n').filter(line => line.trim());
     console.log('Creating user stories:', stories);
     
@@ -103,8 +108,6 @@ function StoryBoard() {
         console.error('Error creating user stories:', error);
       });
     }
-
-    
   };
 
   const startPlanning = async () => {
@@ -134,13 +137,17 @@ function StoryBoard() {
       const reader = response.body?.getReader();
       if (!reader) throw new Error('无法读取响应流');
 
+      let fullResponse = '';
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
         
         const text = new TextDecoder().decode(value);
-        setAiResponse(prev => prev + text);
+        fullResponse += text;
+        setAiResponse(fullResponse);
       }
+      
+
       
     } catch (error) {
       console.error('AI规划错误:', error);
@@ -186,13 +193,6 @@ function StoryBoard() {
                 )}
               </div>
               <DialogFooter className="flex justify-between">
-                <Button
-                  variant="outline"
-                  onClick={handleCreateUserStories}
-                  disabled={!aiResponse || isLoading}
-                >
-                  批量创建用户故事
-                </Button>
                 <Button
                   onClick={startPlanning}
                   disabled={isLoading}
