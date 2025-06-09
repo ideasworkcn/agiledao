@@ -1,17 +1,12 @@
-import { NextResponse } from 'next/server';
+import { NextRequest,NextResponse } from 'next/server';
 import prisma from '@/lib/db';
 
-export async function GET(request: Request, { params }: { params: { product_id?: string } }) {
+export async function GET(request: NextRequest ) {
   try {
-    // For static generation, params.product_id will be available
-    // For dynamic requests, fall back to searchParams if needed
-    let product_id = params?.product_id;
     
-    // Only parse URL if we don't have product_id from params
-    if (!product_id && process.env.NODE_ENV !== 'production') {
-      const url = new URL(request.url);
-      product_id = url.searchParams.get('product_id');
-    }
+    // 从URL参数中获取product_id
+    const url = new URL(request.url);
+    const product_id = url.searchParams.get('product_id');
     
     if (!product_id) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 });
