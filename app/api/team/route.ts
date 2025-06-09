@@ -1,13 +1,11 @@
 import { NextRequest,NextResponse } from 'next/server';
 import prisma from '@/lib/db';
+export const dynamic = 'force-dynamic'
 
-export async function GET(request: NextRequest ) {
+export async function GET(request: Request) {
   try {
-    
-    // 从URL参数中获取product_id
-    const url = new URL(request.url);
-    const product_id = url.searchParams.get('product_id');
-    
+    const { searchParams } = new URL(request.url);
+    const product_id = searchParams.get('product_id');
     if (!product_id) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 });
     }

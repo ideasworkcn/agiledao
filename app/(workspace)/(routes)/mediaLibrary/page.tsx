@@ -16,7 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import AuthGuard from '@/components/AuthGuard';
 import { useState, useEffect } from "react";
 import { MediaFile, Product } from "@/types/Model";
-import { FileText, Image, File, FileVideo, FileAudio, FileArchive } from 'lucide-react';
+import { FileText, Image, File, FileVideo, FileAudio, FileArchive, ImageIcon } from 'lucide-react';
 import { Search } from 'lucide-react';
 import { useSearchParams } from "next/navigation";
 
@@ -299,7 +299,7 @@ function MediaLibraryPage() {
 }
 
 const getFileIcon = (fileType: string) => {
-  if (fileType.startsWith('image/')) return <Image className="w-5 h-5 mr-2" />;
+  if (fileType.startsWith('image/')) return <ImageIcon className="w-5 h-5 mr-2" />;
   if (fileType.startsWith('text/') || fileType.includes('pdf') || fileType.includes('document')) return <FileText className="w-5 h-5 mr-2" />;
   if (fileType.includes('video')) return <FileVideo className="w-5 h-5 mr-2" />;
   if (fileType.includes('audio')) return <FileAudio className="w-5 h-5 mr-2" />;

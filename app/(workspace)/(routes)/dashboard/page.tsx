@@ -54,8 +54,6 @@ function DashboardContent() {
 
 
   useEffect(() => {
-
-    
     // 从 url 中获取 product_id
     const productId =searchParams.get('product_id');
     if (productId) {
@@ -79,27 +77,11 @@ function DashboardContent() {
 
   useEffect(() => {
     if (product && product.id) {
-      fetch(`/api/dashboard/velocity?product_id=${product.id}`)
-      .then(response => response.json())
-      .then(data => {
-        if (data.success) {
-          const velocityData = data.data.map((item:VelocityItem) => ({
-            name: item.sprint_name,
-            count: item.completed_story_points
-          }));
-          setVelocityData(velocityData);
-        }
-      })
-      .catch(error => {
-        console.error('Error fetching velocity data:', error);
-      });
-
       // 获取 sprints
       fetch(`/api/sprint?product_id=${product.id}`)
         .then(response => response.json())
         .then((sprintList: Sprint[]) => {
           setSprintList(sprintList);
-          
           // 当 sprintList 为空时,设置默认空值
           if (sprintList.length === 0) {
             setSprint({} as Sprint);
@@ -108,9 +90,16 @@ function DashboardContent() {
           }
 
           const storedSprint = localStorage.getItem("currentSprint");
-          const initialSprint = storedSprint 
-            ? JSON.parse(storedSprint)
-            : sprintList[0];
+          let initialSprint = sprintList[0];
+
+          // 如果有存储的sprint,检查是否在当前sprint列表中
+          if (storedSprint) {
+            const parsedSprint = JSON.parse(storedSprint);
+            const sprintExists = sprintList.find(s => s.id === parsedSprint.id);
+            if (sprintExists) {
+              initialSprint = sprintExists;
+            }
+          }
             
           if (initialSprint) {
             setSprint(initialSprint);
@@ -126,6 +115,22 @@ function DashboardContent() {
   
   useEffect(() => {
     if (currentSprint?.id) {
+
+    fetch(`/api/dashboard/velocity?product_id=${product.id}`)
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        const velocityData = data.data.map((item:VelocityItem) => ({
+          name: item.sprint_name,
+          count: item.completed_story_points
+        }));
+        setVelocityData(velocityData);
+      }
+    })
+    .catch(error => {
+      console.error('Error fetching velocity data:', error);
+    });
+
       const fetchSprintData = async () => {
         try {
           fetch(`/api/dashboard/workload?sprint_id=${currentSprint.id}`)

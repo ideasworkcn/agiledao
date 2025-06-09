@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import {NextRequest, NextResponse } from 'next/server';
 import {  BurndownItem } from '@/types/Model';
 import  db  from '@/lib/db';
 import moment from 'moment';

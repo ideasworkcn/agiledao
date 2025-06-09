@@ -1,12 +1,14 @@
-import { NextResponse } from 'next/server';
+import {NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/db';
 import { VelocityItem } from '@/types/Model';
 export const dynamic = 'force-dynamic'; // 强制动态渲染
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url);
-    const product_id = searchParams.get('product_id');
+    // 从请求URL中获取查询参数
+    const searchParams = request.nextUrl.searchParams;
+    // 获取产品ID
+    const product_id = searchParams.get('product_id')?.trim();
 
     if (!product_id) {
       return NextResponse.json(

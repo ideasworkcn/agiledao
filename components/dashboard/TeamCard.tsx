@@ -44,7 +44,7 @@ export default function TeamCard({ product }: TeamCardProps) {
       </CardHeader>
       <CardContent>
         <div className="space-y-1">
-          {teamMembers.length === 0 ? (
+          {teamMembers?.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <span className="text-sm text-muted-foreground">
                 暂无参与成员
@@ -54,7 +54,7 @@ export default function TeamCard({ product }: TeamCardProps) {
               </span>
             </div>
           ) : (
-            teamMembers.map((member) => (
+            teamMembers?.map((member) => (
               <div
                 key={member.id}
                 className="flex items-center justify-between rounded-lg bg-card hover:bg-accent/10 transition-colors"

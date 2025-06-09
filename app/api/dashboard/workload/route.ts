@@ -30,11 +30,10 @@ export async function GET(request: Request) {
 
     if (!tasks || tasks.length === 0) {
       return NextResponse.json(
-        { error: 'No tasks found for this sprint' },
-        { status: 404 }
+        { data: [], message: 'No tasks found for this sprint' },
+        { status: 200 }
       );
     }
-
     const WorkLoadItem = tasks.reduce((acc: WorkLoadItem, task) => {
       const assignerId = task.assigner_id || 'unassigned';
       if (!acc[assignerId]) {
