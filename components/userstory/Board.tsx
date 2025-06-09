@@ -7,7 +7,8 @@ import EpicItem from "./EpicItem";
 import { Plus } from "lucide-react";
 
 
-export default function Board({ product }: { product: Product }) {
+export default function Board({ product, key }: { product: Product, key?: any}) {
+  
   const [epics, setEpics] = useState<Epic[]>([]);
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();

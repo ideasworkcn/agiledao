@@ -149,7 +149,7 @@ function SprintBacklog({
               <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">用户故事｜待办事项</th>
               <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground hidden xl:table-cell">人天</th>
               <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground hidden xl:table-cell">如何演示</th>
-              <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">负责人</th>
+              {/* <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">负责人</th> */}
               <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">状态</th>
               <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">操作</th>
             </tr>
@@ -169,9 +169,9 @@ function SprintBacklog({
                 <td className="p-2 align-middle text-sm hidden xl:table-cell">
                   {row.howtodemo}
                 </td>
-                <td className="p-2 align-middle text-sm">
+                {/* <td className="p-2 align-middle text-sm">
                   {row.fzr}
-                </td>
+                </td> */}
                 <td className="p-2 align-middle">
                   <span className={`inline-block min-w-[80px] text-center px-2 py-1 text-xs font-medium rounded-full ${
                     row.status === "Done" ? "bg-green-100 text-green-800" :

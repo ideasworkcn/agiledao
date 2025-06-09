@@ -73,14 +73,14 @@ const columns: Column[] = [
     resizable: true,
     type: 'string'
   },
-  {
-    key: "fzr",
-    name: "负责人",
-    editable: true,
-    width: "58px",
-    resizable: true,
-    type: 'string'
-  },
+  // {
+  //   key: "fzr",
+  //   name: "负责人",
+  //   editable: true,
+  //   width: "58px",
+  //   resizable: true,
+  //   type: 'string'
+  // },
   { 
     key: "status", 
     name: "状态", 

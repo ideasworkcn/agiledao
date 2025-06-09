@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { UserStory } from "@/types/Model";
+import { FaRobot } from 'react-icons/fa';
 
 interface Column {
   key: keyof UserStory;
@@ -25,6 +26,7 @@ interface EditableDataGridProps {
 const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRowsChange }) => {
   const [sortConfig, setSortConfig] = useState<SortConfig>({ key: null, direction: 'asc' });
   const [inputValues, setInputValues] = useState<Record<string, string>>({});
+  const [loadingRows, setLoadingRows] = useState<Record<number, boolean>>({});
 
   const handleSort = (columnKey: keyof UserStory) => {
     let direction: 'asc' | 'desc' = 'asc';
@@ -72,22 +74,23 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
     const inputValue = inputValues[`${rowIndex}-${columnKey.toString()}`];
     const columnType = columns.find(col => col.key === columnKey)?.type;
     
-    let parsedValue: string | number = inputValue || rows[rowIndex][columnKey] as string;
+    let parsedValue: string | number = inputValue || sortedRows[rowIndex][columnKey] as string;
     
     if (columnType === 'number') {
       parsedValue = parseFloat(inputValue);
       if (isNaN(parsedValue)) {
-        parsedValue = rows[rowIndex][columnKey] as number;
+        parsedValue = sortedRows[rowIndex][columnKey] as number;
       }
     }
 
+    const originalIndex = rows.findIndex(row => row.id === sortedRows[rowIndex].id);
     const updatedRows = rows.map((row, index) =>
-      index === rowIndex ? { 
+      index === originalIndex ? { 
         ...row, 
         [columnKey]: parsedValue
       } : row
     );
-    onRowsChange(updatedRows, { indexes: [rowIndex] });
+    onRowsChange(updatedRows, { indexes: [originalIndex] });
     // Clear the input value after saving to prevent re-rendering issues
     setInputValues(prev => {
       const newValues = { ...prev };
@@ -112,6 +115,51 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
     }
   };
 
+  const handleAIClick = async (rowIndex: number) => {
+    try {
+      setLoadingRows(prev => ({...prev, [rowIndex]: true}));
+      // 获取当前行的用户故事名称和描述
+      const story = sortedRows[rowIndex];
+      const prompt = ` ${story.name}`;
+
+      const response = await fetch('/api/ai/backlog', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 
+          prompt
+        })
+      });
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`生成演示步骤失败: ${errorText}`);
+      }
+      const data = await response.json();
+      const { estimate, howtodemo } = data;
+      const text = (howtodemo || '').trim();
+      console.log('AI生成的演示步骤:', text);
+      // 更新本地状态和保存更改
+      const originalIndex = rows.findIndex(r => r.id === sortedRows[rowIndex].id);
+      if (originalIndex >= 0) {
+        setLoadingRows(prev => ({...prev, [rowIndex]: false}));
+        handleInputChange(originalIndex, 'howtodemo', text);
+        handleInputChange(originalIndex, 'estimate', estimate)
+        // 触发 onRowsChange 回调
+        const updatedRows = rows.map((r, i) => 
+          i === originalIndex ? { ...r, howtodemo: text,estimate:estimate } : r
+        );
+        onRowsChange(updatedRows, { indexes: [originalIndex] });
+        
+      }
+    } catch (error) {
+      console.error('生成演示步骤时出错:', error);
+      setLoadingRows(prev => ({...prev, [rowIndex]: false}));
+      // TODO: 添加用户友好的错误提示
+    }
+  };
+
   const renderEditableField = (col: Column, rowIndex: number, row: UserStory) => {
     const rawValue = inputValues[`${rowIndex}-${col.key.toString()}`] ?? row[col.key];
     const value = typeof rawValue === 'string' || typeof rawValue === 'number' 
@@ -133,15 +181,35 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
     }
 
     return (
-      <input
-        type={col.type === 'number' ? 'number' : 'text'}
-        value={value}
-        onChange={(e) => handleInputChange(rowIndex, col.key, e.target.value)}
-        onBlur={() => handleInputBlur(rowIndex, col.key)}
-        onKeyDown={(e) => handleKeyDown(e, rowIndex, col.key)}
-        data-row={rowIndex}
-        className="w-full bg-transparent border-b border-gray-200 focus:border-blue-500 focus:outline-none transition-colors duration-200 py-1"
-      />
+      <div className="flex items-center">
+        <input
+          type={col.type === 'number' ? 'number' : 'text'}
+          value={value}
+          onChange={(e) => handleInputChange(rowIndex, col.key, e.target.value)}
+          onBlur={() => handleInputBlur(rowIndex, col.key)}
+          onKeyDown={(e) => handleKeyDown(e, rowIndex, col.key)}
+          data-row={rowIndex}
+          className="w-full bg-transparent border-b border-gray-200 focus:border-blue-500 focus:outline-none transition-colors duration-200 py-1"
+        />
+        {col.key === 'howtodemo' && (
+          <button 
+            onClick={() => handleAIClick(rowIndex)}
+            className="ml-2 text-blue-500 hover:text-blue-700 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            title="AI填充"
+            aria-label="AI填充"
+            disabled={loadingRows[rowIndex]}
+          >
+            {loadingRows[rowIndex] ? (
+              <svg className="animate-spin -ml-1 mr-1 h-4 w-4 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            ) : (
+              <FaRobot className="w-4 h-4" />
+            )}
+          </button>
+        )}
+      </div>
     );
   };
 

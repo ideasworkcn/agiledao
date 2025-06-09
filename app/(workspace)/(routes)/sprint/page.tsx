@@ -236,7 +236,7 @@ function SprintManagement() {
 
   return (
     <>
-      <div className="bg-white">
+      <div className=" bg-white">
       <div className="container mx-auto px-4">
       <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold text-gray-800  flex flex-wrap items-center px-2 py-8 sm:py-8">
         
