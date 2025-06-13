@@ -76,7 +76,7 @@ export default function TaskBoard({
     // 检查操作人是否有修改权限，除了 Scrum Master 之外的用户，只有本人可以修改
     const isScrumMaster = localStorage.getItem("user_role") === "Scrum Master";
     const isme = editingTask?.member_id === localStorage.getItem("user_id");
-    if (isScrumMaster || isme) {
+    if (!isScrumMaster && !isme) {
       toast({ title: "您没有修改权限", variant: "destructive" });
       return;
     }

@@ -23,7 +23,7 @@ const navMenu = [
     { href: "/product", labelKey: "项目管理" },
     // { href: "/orders", labelKey: "订单管理" },
     { href: "/team", labelKey: "团队管理" },
-    // { href: "/usercenter", labelKey: "个人中心" },
+    { href: "/task/center", labelKey: "任务中心" },
     { href: "/system", labelKey: "系统设置" },
     // { href: "/mediaLibrary", labelKey: "MediaLibrary" },
     // { href: "/dashboard", labelKey: "Dashboard" },

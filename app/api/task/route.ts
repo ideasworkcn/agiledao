@@ -16,17 +16,40 @@ export async function GET(request: NextRequest) {
     const sprint_id = searchParams.get('sprint_id');
     const member_id = searchParams.get('member_id');
     const status = searchParams.get('status');
+    console.log("product_id", product_id);
+    console.log("user_story_id", user_story_id);
+    console.log("sprint_id", sprint_id);
+    console.log("member_id", member_id);
+
+    const whereClause: any = {};
+    
+    // 只有在值存在时才添加查询条件
+    if (product_id) whereClause.product_id = product_id;
+    if (user_story_id) whereClause.user_story_id = user_story_id;
+    if (sprint_id) whereClause.sprint_id = sprint_id;
+    if (member_id) whereClause.member_id = member_id;
+    if (status) whereClause.status = status;
 
     const tasks = await prisma.task.findMany({
-      where: {
-        product_id: product_id as string,
-        user_story_id: user_story_id as string,
-        sprint_id: sprint_id as string,
-        member_id: member_id as string,
-        status: status as string,
-      },
+      where: whereClause,
       include: {
-        user_story: true,
+        user_story: {
+          include: {
+            product: true
+          }
+        },
+        member: {
+          select: {
+            id: true,
+            name: true
+          }
+        },
+        assigner: {
+          select: {
+            id: true,
+            name: true
+          }
+        }
       },
       orderBy: {
         px: "asc",
@@ -202,6 +225,11 @@ export async function PUT(request: NextRequest) {
         end_time: taskData.end_time ? moment(taskData.end_time).format('YYYY-MM-DD HH:mm:ss') : null,
       },
       include: {
+        user_story: {
+          include: {
+            product: true
+          }
+        },
         member: {
           select: {
             id: true,

@@ -32,6 +32,7 @@ export async function GET(request: NextRequest) {
         name: true,
         position: true,
         role: true,
+        hourly_rate: true,
         status: true,
         created_at: true
       }
@@ -68,7 +69,7 @@ export async function PUT(request: NextRequest) {
   }
 
   try {
-    const { name, position } = await request.json();
+    const { name, position,  hourly_rate } = await request.json();
 
     // 验证请求数据
     if (!name || !position) {
@@ -79,7 +80,8 @@ export async function PUT(request: NextRequest) {
       where: { id: payload.user_id },
       data: {
         name,
-        position
+        position,
+        hourly_rate
       },
       select: {
         id: true,
@@ -87,6 +89,7 @@ export async function PUT(request: NextRequest) {
         name: true,
         position: true,
         role: true,
+        hourly_rate: true,
         status: true,
         created_at: true
       }

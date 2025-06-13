@@ -14,6 +14,7 @@ export interface WorkItem {
     name?: string;
     position?: string;
     role: 'Team Member' | 'Scrum Master' | 'Product Owner' | string;  // 允许其他字符串值
+    hourly_rate?: number;
     created_at: string;
     status: 'Active' | 'Inactive';
     assigned_tasks?: Task[];  // 作为任务分配者
@@ -47,6 +48,7 @@ export interface UserStory {
   feature?: Feature;
   tasks?: Task[];
   sprint_user_stories?: SprintUserStory[];
+  product?: Product;
 }
 
   export interface Sprint {

@@ -59,7 +59,7 @@ CREATE TABLE `UserStory` (
     `name` VARCHAR(191) NULL,
     `importance` INTEGER NULL,
     `estimate` INTEGER NULL,
-    `howtodemo` VARCHAR(191) NULL,
+    `howtodemo` LONGTEXT NULL,
     `px` INTEGER NULL,
     `fzr` VARCHAR(191) NULL,
     `status` VARCHAR(191) NULL,
@@ -71,6 +71,7 @@ CREATE TABLE `UserStory` (
     INDEX `UserStory_status_idx`(`status`),
     INDEX `UserStory_fzr_idx`(`fzr`),
     INDEX `UserStory_feature_id_px_idx`(`feature_id`, `px`),
+    INDEX `UserStory_product_id_fkey`(`product_id`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -109,7 +110,7 @@ CREATE TABLE `SprintUserStory` (
 CREATE TABLE `Task` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(191) NULL,
-    `description` VARCHAR(191) NULL,
+    `description` LONGTEXT NULL,
     `product_id` VARCHAR(191) NULL,
     `user_story_id` VARCHAR(191) NULL,
     `sprint_id` VARCHAR(191) NULL,
@@ -135,15 +136,15 @@ CREATE TABLE `Task` (
 -- CreateTable
 CREATE TABLE `ProductCopy` (
     `id` VARCHAR(191) NOT NULL,
-    `cjsj` DATETIME(3) NULL,
-    `content` VARCHAR(191) NULL,
+    `cjsj` VARCHAR(191) NULL,
+    `content` LONGTEXT NULL,
     `intro` VARCHAR(191) NULL,
     `pxh` INTEGER NULL,
     `status` VARCHAR(191) NULL,
     `title` VARCHAR(191) NULL,
     `topic_id` VARCHAR(191) NULL,
     `topic_name` VARCHAR(191) NULL,
-    `md_content` VARCHAR(191) NULL,
+    `md_content` LONGTEXT NULL,
     `product_id` VARCHAR(191) NOT NULL,
 
     INDEX `ProductCopy_topic_id_product_id_idx`(`topic_id`, `product_id`),
@@ -186,16 +187,16 @@ ALTER TABLE `UserStory` ADD CONSTRAINT `UserStory_feature_id_fkey` FOREIGN KEY (
 ALTER TABLE `UserStory` ADD CONSTRAINT `UserStory_product_id_fkey` FOREIGN KEY (`product_id`) REFERENCES `Product`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `SprintUserStory` ADD CONSTRAINT `SprintUserStory_user_story_id_fkey` FOREIGN KEY (`user_story_id`) REFERENCES `UserStory`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE `SprintUserStory` ADD CONSTRAINT `SprintUserStory_sprint_id_fkey` FOREIGN KEY (`sprint_id`) REFERENCES `Sprint`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `Task` ADD CONSTRAINT `Task_member_id_fkey` FOREIGN KEY (`member_id`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `SprintUserStory` ADD CONSTRAINT `SprintUserStory_user_story_id_fkey` FOREIGN KEY (`user_story_id`) REFERENCES `UserStory`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Task` ADD CONSTRAINT `Task_assigner_id_fkey` FOREIGN KEY (`assigner_id`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Task` ADD CONSTRAINT `Task_member_id_fkey` FOREIGN KEY (`member_id`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Task` ADD CONSTRAINT `Task_user_story_id_fkey` FOREIGN KEY (`user_story_id`) REFERENCES `UserStory`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;

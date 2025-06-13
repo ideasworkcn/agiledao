@@ -11,6 +11,7 @@ type TeamMember = {
   role?: string;
   taskCount: number;
   totalActualHours: number;
+  totalPay: number;
 };
 
 interface TeamCardProps {
@@ -79,6 +80,10 @@ export default function TeamCard({ product }: TeamCardProps) {
                   <div className="flex flex-col items-end">
                     <span className="text-sm font-medium">{member.totalActualHours}</span>
                     <span className="text-xs text-muted-foreground">工时(h)</span>
+                  </div>
+                  <div className="flex flex-col items-end">
+                    <span className="text-sm font-medium">{member.totalPay}</span>
+                    <span className="text-xs text-muted-foreground">成本(元)</span>
                   </div>
                 </div>
               </div>

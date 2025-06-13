@@ -139,7 +139,7 @@ export default function Workspace() {
       },
       { 
         href: "/task", 
-        title: "任务面板", 
+        title: "任务看板", 
         content: "分配和跟踪任务",
         icon: CheckSquare,
         color: "text-purple-500",

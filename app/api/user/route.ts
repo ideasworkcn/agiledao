@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { id, email, name, position, role, created_at, status } = await request.json();
+  const { id, email, name, position, role, hourly_rate,created_at, status } = await request.json();
 
   try {
     const userCount = await prisma.user.count();
@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
         name,
         position,
         role: userRole,
+        hourly_rate: hourly_rate,
         created_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
         status: userStatus,
       },
@@ -59,6 +60,8 @@ export async function GET(request: NextRequest) {
         name: true,
         email: true,
         role: true,
+        position: true,
+        hourly_rate: true,
         status: true
       }
     });
@@ -85,7 +88,7 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ message: 'Forbidden: User is not a Scrum Master' }, { status: 403 });
     }
 
-    const { id, email, name, position, role, status } = await request.json();
+    const { id, email, name, position, role, hourly_rate, status } = await request.json();
 
     const existingUser = await prisma.user.findUnique({
       where: { id },
@@ -106,6 +109,7 @@ export async function PUT(request: NextRequest) {
       name,
       position,
       role,
+      hourly_rate,
       status,
     };
 

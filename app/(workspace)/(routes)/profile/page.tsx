@@ -165,7 +165,8 @@ export default function UserCenter() {
         },
         body: JSON.stringify({
           name: editingUser.name,
-          position: editingUser.position
+          position: editingUser.position,
+          hourly_rate: editingUser.hourly_rate,
         }),
       })
 
@@ -245,6 +246,21 @@ export default function UserCenter() {
                   />
                 ) : (
                   <div className="col-span-3">{user.position}</div>
+                )}
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="hourly_rate" className="text-right">
+                  时薪
+                </Label>
+                {isEditing ? (
+                  <Input
+                    id="hourly_rate"
+                    value={editingUser?.hourly_rate || ''}
+                    onChange={(e) => setEditingUser({ ...editingUser!, hourly_rate: Number(e.target.value) })}
+                    className="col-span-3"
+                  />
+                ) : (
+                  <div className="col-span-3">{user.hourly_rate}</div>
                 )}
               </div>
               <div className="grid grid-cols-4 items-center gap-4">

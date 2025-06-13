@@ -74,12 +74,14 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
     const inputValue = inputValues[`${rowIndex}-${columnKey.toString()}`];
     const columnType = columns.find(col => col.key === columnKey)?.type;
     
-    let parsedValue: string | number = inputValue || sortedRows[rowIndex][columnKey] as string;
+    let parsedValue: string | number | null = inputValue || sortedRows[rowIndex][columnKey] as string;
     
     if (columnType === 'number') {
-      parsedValue = parseFloat(inputValue);
-      if (isNaN(parsedValue)) {
-        parsedValue = sortedRows[rowIndex][columnKey] as number;
+      if (!inputValue) {
+        parsedValue = null;
+      } else {
+        const numValue = parseInt(inputValue);
+        parsedValue = isNaN(numValue) ? sortedRows[rowIndex][columnKey] as number : numValue;
       }
     }
 
@@ -91,7 +93,7 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
       } : row
     );
     onRowsChange(updatedRows, { indexes: [originalIndex] });
-    // Clear the input value after saving to prevent re-rendering issues
+    
     setInputValues(prev => {
       const newValues = { ...prev };
       delete newValues[`${rowIndex}-${columnKey.toString()}`];
@@ -118,7 +120,6 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
   const handleAIClick = async (rowIndex: number) => {
     try {
       setLoadingRows(prev => ({...prev, [rowIndex]: true}));
-      // 获取当前行的用户故事名称和描述
       const story = sortedRows[rowIndex];
       const prompt = ` ${story.name}`;
 
@@ -139,24 +140,30 @@ const EditableDataGrid: React.FC<EditableDataGridProps> = ({ columns, rows, onRo
       const data = await response.json();
       const { estimate, howtodemo } = data;
       const text = (howtodemo || '').trim();
+      const estimateNum = parseInt(estimate);
+      
       console.log('AI生成的演示步骤:', text);
-      // 更新本地状态和保存更改
+      
       const originalIndex = rows.findIndex(r => r.id === sortedRows[rowIndex].id);
       if (originalIndex >= 0) {
         setLoadingRows(prev => ({...prev, [rowIndex]: false}));
         handleInputChange(originalIndex, 'howtodemo', text);
-        handleInputChange(originalIndex, 'estimate', estimate)
-        // 触发 onRowsChange 回调
+        if (!isNaN(estimateNum)) {
+          handleInputChange(originalIndex, 'estimate', estimateNum.toString());
+        }
+        
         const updatedRows = rows.map((r, i) => 
-          i === originalIndex ? { ...r, howtodemo: text,estimate:estimate } : r
+          i === originalIndex ? { 
+            ...r, 
+            howtodemo: text,
+            estimate: !isNaN(estimateNum) ? estimateNum : r.estimate
+          } : r
         );
         onRowsChange(updatedRows, { indexes: [originalIndex] });
-        
       }
     } catch (error) {
       console.error('生成演示步骤时出错:', error);
       setLoadingRows(prev => ({...prev, [rowIndex]: false}));
-      // TODO: 添加用户友好的错误提示
     }
   };
 

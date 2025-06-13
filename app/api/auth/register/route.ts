@@ -42,6 +42,7 @@ export async function POST(req: Request) {
         name: name || '',
         position: position || '',
         role: role,
+        hourly_rate: 0,
         status: 'Active',
         created_at: new Date().toISOString().slice(0, 19).replace('T', ' ')
       }

@@ -102,7 +102,8 @@ export default function ScrumTeamManagement() {
   const filteredMembers = Array.isArray(members) ? members.filter(member => {
     const matchesSearchTerm = (member.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       member.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      member.role?.toLowerCase().includes(searchTerm.toLowerCase())) ?? false
+      member.role?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      member.position?.toLowerCase().includes(searchTerm.toLowerCase())) ?? false
 
     const matchesRole = selectedRole === 'all' || member.role === selectedRole
 
@@ -164,7 +165,7 @@ export default function ScrumTeamManagement() {
                   <TableHead>账号</TableHead>
                   <TableHead>角色</TableHead>
                   <TableHead>岗位</TableHead>
-                  {/* <TableHead>激活</TableHead> */}
+                  <TableHead>时薪</TableHead>
                   <TableHead>操作</TableHead>
                 </TableRow>
               </TableHeader>
@@ -175,7 +176,7 @@ export default function ScrumTeamManagement() {
                     <TableCell>{member.email}</TableCell>
                     <TableCell>{member.role}</TableCell>
                     <TableCell>{member.position}</TableCell>
-                    {/* <TableCell>{member.status}</TableCell> */}
+                    <TableCell>{member.hourly_rate}</TableCell>
                     <TableCell>
                       <div className="flex space-x-2">
                         <Dialog open={showModal} onOpenChange={setShowModal}>
@@ -237,6 +238,19 @@ export default function ScrumTeamManagement() {
                                     <SelectItem value="Product Owner">Product Owner</SelectItem>
                                   </SelectContent>
                                 </Select>
+                              </div>
+                              <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="hourly_rate" className="text-right">
+                                  时薪
+                                </Label>
+                                <Input
+                                  id="hourly_rate"
+                                  type="number"
+                                  value={editingMember?.hourly_rate || ''}
+                                  onChange={(e) => setEditingMember({ ...editingMember!, hourly_rate: parseInt(e.target.value) })}
+                                  className="col-span-3"
+                                  placeholder="请输入时薪"
+                                />
                               </div>
                               {/* <div className="grid grid-cols-4 items-center gap-4">
                                 <Label htmlFor="status" className="text-right">

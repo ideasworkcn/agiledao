@@ -41,6 +41,8 @@ export async function GET(request: Request) {
         name: true,
         role: true,
         email: true,
+        position: true,
+        hourly_rate: true,
       }
     }).catch(() => []);
 
@@ -55,7 +57,8 @@ export async function GET(request: Request) {
       return {
         ...member,
         taskCount: stats?._count?.id || 0,
-        totalActualHours: stats?._sum?.hours || 0
+        totalActualHours: stats?._sum?.hours || 0,
+        totalPay: (stats?._sum?.hours || 0) * (member.hourly_rate || 50),
       };
     });
 

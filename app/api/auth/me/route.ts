@@ -34,7 +34,8 @@ export async function GET() {
         id: true,
         email: true,
         name: true,
-        role: true
+        role: true,
+        hourly_rate: true
       }
     })
 
@@ -51,6 +52,7 @@ export async function GET() {
       email: user.email,
       name: user.name,
       role:user.role,
+      hourly_rate: user.hourly_rate
     })
     
   } catch (error) {
