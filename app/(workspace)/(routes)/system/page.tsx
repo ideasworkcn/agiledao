@@ -17,6 +17,8 @@ export default function SystemConfigPage() {
   const [apiEndpoint, setApiEndpoint] = useState('')
   const [serviceUrl, setServiceUrl] = useState('')
   const [licenseKey, setLicenseKey] = useState('')
+  const [model, setModel] = useState('')
+
   const { toast } = useToast()
   const [isBackingUp, setIsBackingUp] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -36,6 +38,7 @@ export default function SystemConfigPage() {
         setApiEndpoint(data.openai.baseURL || '')
         setServiceUrl(data.serviceUrl || '')
         setLicenseKey(data.licenseKey || '')
+        setModel(data.model || '')
       } catch (error) {
         toast({
           variant: "destructive",
@@ -57,7 +60,7 @@ export default function SystemConfigPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ apiKey, apiEndpoint, serviceUrl, licenseKey }),
+        body: JSON.stringify({ apiKey, apiEndpoint, serviceUrl, licenseKey , model}),
       })
 
       if (!response.ok) {
@@ -149,7 +152,7 @@ const handleBackupDatabase = async () => {
       </Card> */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>DeepSeek API 配置</CardTitle>
+          <CardTitle>LLM API 配置</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
@@ -157,7 +160,7 @@ const handleBackupDatabase = async () => {
             <Input
               id="apiKey"
               type="password"
-              placeholder="输入DeepSeek API Key"
+              placeholder="输入 API Key"
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
             />
@@ -172,7 +175,16 @@ const handleBackupDatabase = async () => {
               onChange={(e) => setApiEndpoint(e.target.value)}
             />
           </div>
-          
+          <div className="space-y-2">
+            <Label htmlFor="model">Model</Label>
+            <Input
+              id="model"
+              type="text"
+              placeholder="输入Model"
+              value={model}
+              onChange={(e) => setModel(e.target.value)}
+            />
+          </div>
           <Button onClick={handleSaveConfig}>保存配置</Button>
         </CardContent>
       </Card>
@@ -195,7 +207,7 @@ const handleBackupDatabase = async () => {
           <Button onClick={handleSaveConfig}>保存配置</Button>
           </CardContent>
       </Card>
-      <Card>
+      {/* <Card>
         <CardHeader>
           <CardTitle>数据库管理</CardTitle>
         </CardHeader>
@@ -204,7 +216,7 @@ const handleBackupDatabase = async () => {
             {isBackingUp ? '备份中...' : '备份数据库'}
           </Button>
         </CardContent>
-      </Card>
+      </Card> */}
     </div>
   )
 }

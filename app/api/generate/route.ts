@@ -137,7 +137,7 @@ export async function POST(req: Request): Promise<Response> {
 
 
   const response = await openai.chat.completions.create({
-    model: "deepseek-chat",
+    model: config.openai.model,
     stream: true,
     temperature: 1.2,
     messages,

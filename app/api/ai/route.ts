@@ -18,7 +18,7 @@ export async function POST(req: Request) {
       { role: "system", content: "你是顶级项目管理大师，根据已有的内容完成项目文档" },
       { role: "user", content: prompt }
     ],
-    model: "deepseek-chat",
+    model: config.openai.model ,
     stream: true,  // 启用流式响应
   });
 

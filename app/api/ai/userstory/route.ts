@@ -37,7 +37,8 @@ export async function POST(req: Request) {
       },
       { role: "user", content: prompt }
     ],
-    model: "deepseek-chat",
+    // model: "deepseek-chat",
+    model: config.openai.model,
     stream: true,  // 关闭流式响应以确保返回完整JSON
   });
   

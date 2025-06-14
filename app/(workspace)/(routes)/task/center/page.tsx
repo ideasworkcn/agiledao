@@ -73,7 +73,7 @@ const { toast } = useToast();
     if (userRole === 'Scrum Master') {
       fetchMembers();
     }
-  }, [selectedMember]);
+  }, [userRole]);
 
   // 过滤任务列表
   const filteredTasks = tasks.filter(task => {
