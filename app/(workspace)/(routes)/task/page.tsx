@@ -52,6 +52,7 @@ function Task() {
   const { toast } = useToast()
 
   const [userList, setUserList] = useState<User[]>([]);
+  const [selectedUserId, setSelectedUserId] = useState<string>('');
   const fetchUsers = async () => {
     try {
       const response = await fetch('/api/user');
@@ -214,6 +215,7 @@ function Task() {
               </div>
               
               
+              
               <div className="flex flex-col space-y-4 lg:items-end ">
                 <div className="bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-100 w-full">
                   <div className="text-sm text-gray-500 mb-1">阶段目标</div>
@@ -223,18 +225,38 @@ function Task() {
                 </div>
               </div>
 
-              <div className="flex flex-col space-y-2 lg:items-end ">
-                <div className="bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-100 w-full">
-                  <div className="text-sm text-gray-500 mb-1">评审会议</div>
-                  <div className="font-bold text-xl text-gray-800">
-                    {sprint?.sprint_review || '未设置'}
+              
+
+              <div className="flex flex-col space-y-4 lg:items-end ">
+                  
+                  <div className="bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-100 w-full">
+                    <div className="text-sm text-gray-500 mb-1">评审会议</div>
+                    <div className="font-bold text-xl text-gray-800">
+                      {sprint?.sprint_review || '未设置'}
+                    </div>
                   </div>
                 </div>
-              </div>
               
               
             </div>
+
+            {/* <div className="bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-100 w-full">
+                    <div className="text-sm text-gray-500 mb-1">人员筛选</div>
+                    <select 
+                      className="w-full font-medium text-gray-800 bg-transparent border-none focus:ring-0"
+                      value={selectedUserId}
+                      onChange={(e) => setSelectedUserId(e.target.value)}
+                    >
+                      <option value="">全部人员</option>
+                      {userList.map(user => (
+                        <option key={user.id} value={user.id}>
+                          {user.name}
+                        </option>
+                      ))}
+                    </select>
+              </div> */}
           </div>
+          
         </header>
         <main className="flex-1 py-4 sm:py-6 px-2 sm:px-4 lg:px-8">
           <Accordion type="single" collapsible className="space-y-2 sm:space-y-4">

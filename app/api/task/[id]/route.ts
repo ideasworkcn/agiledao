@@ -61,10 +61,10 @@ export async function DELETE(
       );
     }
 
-    // 检查是否是任务的执行者
-    if (currentTask.member_id !== session.user_id) {
+    // 检查是否是任务的执行者或Scrum Master
+    if (currentTask.member_id !== session.user_id && session.role !== 'Scrum Master') {
       return NextResponse.json(
-        { message: "You can only delete tasks assigned to you" },
+        { message: "Only task assignee or Scrum Master can delete tasks" },
         { status: 403 }
       );
     }
