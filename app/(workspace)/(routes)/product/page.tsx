@@ -157,9 +157,9 @@ export default function ProductPage() {
   const filteredProjects = projects.filter(project => {
     return (
       (filterStatus === "所有" || project.status === filterStatus) &&
-      (project.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.manager.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (project.tags && project.tags.toLowerCase().includes(searchTerm.toLowerCase()))
+      ((project.name?.toLowerCase() || '').includes(searchTerm.toLowerCase()) ||
+      (project.manager?.toLowerCase() || '').includes(searchTerm.toLowerCase()) ||
+      ((project.tags?.toLowerCase() || '').includes(searchTerm.toLowerCase()))
     ))
   });
 
@@ -305,19 +305,36 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
       <DialogContent>
         <DialogHeader>
           <DialogTitle>确认删除</DialogTitle>
-          <DialogDescription>您确定要删除这个产品吗？此操作无法撤销。</DialogDescription>
+          <DialogDescription>您确定要删除产品"{project.name}"吗？此操作无法撤销。</DialogDescription>
         </DialogHeader>
-        <div className="flex justify-end gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => handleDeleteProject(project.id)}
-          >
-            确认删除
-          </Button>
-          <DialogClose asChild>
-            <Button variant="outline" size="sm">取消</Button>
-          </DialogClose>
+        <div className="space-y-4">
+          <div>
+            <Label htmlFor="confirmName">请输入产品名称确认删除</Label>
+            <Input 
+              id="confirmName" 
+              placeholder="请输入产品名称"
+              className="mt-2"
+            />
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                const input = document.getElementById('confirmName') as HTMLInputElement;
+                if(input.value === project.name) {
+                  handleDeleteProject(project.id);
+                } else {
+                  alert('输入的产品名称不匹配');
+                }
+              }}
+            >
+              确认删除
+            </Button>
+            <DialogClose asChild>
+              <Button variant="outline" size="sm">取消</Button>
+            </DialogClose>
+          </div>
         </div>
       </DialogContent>
     </Dialog>
