@@ -80,9 +80,6 @@ function Task() {
           // 如果有productId参数，检查stored sprint是否属于当前产品
           if (productId && parsedSprint.product_id === productId) {
             initialSprint = parsedSprint;
-          } else if (!productId) {
-            // 无productId参数时直接使用stored sprint
-            initialSprint = parsedSprint;
           } else {
             // productId不匹配时使用sprints中第一个
             initialSprint = sprints[0];
@@ -266,8 +263,14 @@ function Task() {
                             {backlog.status}
                           </span>
                         </div>
-                        <div className="text-sm sm:text-base font-semibold text-gray-900 break-words flex-grow text-left py-1">
+                        <div 
+                          className="text-sm sm:text-base font-semibold text-gray-900 break-words flex-grow text-left py-1 group relative"
+                          data-tooltip-id="backlog-tooltip"
+                        >
                           {backlog.name}
+                          <div className="absolute z-50 invisible group-hover:visible bg-gray-900 text-white text-xs rounded py-1 px-2 -top-8 left-0">
+                            {backlog.howtodemo || '暂无演示说明'}
+                          </div>
                         </div>
                         {/* <div className="flex items-center gap-2 justify-start w-48">
                           <div className="text-sm text-gray-500">负责人:</div>

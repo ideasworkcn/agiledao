@@ -12,6 +12,7 @@ interface HistoryProps {
 }
 
 function History({ sprintList, getSprintById, productId, createSprint }: HistoryProps) {
+  const [isLoading, setIsLoading] = React.useState(false);
   return (
     <aside className="w-full md:w-64 lg:w-72 shrink-0 border-r bg-white rounded-lg">
       <div className="flex h-full flex-col p-4">
@@ -55,7 +56,37 @@ function History({ sprintList, getSprintById, productId, createSprint }: History
               </div>
             ))
           ) : (
-            <p className="text-sm text-gray-500">No sprints available</p>
+            <div className="mt-4">
+              <p className="text-sm text-gray-500">No sprints available</p>
+              <Button
+                onClick={() => {
+                  // TODO: 调用AI接口生成Sprint计划
+                setIsLoading(true);
+                fetch(`/api/ai/sprint`, {
+                  method: 'POST',
+                  body: JSON.stringify({ productId }),
+                })
+                  .then(res => res.json())
+                  .then(data => {
+                    console.log('AI生成Sprint计划成功:', data);
+                    window.location.reload();
+                  })
+                  .catch(err => {
+                    console.error('AI生成Sprint计划失败:', err);
+                  })
+                  .finally(() => setIsLoading(false));
+                  console.log('AI规划Sprint for product:', productId);
+                }}
+                className="w-full flex items-center justify-center gap-2 mt-24"
+                variant="outline"
+              >
+                
+                {isLoading ? (
+                  <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-solid border-current border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite] mr-2" />
+                ) : null}
+                AI智能规划Sprint
+              </Button>
+            </div>
           )}
         </div>
       </div>

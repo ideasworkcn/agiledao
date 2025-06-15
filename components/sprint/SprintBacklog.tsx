@@ -146,7 +146,7 @@ function SprintBacklog({
           <thead>
             <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
               <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">编号</th>
-              <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">用户故事｜待办事项</th>
+              <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">用户故事</th>
               <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground hidden xl:table-cell">人天</th>
               <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground hidden xl:table-cell">如何演示</th>
               {/* <th className="h-8 px-4 text-left align-middle font-medium text-muted-foreground">负责人</th> */}
@@ -166,8 +166,15 @@ function SprintBacklog({
                 <td className="p-2 align-middle text-sm hidden xl:table-cell">
                   {row.estimate}
                 </td>
-                <td className="p-2 align-middle text-sm hidden xl:table-cell">
-                  {row.howtodemo}
+                <td className="p-2 align-middle text-sm hidden xl:table-cell relative group">
+                  <div className="truncate max-w-[300px]">
+                    {row.howtodemo}
+                  </div>
+                  {row.howtodemo && row.howtodemo.length > 0 && (
+                    <div className="invisible group-hover:visible absolute z-10 bg-white border rounded-md shadow-lg p-2 min-w-[200px] max-w-[400px] whitespace-pre-wrap left-0 mt-1">
+                      {row.howtodemo}
+                    </div>
+                  )}
                 </td>
                 {/* <td className="p-2 align-middle text-sm">
                   {row.fzr}

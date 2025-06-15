@@ -38,7 +38,7 @@ export default function SystemConfigPage() {
         setApiEndpoint(data.openai.baseURL || '')
         setServiceUrl(data.serviceUrl || '')
         setLicenseKey(data.licenseKey || '')
-        setModel(data.model || '')
+        setModel(data.openai.model || '')
       } catch (error) {
         toast({
           variant: "destructive",
@@ -152,7 +152,7 @@ const handleBackupDatabase = async () => {
       </Card> */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>LLM API 配置</CardTitle>
+          <CardTitle>LLM API 配置<span className='text-sm text-gray-500'> (支持 OpenAI/DeepSeek/Qwen)</span></CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">

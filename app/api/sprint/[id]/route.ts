@@ -39,6 +39,17 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
     const deletedSprint = await prisma.sprint.delete({
       where: { id: params.id }
     });
+    // 检查是否存在关联的 SprintUserStory 记录
+    const existingSprintUserStories = await prisma.sprintUserStory.findMany({
+      where: { sprint_id: params.id }
+    });
+
+    if (existingSprintUserStories.length > 0) {
+      // 如果存在关联记录，先删除它们
+      await prisma.sprintUserStory.deleteMany({
+        where: { sprint_id: params.id }
+      });
+    }
 
     return NextResponse.json(deletedSprint);
   } catch (error) {
