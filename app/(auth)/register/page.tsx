@@ -36,7 +36,35 @@ export default function RegisterPage() {
         throw new Error(errorData.error || 'Registration failed')
       }
 
-      router.push('/login')
+      // 注册成功后自动登录
+      const loginResponse = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
+      })
+
+      if (!loginResponse.ok) {
+        throw new Error('自动登录失败')
+      }
+
+      // 获取token并存储
+      const { token } = await loginResponse.json()
+      localStorage.setItem('token', token)
+      document.cookie = `token=${token}; path=/;`
+
+      // 获取用户信息
+      const userResponse = await fetch('/api/auth/me')
+      const userData = await userResponse.json()
+      localStorage.setItem('user', JSON.stringify(userData))
+      localStorage.setItem('user_id', userData.id)
+      localStorage.setItem('user_role', userData.role)
+      localStorage.setItem('user_name', userData.name)
+      localStorage.setItem('user_email', userData.email)
+
+      // 跳转到工作区
+      window.location.href = '/workspace'
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Registration failed')
     } finally {

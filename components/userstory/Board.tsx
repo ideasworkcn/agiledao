@@ -328,7 +328,8 @@ export default function Board({ product, key }: { product: Product, key?: any}) 
         method: 'DELETE',
       });
       
-      // Only update state after successful deletion
+      const data = await response.json();
+      
       if (response.ok) {
         setEpics(prevEpics => prevEpics?.map(epic => ({
           ...epic,
@@ -339,11 +340,20 @@ export default function Board({ product, key }: { product: Product, key?: any}) 
         })) || []);
         toast({ title: "需求删除成功", variant: "default" });
       } else {
-        throw new Error('Failed to delete story');
+        // 显示具体的错误原因
+        toast({ 
+          title: "需求删除失败", 
+          description: data.error || "删除失败",
+          variant: "destructive" 
+        });
       }
     } catch (error) {
       console.error("Error deleting story:", error);
-      toast({ title: "需求删除失败", variant: "destructive" });
+      toast({ 
+        title: "需求删除失败",
+        description:  error.error || "删除失败",
+        variant: "destructive" 
+      });
     }
   };
 

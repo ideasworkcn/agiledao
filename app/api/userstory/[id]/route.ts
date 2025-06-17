@@ -16,16 +16,39 @@ export async function GET(request: Request, { params }: { params: { id: string }
     return NextResponse.json({ error: 'Failed to fetch user story' }, { status: 500 });
   }
 }
-
 export async function DELETE(request: Request, { params }: { params: { id: string } }) {
   try {
+    // 检查是否存在关联的任务
+    const tasksCount = await prisma.task.count({
+      where: { user_story_id: params.id }
+    });
+
+    if (tasksCount > 0) {
+      return NextResponse.json({ 
+        error: '无法删除该用户故事，存在关联的任务' 
+      }, { status: 400 });
+    }
+
+    // 检查是否存在关联的冲刺
+    const sprintUserStoriesCount = await prisma.sprintUserStory.count({
+      where: { user_story_id: params.id }
+    });
+
+    if (sprintUserStoriesCount > 0) {
+      return NextResponse.json({ 
+        error: '无法删除该用户故事，存在关联的冲刺' 
+      }, { status: 400 });
+    }
+
+    // 执行删除
     await prisma.userStory.delete({
       where: { id: params.id },
     });
-    return NextResponse.json({ message: 'User story deleted successfully' });
+
+    return NextResponse.json({ message: '用户故事删除成功' });
   } catch (error) {
-    console.error('Failed to delete user story:', error);
-    return NextResponse.json({ error: 'Failed to delete user story' }, { status: 500 });
+    console.error('删除用户故事失败:', error);
+    return NextResponse.json({ error: '删除用户故事失败' }, { status: 500 });
   }
 }
 
