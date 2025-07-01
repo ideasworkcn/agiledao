@@ -6,7 +6,7 @@
 - 在线客服：工作日9:00-18:00
 
 ## 2. 提交步骤
-1. 访问Gitee：https://gitee.com/ideaswork/issues
+1. 访问Gitee：https://gitee.com/ideaswork/agiledao/issues
 2. 新建Issue
 3. 填写：
    - 标题

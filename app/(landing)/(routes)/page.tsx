@@ -1,66 +1,108 @@
+"use client";
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AspectRatio } from '@/components/ui/aspect-ratio';
-import { CheckCircle, Users, Zap, TrendingUp, Gauge, Clock, Package, FileText, ChevronRight } from 'lucide-react';
+import { CheckCircle, Users, Zap, TrendingUp, Gauge, Clock, Package, FileText, ChevronRight, BrainCircuit } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 
+declare global {
+  interface Window {
+    CozeWebSDK: any;
+  }
+}
+
 export default function LandingPage() {
+  // React.useEffect(() => {
+  //   const script = document.createElement('script');
+  //   script.src = 'https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.10/libs/cn/index.js';
+  //   script.async = true;
+  //   script.onload = () => {
+  //     try {
+  //       new window.CozeWebSDK.WebChatClient({
+  //         config: {
+  //           bot_id: '7485994987181195303',
+  //         },
+  //         componentProps: {
+  //           title: 'Coze',
+  //         },
+  //         auth: {
+  //           type: 'token',
+  //           token: '',
+  //           onRefreshToken: function () {
+  //             return 'token'
+  //           }
+  //         }
+  //       });
+  //     } catch(e) {
+  //       console.log('Coze SDK 初始化失败:', e);
+  //     }
+  //   };
+  //   document.body.appendChild(script);
+
+  //   return () => {
+  //     document.body.removeChild(script);
+  //   };
+  // }, []);
+
   const features = [
     {
       id: "dashboard",
       title: "数据仪表盘",
       icon: <Gauge />,
       description: "可视化项目进展与团队表现，支持决策优化",
-      image: "dashboard.png"
+      image: "dashboard.jpg"
     },
     {
       id: "product",
       title: "产品管理",
       icon: <Package />,
       description: "创建并管理产品开发全流程，确保项目高效推进",
-      image: "project.png"
+      image: "project.jpg"
     },
     {
       id: "doc",
       title: "文档管理",
       icon: <FileText />,
       description: "AI辅助产品文档撰写，提升文档质量与创建效率",
-      image: "doc.png"
+      image: "doc.jpg"
     },
     {
       id: "story",
       title: "用户故事地图",
       icon: <CheckCircle />,
       description: "直观规划用户旅程与产品功能，明确开发方向",
-      image: "userstory.png"
+      image: "userstory.jpg"
     },
     {
       id: "backlog",
       title: "产品待办",
       icon: <Zap />,
       description: "智能优先级排序，聚焦最具价值的开发任务",
-      image: "backlog.png"
+      image: "backlog.jpg"
     },
     {
       id: "sprint",
       title: "Sprint 迭代管理",
       icon: <Clock />,
       description: "科学规划迭代周期，确保高质量按时交付",
-      image: "task.png"
+      image: "task.jpg"
     },
     {
       id: "time",
       title: "工时管理",
       icon: <Clock />,
       description: "科学记录与分析工作时间，优化资源分配",
-      image: "workhours.png"
+      image: "workhours.jpg"
     }
   ];
 
   return (
     <div className="flex-1 min-h-screen w-full bg-white dark:bg-gray-950">
+
+      
+
       {/* Hero Section - Minimalist with clear value proposition */}
       <section className="w-full pt-20 relative overflow-hidden">
         <div className="container mx-auto px-6">
@@ -160,23 +202,44 @@ export default function LandingPage() {
               专注高效的产品管理系统，助力团队持续交付高质量产品
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            
             <Card className="border-0 shadow-lg dark:bg-gray-900">
               <CardContent className="flex flex-col items-center p-8">
                 <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-full mb-6">
-                  <CheckCircle className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+                  <FileText className="h-8 w-8 text-blue-600 dark:text-blue-400" />
                 </div>
-                <h3 className="text-xl font-bold mb-3">迭代开发</h3>
-                <p className="text-center text-gray-600 dark:text-gray-300">通过短周期规划实现持续交付与快速反馈，提升产品迭代效率</p>
+                <h3 className="text-xl font-bold mb-3">AI文档生成</h3>
+                <p className="text-center text-gray-600 dark:text-gray-300">智能生成用户故事、需求文档和会议纪要，减少文档编写时间</p>
               </CardContent>
             </Card>
-            <Card className="border-0 shadow-lg dark:bg-gray-900">
+            {/* <Card className="border-0 shadow-lg dark:bg-gray-900">
               <CardContent className="flex flex-col items-center p-8">
                 <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-full mb-6">
                   <Users className="h-8 w-8 text-blue-600 dark:text-blue-400" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">自组织团队</h3>
                 <p className="text-center text-gray-600 dark:text-gray-300">赋能团队自主决策，提高责任感与创新能力，激发团队潜能</p>
+              </CardContent>
+            </Card> */}
+
+            <Card className="border-0 shadow-lg dark:bg-gray-900">
+              <CardContent className="flex flex-col items-center p-8">
+                <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-full mb-6">
+                  <BrainCircuit className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+                </div>
+                <h3 className="text-xl font-bold mb-3">AI需求分析</h3>
+                <p className="text-center text-gray-600 dark:text-gray-300">自动分析用户需求，智能拆解任务，提供优先级建议</p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-0 shadow-lg dark:bg-gray-900">
+              <CardContent className="flex flex-col items-center p-8">
+                <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-full mb-6">
+                  <CheckCircle className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+                </div>
+                <h3 className="text-xl font-bold mb-3">AI迭代规划</h3>
+                <p className="text-center text-gray-600 dark:text-gray-300">智能分析历史数据，自动规划迭代内容与工作量，提供最优迭代方案</p>
               </CardContent>
             </Card>
             <Card className="border-0 shadow-lg dark:bg-gray-900">

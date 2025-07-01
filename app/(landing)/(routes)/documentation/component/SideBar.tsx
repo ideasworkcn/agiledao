@@ -14,19 +14,7 @@ const docs = [
       { title: "软件目的和主要功能", href: "/documentation/introduction" },
     ],
   },
-  {
-    title: "安装指南",
-    items: [
-      { title: "下载和安装", href: "/documentation/installation" },
-    ],
-  },
-  {
-    title: "快速入门",
-    items: [
-      { title: "创建和设置新项目", href: "/documentation/new-project-setup" },
-      { title: "邀请团队成员", href: "/documentation/invite-team-members" },
-    ],
-  },
+
   {
     title: "核心功能",
     items: [
@@ -39,27 +27,18 @@ const docs = [
     ],
   },
   {
-    title: "高级功能",
+    title: "快速入门",
     items: [
-      { title: "报告和分析", href: "/documentation/reporting-analysis" },
-    ],
-  },
-  {
-    title: "常见问题解答",
-    items: [
-      { title: "常见问题", href: "/documentation/faq" },
+      { title: "下载和安装", href: "/documentation/installation" },
+      { title: "创建和设置新项目", href: "/documentation/new-project-setup" },
+      { title: "邀请团队成员", href: "/documentation/invite-team-members" },
     ],
   },
   {
     title: "支持和反馈",
     items: [
-      { title: "联系技术支持", href: "/documentation/support" },
+      // { title: "联系技术支持", href: "/documentation/support" },
       { title: "提供反馈或建议", href: "/documentation/feedback" },
-    ],
-  },
-  {
-    title: "更新日志",
-    items: [
       { title: "更新和版本历史", href: "/documentation/changelog" },
     ],
   },

@@ -183,7 +183,7 @@ export default function ScrumTeamManagement() {
                           <DialogTrigger asChild>
                             <Button variant="outline" onClick={() => { setEditingMember(member); setShowModal(true); }}>编辑</Button>
                           </DialogTrigger>
-                          <DialogContent>
+                          <DialogContent className="bg-white ">
                             <DialogHeader>
                               <DialogTitle>编辑人员信息</DialogTitle>
                             </DialogHeader>

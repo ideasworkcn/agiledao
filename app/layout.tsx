@@ -36,6 +36,7 @@ export default function RootLayout({
         className={`antialiased w-full`}
         suppressHydrationWarning
       >
+
            <div className="flex flex-col h-screen w-full">
             <header className="flex-none flex items-center justify-between">
                 <Navbar />

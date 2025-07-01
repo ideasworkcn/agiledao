@@ -7,6 +7,7 @@
 - [使用技巧](#3-使用技巧)
 - [常见问题解答](#4-常见问题解答)
 
+![Sprint Planning Process](sprint.jpg)
 
 ## 1. 什么是Sprint规划？
 Sprint规划是敏捷开发中用于确定下一个Sprint目标和任务的活动。它包含：
