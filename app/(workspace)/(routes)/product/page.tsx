@@ -55,9 +55,10 @@ export default function ProductPage() {
       try {
         const response = await fetch('/api/product');
         const data = await response.json();
-        setProjects(data);
+        setProjects(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Error fetching projects:", error);
+        setProjects([]);
       } finally {
         setLoading(false);
       }
