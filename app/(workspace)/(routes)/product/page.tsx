@@ -236,6 +236,7 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
           <Button 
             variant="link"
             className="p-0 text-left font-semibold text-lg h-auto"
+            onClick={() => window.location.href = `/workspace?product_id=${project.id}`}
           >
             {project.name}
           </Button>

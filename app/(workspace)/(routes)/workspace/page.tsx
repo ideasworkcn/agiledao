@@ -59,6 +59,10 @@ export default function Workspace() {
 
   useEffect(() => {
     const initializeData = async () => {
+      // 获取URL中的product_id参数
+      const searchParams = new URLSearchParams(window.location.search);
+      const productId = searchParams.get('product_id');
+
       const [productsData, userData] = await Promise.all([
         fetchProductData(),
         fetchUserData()
@@ -70,12 +74,21 @@ export default function Workspace() {
       setUserRole(userData.role);
       
       if (productsData.length > 0) {
-        const storedProduct = localStorage.getItem('currentProduct');
-        const selectedProduct = storedProduct ? JSON.parse(storedProduct) : productsData[0];
-        setCurrentProduct(selectedProduct);
-        if (!storedProduct) {
-          localStorage.setItem('currentProduct', JSON.stringify(selectedProduct));
+        let selectedProduct;
+        
+        if (productId) {
+          // 如果URL中有product_id，查找对应的产品
+          selectedProduct = productsData.find(p => p.id === productId);
         }
+        
+        if (!selectedProduct) {
+          // 如果没有找到对应产品，则使用本地存储或默认第一个
+          const storedProduct = localStorage.getItem('currentProduct');
+          selectedProduct = storedProduct ? JSON.parse(storedProduct) : productsData[0];
+        }
+
+        setCurrentProduct(selectedProduct);
+        localStorage.setItem('currentProduct', JSON.stringify(selectedProduct));
       }
 
       const filteredItems = getMenuItems(userData.role);
