@@ -296,7 +296,7 @@ const statusOptions = ["所有", "进行中", "已完成", "未开始", "已暂�
     </div>
   </CardContent>
 
-  <CardFooter className="flex justify-between gap-2 ">
+  <CardFooter className="flex justify-between gap-2">
     <Dialog>
       <DialogTrigger asChild>
       <Button  
