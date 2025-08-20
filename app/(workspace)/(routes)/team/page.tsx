@@ -25,24 +25,26 @@ export default function ScrumTeamManagement() {
 
 
 
-  useEffect(() => {
-    async function fetchUsers() {
-      try {
-        const response = await fetch('/api/user');
-        if (!response.ok) {
-          toast({
-            variant: "destructive",
-            title: "错误",
-            description: (await response.json()).message,
-          });
-        }
-        const data = await response.json();
-        setMembers(data);
-      } catch (error) {
-        console.error('Error fetching users:', error);
+  // 提取fetchUsers函数，以便在重置密码后重新获取数据
+  const fetchUsers = async () => {
+    try {
+      const response = await fetch('/api/user');
+      if (!response.ok) {
+        toast({
+          variant: "destructive",
+          title: "错误",
+          description: (await response.json()).message,
+        });
+        return;
       }
+      const data = await response.json();
+      setMembers(data);
+    } catch (error) {
+      console.error('Error fetching users:', error);
     }
+  };
 
+  useEffect(() => {
     fetchUsers();
   }, []);
 
@@ -50,6 +52,7 @@ export default function ScrumTeamManagement() {
   
 
   const [editingMember, setEditingMember] = useState<User | null>(null)
+  const [resetingMember, setResetingMember] = useState<User | null>(null)
   const [searchTerm, setSearchTerm] = useState('')
   const [showModal, setShowModal] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
@@ -273,9 +276,9 @@ export default function ScrumTeamManagement() {
                             <Button onClick={updateMember}>保存</Button>
                           </DialogContent>
                         </Dialog>
-                        <Dialog open={showResetModal} onOpenChange={setShowResetModal}>
+                        <Dialog open={showResetModal} onOpenChange={(open) => { setShowResetModal(open); if (!open) setResetingMember(null); }}>
                           <DialogTrigger asChild>
-                            <Button variant="link">重置密码</Button>
+                            <Button variant="link" onClick={() => { setResetingMember(member); setShowResetModal(true); }}>重置密码</Button>
                           </DialogTrigger>
                           <DialogContent>
                             <DialogHeader>
@@ -285,7 +288,7 @@ export default function ScrumTeamManagement() {
                               <p>确定要重置该用户的密码吗？重置后的默认密码为123456。</p>
                             </div>
                             <div className="flex justify-end space-x-2">
-                              <Button variant="outline" onClick={() => setShowResetModal(false)}>
+                              <Button variant="outline" onClick={() => { setShowResetModal(false); setResetingMember(null); }}>
                                 取消
                               </Button>
                               <Button onClick={async () => {
@@ -295,7 +298,7 @@ export default function ScrumTeamManagement() {
                                     headers: {
                                       'Content-Type': 'application/json',
                                     },
-                                    body: JSON.stringify({ email: member.email }),
+                                    body: JSON.stringify({ email: resetingMember?.email }),
                                   });
 
                                   if (!response.ok) {
@@ -312,6 +315,9 @@ export default function ScrumTeamManagement() {
                                     description: "密码重置成功",
                                   });
                                   setShowResetModal(false);
+                                  setResetingMember(null);
+                                  // 重新获取用户列表以刷新数据
+                                  await fetchUsers();
                                 } catch (error) {
                                   console.error('Error resetting password:', error);
                                   toast({

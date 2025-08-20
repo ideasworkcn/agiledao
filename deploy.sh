@@ -2,7 +2,7 @@
 cd /Users/william/ideaswork/repo/agiledao 
 pnpm install
 pnpm run build
-rsync -avz --exclude='node_modules' --exclude='.next/cache' --exclude='app' --exclude='components' /Users/william/ideaswork/repo/agiledao/ ubuntu@129.226.159.129:/home/ubuntu/agiledao
+rsync -avz --delete --exclude='node_modules' --exclude='.next/cache'  --exclude='components' --exclude='.git' /Users/william/ideaswork/repo/agiledao/ ubuntu@129.226.159.129:/home/ubuntu/agiledao
 ssh ubuntu@129.226.159.129 << EOF
   cd /home/ubuntu/agiledao
   sudo su
@@ -17,9 +17,14 @@ ssh ubuntu@129.226.159.129 << EOF
     sudo apt-get install -y npm
   fi
 
+  # 检查是否安装了 pnpm
+  if ! command -v pnpm &> /dev/null; then
+    npm install -g pnpm
+  fi
+
   # 检查是否安装了 pm2，如果没有则全局安装
   if ! command -v pm2 &> /dev/null; then
-    npm install -g pm2
+    pnpm install -g pm2
   fi
 
   # 停止并删除现有服务
@@ -37,9 +42,10 @@ ssh ubuntu@129.226.159.129 << EOF
 
   # 4. 等待服务启动（根据项目启动速度调整，通常 3-10 秒）
   sleep 5
+
+  echo "测试接口响应："
+  curl -k -s -w "\nHTTP 状态码: %{http_code}\n" https://scrum.ideaswork.cn/api/product
+
 EOF
 
-
-echo "测试接口响应："
-curl -k -s -w "\nHTTP 状态码: %{http_code}\n" https://scrum.ideaswork.cn/api/product
 
