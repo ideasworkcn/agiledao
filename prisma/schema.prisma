@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -69,7 +69,7 @@ model UserStory {
   name                String?
   importance          Int?
   estimate            Int?
-  howtodemo           String?           @db.LongText
+  howtodemo           String?
   px                  Int?
   fzr                 String?
   status              String?
@@ -120,7 +120,7 @@ model SprintUserStory {
 model Task {
   id              String     @id @default(uuid())
   name            String?
-  description     String?    @db.LongText
+  description     String?
   product_id      String?
   user_story_id   String?
   sprint_id       String?
@@ -148,14 +148,14 @@ model Task {
 model ProductCopy {
   id         String        @id
   cjsj       String?
-  content    String?       @db.LongText
+  content    String?
   intro      String?
   pxh        Int?
   status     String?
   title      String?
   topic_id   String?
   topic_name String?
-  md_content String?       @db.LongText
+  md_content String?
   product_id String
   topic      ProductTopic? @relation(fields: [topic_id], references: [id])
 
