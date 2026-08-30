@@ -54,7 +54,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <div className="flex items-center gap-2">
             <CalendarDays size={16} className="text-gray-500" />
             <span className="text-xs text-gray-600 dark:text-gray-300">
-              {moment(product?.start_date).format('MM/DD')} - {moment(product?.due_date).format('MM/DD')}
+              {product?.start_date ? moment(product.start_date).format('MM/DD') : '未设置'} - {product?.due_date ? moment(product.due_date).format('MM/DD') : '未设置'}
             </span>
           </div>
           

@@ -260,7 +260,7 @@ const { toast } = useToast();
 
       {/* 任务详情抽屉 */}
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-        <SheetContent className="sm:max-w-[600px]">
+        <SheetContent className="sm:max-w-[600px] overflow-y-auto">
           <SheetHeader>
             <SheetTitle>任务详情</SheetTitle>
           </SheetHeader>

@@ -76,7 +76,7 @@ function NotionPage() {
 
   const [topics, setTopics] = useState<Topic[]>([]);
   const [product, setProduct] = useState<Product>()
-  const productId =searchParams.get('product_id');
+  const [productId,setProductId] = useState<string>(searchParams.get('product_id') || '')
 
   
   useEffect(() => {
@@ -92,11 +92,15 @@ function NotionPage() {
         });
     }else{
       const currentProduct = localStorage.getItem("currentProduct");
+      console.log(currentProduct);
       if (currentProduct) {
         setProduct(JSON.parse(currentProduct));
+        setProductId(JSON.parse(currentProduct).id);
+        // 跳转这个页面
+        router.push(`/notion?product_id=${JSON.parse(currentProduct).id}`);
       }
     }
-  }, [product?.id]);
+  }, [productId]);
 
 
   // 添加搜索处理函数
